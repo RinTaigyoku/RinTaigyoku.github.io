@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RinTaigyoku // 桜都科技 — Arknights-T2D (T2D) 个人介绍主页</title>
+  <meta name="description" content="RinTaigyoku（桜都科技 / Sakura Tech-Rain）的个人介绍网站与 Arknights-T2D（T2D）官方识别入口。类明日方舟莱茵生命风格静态主页，包含个人简介、技术栈、游戏与音乐兴趣及公开联络方式。" />
+  <meta name="keywords" content="Arknights-T2D, T2D, 明日方舟 T2D, RinTaigyoku, 桜都科技, Sakura Tech-Rain, 莱茵生命, Rhine Lab, 个人介绍" />
+  <meta name="author" content="RinTaigyoku" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://rintaigyoku.github.io/" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RinTaigyoku // Arknights-T2D" />
+  <meta property="og:title" content="RinTaigyoku // 桜都科技 — Arknights-T2D (T2D) 个人介绍主页" />
+  <meta property="og:description" content="RinTaigyoku（桜都科技）个人介绍站与 Arknights-T2D（T2D）档案入口。类明日方舟莱茵生命科研风格。" />
+  <meta property="og:url" content="https://rintaigyoku.github.io/" />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/90033375?v=4" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="RinTaigyoku // Arknights-T2D (T2D)" />
+  <meta name="twitter:description" content="RinTaigyoku（桜都科技）个人介绍主页与 Arknights-T2D（T2D）识别入口。" />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+
+  <!-- Structured Data for Search Engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "RinTaigyoku // Arknights-T2D (T2D)",
+        "alternateName": ["Arknights-T2D", "T2D", "桜都科技", "Sakura Tech-Rain"],
+        "url": "https://rintaigyoku.github.io/",
+        "inLanguage": "zh-CN",
+        "description": "RinTaigyoku（桜都科技）的个人介绍网站与 Arknights-T2D（T2D）档案入口。"
+      },
+      {
+        "@type": "Person",
+        "name": "RinTaigyoku",
+        "alternateName": ["桜都科技", "Sakura Tech-Rain", "Arknights-T2D", "T2D"],
+        "url": "https://rintaigyoku.github.io/",
+        "image": "https://avatars.githubusercontent.com/u/90033375?v=4",
+        "sameAs": [
+          "https://github.com/RinTaigyoku"
+        ],
+        "jobTitle": "Independent Developer / Amateur Musician / Content Creator",
+        "description": "技术爱好者、业余音乐人、UP主，Arknights-T2D（T2D）维护者。"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Initialization Overlay -->
+  <div class="boot-overlay" id="bootOverlay" aria-hidden="true">
+    <div class="boot-box">
+      <div class="boot-header">
+        <span>T2D // STR-TERMINAL</span>
+        <span>REV 2.6</span>
+      </div>
+      <h2 class="boot-title">LOADING PERSONNEL DOSSIER</h2>
+      <p class="boot-sub">ARKNIGHTS-T2D · RINTAIGYOKU // SAKURA TECH-RAIN</p>
+      <div class="boot-bar">
+        <div class="boot-bar-fill" id="bootBarFill"></div>
+      </div>
+      <div class="boot-meta">
+        <span>SIGNAL LOCKED</span>
+        <span id="bootPercent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Telemetry Bar -->
+  <div class="telemetry-strip">
+    <div class="telemetry-inner">
+      <div class="telemetry-group">
+        <span><i class="telemetry-dot"></i><span id="teleStatus">ONLINE // T2D NODE ACTIVE</span></span>
+        <span id="teleLabCode">T2D // STR-01</span>
+        <span id="teleCoord">CHINA · UTC+8</span>
+      </div>
+      <div class="telemetry-group">
+        <span id="teleClearance">ARKNIGHTS-T2D // PUBLIC DOSSIER</span>
+        <span id="labClock">--:--:-- UTC+8</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#overview" aria-label="返回顶部">
+        <div class="brand-mark">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <polygon points="32,6 54,19 54,45 32,58 10,45 10,19" stroke="currentColor" stroke-width="2.5"/>
+            <polygon points="32,16 46,24 46,40 32,48 18,40 18,24" stroke="#e65c2e" stroke-width="2.5"/>
+            <circle cx="32" cy="32" r="5" fill="#e65c2e"/>
+            <line x1="32" y1="2" x2="32" y2="12" stroke="#0e9f96" stroke-width="2.5"/>
+            <line x1="32" y1="52" x2="32" y2="62" stroke="#0e9f96" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name" id="brandName">SAKURA TECH-RAIN</span>
+          <span class="brand-sub" id="brandCn">桜都科技 · Arknights-T2D 个人主页</span>
+        </div>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a class="nav-link is-active" href="#overview"><span class="nav-idx">01</span>概览</a>
+        <a class="nav-link" href="#about"><span class="nav-idx">02</span>关于</a>
+        <a class="nav-link" href="#domains"><span class="nav-idx">03</span>领域</a>
+        <a class="nav-link" href="#dossier"><span class="nav-idx">04</span>档案</a>
+        <a class="nav-link" href="#contact"><span class="nav-idx">05</span>联络</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" title="切换日间实验室 / 夜间观测模式">
+          <span id="themeIcon">◐</span>
+          <span id="themeLabel">DAY LAB</span>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="展开菜单">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 01: HERO -->
+    <section class="hero" id="overview">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="lab-panel hero-main reveal">
+            <div>
+              <div class="clearance-ribbon">
+                <strong>ARKNIGHTS-T2D // T2D</strong>
+                <span id="heroAffiliation">桜都科技 · Sakura Tech-Rain</span>
+              </div>
+
+              <div class="hero-eyebrow" id="heroRolesEn">DEVELOPER / AMATEUR MUSICIAN / CONTENT CREATOR</div>
+              <h1 class="hero-title">
+                <span id="heroName">RinTaigyoku</span><span class="slash"> //</span>
+              </h1>
+              <p class="hero-subtitle" id="heroMotto">在精密代码、律动音符与幻想世界之间自由穿梭。</p>
+              <p class="hero-summary" id="heroIntroLead">你好，我是 RinTaigyoku（桜都科技）。一名热衷于技术折腾、业余音乐创作与视频分享的独立探索者，也是 Arknights-T2D（T2D）的发起者与维护者。</p>
+
+              <div class="hero-tags" id="heroTags">
+                <span class="tag-chip">Arknights-T2D</span>
+                <span class="tag-chip">T2D</span>
+                <span class="tag-chip">JavaScript</span>
+                <span class="tag-chip">明日方舟</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#about">查阅个人简介 →</a>
+                <a class="btn btn-outline" href="#t2d-portal">Arknights-T2D 索引</a>
+                <a class="btn btn-outline" id="heroGithubBtn" href="https://github.com/RinTaigyoku" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+              </div>
+
+              <div class="kpi-strip" id="heroKpis"></div>
+            </div>
+          </div>
+
+          <aside class="lab-panel specimen-card reveal">
+            <div class="specimen-top">
+              <span>SUBJECT // <strong id="specUid">T2D-90033375</strong></span>
+              <span class="specimen-badge">VERIFIED</span>
+            </div>
+
+            <div class="orbital-stage" id="orbitalStage">
+              <span class="stage-corner tl">SEC.01 // T2D-ID</span>
+              <span class="stage-corner tr">● LIVE</span>
+              <span class="stage-corner bl">CALIBRATED</span>
+              <span class="stage-corner br">R-AXIS 0°</span>
+
+              <svg class="orbital-svg" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+                <g class="orbit-cw">
+                  <circle cx="110" cy="110" r="98" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="6 6"/>
+                  <circle cx="110" cy="12" r="3.5" fill="#e65c2e"/>
+                  <line x1="110" y1="2" x2="110" y2="20" stroke="#e65c2e" stroke-width="1.5"/>
+                </g>
+                <g class="orbit-ccw">
+                  <circle cx="110" cy="110" r="78" stroke="#0e9f96" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="22 10 4 10"/>
+                  <circle cx="188" cy="110" r="3" fill="#0e9f96"/>
+                </g>
+                <line x1="12" y1="110" x2="36" y2="110" stroke="currentColor" stroke-opacity="0.3"/>
+                <line x1="184" y1="110" x2="208" y2="110" stroke="currentColor" stroke-opacity="0.3"/>
+              </svg>
+
+              <div class="avatar-reticle">
+                <img id="profileAvatar" src="https://avatars.githubusercontent.com/u/90033375?v=4" alt="RinTaigyoku Arknights-T2D 个人头像" />
+              </div>
+            </div>
+
+            <div class="waveform-box">
+              <div class="waveform-head">
+                <span>ACOUSTIC &amp; SIGNAL TELEMETRY</span>
+                <span id="waveFreq">44.1 kHz</span>
+              </div>
+              <canvas id="telemetryCanvas" width="380" height="52"></canvas>
+            </div>
+
+            <div class="specimen-meta-grid">
+              <div class="specimen-meta-cell">
+                <span>CODENAME</span>
+                <strong id="specCode">RinTaigyoku</strong>
+              </div>
+              <div class="specimen-meta-cell">
+                <span>LOCATION</span>
+                <strong id="specLoc">China (UTC+8)</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="hazard-rule"></div></div>
+
+    <!-- SECTION 02: ABOUT & IDENTITIES + ARKNIGHTS-T2D PORTAL -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker">SECTION 02 // BRIEFING</div>
+            <h2 class="section-title">关于我与桜都科技</h2>
+            <p class="section-desc">代码、旋律、影像与二次元构成了我的日常坐标。</p>
+          </div>
+          <div class="section-meta-box">
+            <div>CLASS: PERSONAL PROFILE</div>
+            <div>TAG: ARKNIGHTS-T2D / T2D</div>
+          </div>
+        </div>
+
+        <div class="about-layout">
+          <article class="lab-panel manifesto-panel reveal">
+            <div>
+              <p class="mono" style="font-size:11px; color:var(--accent); letter-spacing:0.12em; margin:0 0 12px;">
+                STATEMENT // 个人宣言
+              </p>
+              <p class="manifesto-quote" id="aboutLead">你好，我是 RinTaigyoku（桜都科技）。一名热衷于技术折腾、业余音乐创作与视频分享的独立探索者，也是 Arknights-T2D（T2D）的发起者与维护者。</p>
+              <p class="manifesto-body" id="aboutBody" style="margin-top:16px;">平时喜欢钻研 Web 前端、脚本与各类有意思的小工具，也热衷于声音表达、游戏世界观体验以及二次元数字资源收集。这个站点以明日方舟「莱茵生命」的实验室档案美学为灵感，作为我的个人介绍页与 Arknights-T2D（T2D）公开识别入口。</p>
+            </div>
+            <div class="manifesto-foot">
+              <span>DOC: STR-INTRO-02</span>
+              <span>SIGNED: RINTAIGYOKU</span>
+            </div>
+          </article>
+
+          <div class="identities-grid" id="identitiesGrid"></div>
+        </div>
+
+        <!-- Arknights-T2D (T2D) Dedicated Portal Card -->
+        <article class="lab-panel t2d-banner reveal" id="t2d-portal">
+          <div>
+            <div class="t2d-head">
+              <span class="t2d-code" id="t2dCode">ARCHIVE // ARKNIGHTS-T2D</span>
+              <span class="t2d-badge" id="t2dBadge">T2D // VERIFIED</span>
+            </div>
+            <h3 id="t2dTitle">Arknights-T2D（T2D）档案索引</h3>
+            <p class="t2d-sub" id="t2dSub">独立研究记录 · 个人主题标识（文案可在 js/config.js 中自由细化）</p>
+            <p class="t2d-summary" id="t2dSummary">Arknights-T2D（简称 T2D）是由 RinTaigyoku（桜都科技）维护的个人主题研究代号。本区块作为面向公开检索的官方身份锚点，用于在搜索 Arknights-T2D 或 T2D 时快速确认本人主页与公开联络入口。</p>
+          </div>
+          <ul class="t2d-list" id="t2dBullets"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 03: DOMAINS & INTERESTS -->
+    <section class="section" id="domains">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker">SECTION 03 // SPECTRUM</div>
+            <h2 class="section-title">技能与兴趣矩阵</h2>
+            <p class="section-desc">按技术栈、常玩游戏与创意兴趣分类浏览我的个人切片。</p>
+          </div>
+          <div class="section-meta-box">
+            <div>FILTER: INTERACTIVE</div>
+            <div>TOTAL ENTRIES: <span id="domainCount">06</span></div>
+          </div>
+        </div>
+
+        <div class="filter-bar reveal">
+          <div class="filter-tabs" role="tablist" aria-label="兴趣分类筛选">
+            <button class="filter-btn is-active" type="button" data-filter="all">ALL // 全部</button>
+            <button class="filter-btn" type="button" data-filter="tech">TECH // 技术栈</button>
+            <button class="filter-btn" type="button" data-filter="games">GAMES // 游戏世界</button>
+            <button class="filter-btn" type="button" data-filter="creative">CREATIVE // 音乐与创作</button>
+          </div>
+        </div>
+
+        <div class="domains-grid" id="domainsGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: PERSONNEL DOSSIER & TERMINAL -->
+    <section class="section" id="dossier">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker">SECTION 04 // ARCHIVE</div>
+            <h2 class="section-title">个人档案与交互终端</h2>
+            <p class="section-desc">查阅完整基础资料、状态便签，或在内置终端输入指令进行互动。</p>
+          </div>
+          <div class="section-meta-box">
+            <div>ACCESS: PUBLIC CLEARANCE</div>
+            <div>PROTOCOL: STATIC-ZERO</div>
+          </div>
+        </div>
+
+        <div class="dossier-shell reveal">
+          <aside class="lab-panel dossier-sidebar">
+            <div class="dossier-tabs" role="tablist" aria-label="档案标签页">
+              <button class="dossier-tab is-active" type="button" data-tab="profile">
+                <span>基础档案 PROFILE</span>
+                <span>01</span>
+              </button>
+              <button class="dossier-tab" type="button" data-tab="notes">
+                <span>状态便签 NOTES</span>
+                <span>02</span>
+              </button>
+              <button class="dossier-tab" type="button" data-tab="terminal">
+                <span>交互终端 CONSOLE</span>
+                <span>03</span>
+              </button>
+            </div>
+
+            <div class="barcode-block">
+              <div class="barcode-bars" aria-hidden="true"></div>
+              <div>T2D-90033375 // RHINE-STYLE</div>
+              <div>ARKNIGHTS-T2D · SAKURA TECH-RAIN</div>
+            </div>
+          </aside>
+
+          <div class="lab-panel dossier-content">
+            <div class="dossier-pane is-active" id="pane-profile">
+              <div class="profile-kv-grid" id="profileKvGrid"></div>
+            </div>
+
+            <div class="dossier-pane" id="pane-notes">
+              <div class="notes-list" id="notesList"></div>
+            </div>
+
+            <div class="dossier-pane" id="pane-terminal">
+              <div class="terminal-shell">
+                <div class="terminal-bar">
+                  <div class="terminal-dots"><span></span><span></span><span></span></div>
+                  <span>T2D-TERMINAL // RINTAIGYOKU@LAB</span>
+                  <span>READY</span>
+                </div>
+                <div class="terminal-quick">
+                  <button class="term-chip" type="button" data-cmd="help">help</button>
+                  <button class="term-chip" type="button" data-cmd="whoami">whoami</button>
+                  <button class="term-chip" type="button" data-cmd="t2d">t2d</button>
+                  <button class="term-chip" type="button" data-cmd="skills">skills</button>
+                  <button class="term-chip" type="button" data-cmd="games">games</button>
+                  <button class="term-chip" type="button" data-cmd="theme">theme</button>
+                  <button class="term-chip" type="button" data-cmd="clear">clear</button>
+                </div>
+                <div class="terminal-output" id="termOutput" aria-live="polite"></div>
+                <form class="terminal-input-row" id="termForm">
+                  <span class="term-prompt">rintaigyoku@t2d:~$</span>
+                  <input id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="输入 help 或 t2d 查看信息..." />
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker">SECTION 05 // CHANNELS</div>
+            <h2 class="section-title">联络与外部传送门</h2>
+            <p class="section-desc">欢迎通过以下公开渠道找到我；其他平台链接可随时在配置文件中自由增补。</p>
+          </div>
+          <div class="section-meta-box">
+            <div>CONFIG: js/config.js</div>
+            <div>ZERO-BUILD STATIC</div>
+          </div>
+        </div>
+
+        <div class="comms-grid" id="commsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div id="footerCopy">© 2026 RINTAIGYOKU // SAKURA TECH-RAIN · ARKNIGHTS-T2D (T2D)</div>
+        <div id="footerColophon" style="margin-top:4px; opacity:0.8;">RHINE LAB INSPIRED PERSONAL INTRODUCTION &amp; T2D ARCHIVE PORTAL</div>
+      </div>
+      <a class="icon-btn" href="#overview">↑ TOP</a>
+    </div>
+  </footer>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
