@@ -23,9 +23,10 @@
   --sheen: rgba(255, 255, 255, 0.48);
 
   --accent-orange: #ff7b00;
-  --accent-lime: #a7d92c;
   --accent-sage: #7ea352;
   --accent-sand: #b8af9e;
+  --core-bg: #111214;
+  --core-border: transparent;
 
   --boot-bg: #0c0d0f;
   --boot-ink: #f2f1ed;
@@ -58,6 +59,8 @@
     --shadow: rgba(0, 0, 0, 0.56);
     --sheen: rgba(255, 255, 255, 0.12);
     --flash-color: rgba(255, 123, 0, 0.24);
+    --core-bg: #1a1d23;
+    --core-border: rgba(255, 255, 255, 0.15);
   }
 }
 
@@ -78,6 +81,8 @@
   --shadow: rgba(0, 0, 0, 0.56);
   --sheen: rgba(255, 255, 255, 0.12);
   --flash-color: rgba(255, 123, 0, 0.24);
+  --core-bg: #1a1d23;
+  --core-border: rgba(255, 255, 255, 0.15);
 }
 
 *,
@@ -183,6 +188,12 @@ button {
   cursor: pointer;
 }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 3px;
+}
+
 /* ── Ambient Telemetry Canvas (Subtle Floating Geometry & Rings) ──────────── */
 #ambientCanvas {
   position: fixed;
@@ -218,6 +229,11 @@ body.ambient-on #ambientCanvas {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+
+.boot-curtain.is-done .spin-cw,
+.boot-curtain.is-done .spin-ccw {
+  animation-play-state: paused;
 }
 
 /* Rotating Calibration Ring behind Boot Emblem */
@@ -256,14 +272,16 @@ body.ambient-on #ambientCanvas {
   to { transform: rotate(360deg); }
 }
 
-/* Luminous Sweep Beam */
+/* Luminous Sweep Beam (GPU translate3d only) */
 .boot-sweep {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 38%;
-  left: -48%;
+  left: 0;
+  width: 38vw;
   background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.08) 46%, rgba(255, 123, 0, 0.14) 50%, rgba(255, 255, 255, 0.06) 54%, transparent);
+  transform: translate3d(-110%, 0, 0);
+  will-change: transform;
   pointer-events: none;
 }
 
@@ -272,8 +290,8 @@ body.ambient-on #ambientCanvas {
 }
 
 @keyframes sweepPass {
-  from { left: -48%; }
-  to { left: 118%; }
+  from { transform: translate3d(-110%, 0, 0); }
+  to { transform: translate3d(380%, 0, 0); }
 }
 
 /* Center Lockup (Infinity Draw -> Shift Left + Status Lines -> Zoom Into Lens) */
@@ -599,7 +617,8 @@ body.ambient-on #ambientCanvas {
   z-index: 5;
   width: 100%;
   height: 100%;
-  background: #111214;
+  background: var(--core-bg);
+  border: 1px solid var(--core-border);
   color: #f4f3ef;
   display: flex;
   flex-direction: column;
@@ -608,18 +627,6 @@ body.ambient-on #ambientCanvas {
   text-align: center;
   box-shadow: 0 16px 40px var(--shadow);
   transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
-}
-
-:root[data-theme="dark"] .core-face {
-  background: #1a1d23;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .core-face {
-    background: #1a1d23;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-  }
 }
 
 .core-box::before,
@@ -688,21 +695,22 @@ body.ambient-on #ambientCanvas {
   color: rgba(244, 243, 239, 0.56);
 }
 
-/* Small Animated Lime Pulse Bar on Core Box Edge */
+/* Small Animated Accent Pulse Bar (GPU scaleX only — zero reflow) */
 .core-pulse {
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 28px;
+  width: 42px;
   height: 3px;
   background: var(--accent-orange);
+  transform-origin: right center;
   opacity: 0.9;
   animation: pulseBar 2.4s ease-in-out infinite;
 }
 
 @keyframes pulseBar {
-  0%, 100% { width: 18px; opacity: 0.65; }
-  50% { width: 42px; opacity: 1; }
+  0%, 100% { transform: scaleX(0.45); opacity: 0.65; }
+  50% { transform: scaleX(1); opacity: 1; }
 }
 
 /* Far-Left Minimal Icon Dock */
@@ -899,9 +907,10 @@ body.ambient-on #ambientCanvas {
   display: block;
 }
 
-/* Optical Verification Scan Beam */
+/* Optical Verification Scan Beam (GPU translate3d only — zero reflow) */
 .portrait-scan {
   position: absolute;
+  top: 0;
   left: 0;
   right: 0;
   height: 2px;
@@ -909,6 +918,7 @@ body.ambient-on #ambientCanvas {
   box-shadow: 0 0 12px var(--accent-orange);
   opacity: 0;
   z-index: 3;
+  will-change: transform, opacity;
   pointer-events: none;
 }
 
@@ -917,9 +927,9 @@ body.ambient-on #ambientCanvas {
 }
 
 @keyframes scanLoop {
-  0%, 100% { top: 6%; opacity: 0; }
+  0%, 100% { transform: translate3d(0, 14px, 0); opacity: 0; }
   10% { opacity: 0.7; }
-  45% { top: 92%; opacity: 0.55; }
+  45% { transform: translate3d(0, 248px, 0); opacity: 0.55; }
   58% { opacity: 0; }
 }
 

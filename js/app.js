@@ -128,8 +128,11 @@
       : pref;
   }
 
+  let cachedIsDark = false;
+
   function commitThemeDom(pref) {
     const effective = resolveEffectiveTheme(pref);
+    cachedIsDark = effective === "dark";
     document.documentElement.setAttribute("data-theme", effective);
     if (themeToggle) {
       themeToggle.setAttribute("data-mode", pref);
@@ -356,7 +359,7 @@
   const replayBtn = $("#replayBtn");
   if (replayBtn) replayBtn.addEventListener("click", runChoreography);
 
-  /* ── 5. Smooth Mouse Parallax 3D Tilt + Dynamic Specular Glass Sheen ─── */
+  /* ── 5. On-Demand Mouse Parallax 3D Tilt + Cached-Rect Specular Sheen ── */
   const stage3d = $("#stage3d");
   const panel3d = $("#panel3d");
   let targetY = -13;
@@ -364,46 +367,78 @@
   let curY = -13;
   let curX = 0;
   let hoverPanel = false;
+  let tiltRaf = 0;
+  let panelRect = null;
+  let pendingSheenX = null;
+  let pendingSheenY = null;
 
-  window.addEventListener("mousemove", (e) => {
-    if (window.innerWidth <= 1040) return;
-    const nx = e.clientX / window.innerWidth - 0.5;
-    const ny = e.clientY / window.innerHeight - 0.5;
-    targetY = (hoverPanel ? -6 : -13) + nx * 9;
-    targetX = -ny * 5;
+  function refreshPanelRect() {
+    panelRect = panel3d ? panel3d.getBoundingClientRect() : null;
+  }
 
-    if (panel3d) {
-      const rect = panel3d.getBoundingClientRect();
-      const sx = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
-      const sy = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
-      panel3d.style.setProperty("--sheen-x", `${Math.max(0, Math.min(100, sx)).toFixed(1)}%`);
-      panel3d.style.setProperty("--sheen-y", `${Math.max(0, Math.min(100, sy)).toFixed(1)}%`);
+  function scheduleTilt() {
+    if (!tiltRaf) tiltRaf = requestAnimationFrame(tickTilt);
+  }
+
+  function tickTilt() {
+    tiltRaf = 0;
+    if (isThemeSwitching || document.hidden) return;
+
+    curY += (targetY - curY) * 0.095;
+    curX += (targetX - curX) * 0.095;
+
+    if (stage3d) {
+      stage3d.style.setProperty("--tilt-y", `${curY.toFixed(2)}deg`);
+      stage3d.style.setProperty("--tilt-x", `${curX.toFixed(2)}deg`);
     }
-  });
+    if (panel3d && pendingSheenX !== null) {
+      panel3d.style.setProperty("--sheen-x", `${pendingSheenX.toFixed(1)}%`);
+      panel3d.style.setProperty("--sheen-y", `${pendingSheenY.toFixed(1)}%`);
+      pendingSheenX = null;
+      pendingSheenY = null;
+    }
+
+    if (Math.abs(targetY - curY) > 0.015 || Math.abs(targetX - curX) > 0.015) {
+      tiltRaf = requestAnimationFrame(tickTilt);
+    }
+  }
+
+  window.addEventListener(
+    "mousemove",
+    (e) => {
+      if (window.innerWidth <= 1040 || !bootFinished) return;
+      const nx = e.clientX / window.innerWidth - 0.5;
+      const ny = e.clientY / window.innerHeight - 0.5;
+      targetY = (hoverPanel ? -6 : -13) + nx * 9;
+      targetX = -ny * 5;
+
+      if (!panelRect && panel3d) refreshPanelRect();
+      if (panelRect && panelRect.width > 0) {
+        pendingSheenX = Math.max(0, Math.min(100, ((e.clientX - panelRect.left) / panelRect.width) * 100));
+        pendingSheenY = Math.max(0, Math.min(100, ((e.clientY - panelRect.top) / panelRect.height) * 100));
+      }
+      scheduleTilt();
+    },
+    { passive: true }
+  );
+
+  window.addEventListener("resize", () => { panelRect = null; }, { passive: true });
 
   if (stage3d) {
-    stage3d.addEventListener("mouseenter", () => { hoverPanel = true; });
+    stage3d.addEventListener("mouseenter", () => {
+      hoverPanel = true;
+      refreshPanelRect();
+      scheduleTilt();
+    });
     stage3d.addEventListener("mouseleave", () => {
       hoverPanel = false;
       targetY = -13;
       targetX = 0;
+      scheduleTilt();
     });
   }
 
-  function tickTilt() {
-    if (!isThemeSwitching) {
-      curY += (targetY - curY) * 0.085;
-      curX += (targetX - curX) * 0.085;
-      if (stage3d) {
-        stage3d.style.setProperty("--tilt-y", `${curY.toFixed(2)}deg`);
-        stage3d.style.setProperty("--tilt-x", `${curX.toFixed(2)}deg`);
-      }
-    }
-    requestAnimationFrame(tickTilt);
-  }
-  tickTilt();
-
-  /* ── 6. Subtle Ambient Orbital Arcs & Floating Calibration Marks ─────── */
+  /* ── 6. Visibility-Aware Ambient Orbital Canvas ──────────────────────── */
   function initAmbientCanvas() {
     const canvas = $("#ambientCanvas");
     if (!canvas) return;
@@ -419,7 +454,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resize();
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", resize, { passive: true });
 
     const marks = Array.from({ length: 18 }, (_, i) => ({
       x: Math.random(),
@@ -431,61 +466,66 @@
     }));
 
     let angle = 0;
+    let rafId = 0;
+
     function draw() {
-      if (isThemeSwitching) {
-        requestAnimationFrame(draw);
-        return;
-      }
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      ctx.clearRect(0, 0, w, h);
+      rafId = 0;
+      if (document.hidden) return;
+      if (!isThemeSwitching && bootFinished) {
+        ctx.clearRect(0, 0, w, h);
 
-      // Large whisper-soft rotating calibration arc behind the 3D panel
-      const cx = w * 0.64;
-      const cy = h * 0.5;
-      const r = Math.min(w, h) * 0.42;
+        const cx = w * 0.64;
+        const cy = h * 0.5;
+        const r = Math.min(w, h) * 0.42;
 
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(angle);
-      ctx.strokeStyle = isDark ? "rgba(241,240,236,0.06)" : "rgba(17,18,20,0.065)";
-      ctx.lineWidth = 1;
-      ctx.setLineDash([8, 12]);
-      ctx.beginPath();
-      ctx.arc(0, 0, r, 0, Math.PI * 1.65);
-      ctx.stroke();
-
-      // Tiny orbital orange telemetry dot
-      ctx.setLineDash([]);
-      ctx.fillStyle = "rgba(255, 123, 0, 0.72)";
-      ctx.beginPath();
-      ctx.arc(r, 0, 2.8, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      // Drifting tiny '+' micro-crosshairs
-      for (const m of marks) {
-        m.x = (m.x + m.vx + 1) % 1;
-        m.y = (m.y + m.vy + 1) % 1;
-        const px = m.x * w;
-        const py = m.y * h;
-        ctx.strokeStyle = m.isOrange
-          ? "rgba(255, 123, 0, 0.34)"
-          : isDark
-            ? "rgba(241, 240, 236, 0.12)"
-            : "rgba(17, 18, 20, 0.11)";
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle);
+        ctx.strokeStyle = cachedIsDark ? "rgba(241,240,236,0.06)" : "rgba(17,18,20,0.065)";
         ctx.lineWidth = 1;
+        ctx.setLineDash([8, 12]);
         ctx.beginPath();
-        ctx.moveTo(px - m.size, py);
-        ctx.lineTo(px + m.size, py);
-        ctx.moveTo(px, py - m.size);
-        ctx.lineTo(px, py + m.size);
+        ctx.arc(0, 0, r, 0, Math.PI * 1.65);
         ctx.stroke();
-      }
 
-      angle += 0.0014;
-      requestAnimationFrame(draw);
+        ctx.setLineDash([]);
+        ctx.fillStyle = "rgba(255, 123, 0, 0.72)";
+        ctx.beginPath();
+        ctx.arc(r, 0, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        for (const m of marks) {
+          m.x = (m.x + m.vx + 1) % 1;
+          m.y = (m.y + m.vy + 1) % 1;
+          const px = m.x * w;
+          const py = m.y * h;
+          ctx.strokeStyle = m.isOrange
+            ? "rgba(255, 123, 0, 0.34)"
+            : cachedIsDark
+              ? "rgba(241, 240, 236, 0.12)"
+              : "rgba(17, 18, 20, 0.11)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(px - m.size, py);
+          ctx.lineTo(px + m.size, py);
+          ctx.moveTo(px, py - m.size);
+          ctx.lineTo(px, py + m.size);
+          ctx.stroke();
+        }
+
+        angle += 0.0014;
+      }
+      rafId = requestAnimationFrame(draw);
     }
-    draw();
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !rafId) {
+        rafId = requestAnimationFrame(draw);
+      }
+    });
+
+    rafId = requestAnimationFrame(draw);
   }
   initAmbientCanvas();
 
@@ -505,6 +545,7 @@
   }
 
   window.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (!bootFinished && (e.key === "Escape" || e.key === " " || e.key === "Enter")) {
       enterMainStage(false);
       return;
