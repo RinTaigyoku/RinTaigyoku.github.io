@@ -131,6 +131,15 @@
   function commitThemeDom(pref) {
     const effective = resolveEffectiveTheme(pref);
     document.documentElement.setAttribute("data-theme", effective);
+    if (themeToggle) {
+      themeToggle.setAttribute("data-mode", pref);
+      const titles = {
+        auto: `当前：跟随系统自适应 (${effective === "dark" ? "深色" : "浅色"}) · 点击切换 (T)`,
+        light: "当前：浅色模式 · 点击切换 (T)",
+        dark: "当前：深色模式 · 点击切换 (T)"
+      };
+      themeToggle.title = titles[pref] || titles.auto;
+    }
     if (themeModeTag) {
       themeModeTag.textContent = pref === "auto" ? "AUTO" : effective.toUpperCase();
     }
