@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RinTaigyoku // 桜都科技 — Arknights-T2D (T2D)</title>
-  <meta name="description" content="RinTaigyoku（桜都科技 / Sakura Tech-Rain）的莱茵生命风格个人介绍主页与 Arknights-T2D（T2D）官方识别入口。" />
+  <meta name="description" content="RinTaigyoku（桜都科技 / Sakura Tech-Rain）莱茵生命风格个人引导主页与 Arknights-T2D（T2D）识别入口。" />
   <meta name="keywords" content="Arknights-T2D, T2D, 明日方舟 T2D, RinTaigyoku, 桜都科技, Sakura Tech-Rain, 莱茵生命, Rhine Lab" />
   <meta name="author" content="RinTaigyoku" />
   <meta name="robots" content="index, follow" />
@@ -13,17 +13,17 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="RinTaigyoku // Arknights-T2D" />
   <meta property="og:title" content="RinTaigyoku // 桜都科技 — Arknights-T2D (T2D)" />
-  <meta property="og:description" content="RinTaigyoku（桜都科技）个人介绍主页与 Arknights-T2D（T2D）识别入口。" />
+  <meta property="og:description" content="RinTaigyoku（桜都科技）个人介绍主页与 Arknights-T2D（T2D）入口。" />
   <meta property="og:url" content="https://rintaigyoku.github.io/" />
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/90033375?v=4" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="RinTaigyoku // Arknights-T2D (T2D)" />
-  <meta name="twitter:description" content="RinTaigyoku（桜都科技）个人介绍主页与 Arknights-T2D（T2D）识别入口。" />
+  <meta name="twitter:description" content="RinTaigyoku（桜都科技）个人介绍主页与 Arknights-T2D（T2D）入口。" />
 
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Montserrat:wght@300;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Montserrat:wght@300;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/style.css" />
 
   <script type="application/ld+json">
@@ -36,7 +36,7 @@
         "alternateName": ["Arknights-T2D", "T2D", "桜都科技", "Sakura Tech-Rain"],
         "url": "https://rintaigyoku.github.io/",
         "inLanguage": "zh-CN",
-        "description": "RinTaigyoku（桜都科技）的个人介绍网站与 Arknights-T2D（T2D）识别入口。"
+        "description": "RinTaigyoku（桜都科技）个人介绍主页与 Arknights-T2D（T2D）入口。"
       },
       {
         "@type": "Person",
@@ -53,204 +53,112 @@
   </script>
 </head>
 <body>
-  <!-- Backdrop & 3D Stacked-Slab Infinity Ribbon -->
-  <div class="backdrop" aria-hidden="true"></div>
-  <canvas id="ribbonCanvas" aria-hidden="true"></canvas>
-  <div class="grain" aria-hidden="true"></div>
+  <div class="scene is-unactive" id="scene">
+    <div class="left-wash" aria-hidden="true"></div>
 
-  <!-- Architectural Left Rail Framing -->
-  <div class="rail-rule" aria-hidden="true"></div>
-  <div class="rail-marker" aria-hidden="true"></div>
-  <div class="edge-bar-mid" aria-hidden="true"></div>
-  <div class="edge-bar-foot" aria-hidden="true"></div>
+    <!-- Calibration Crosshair Matrix -->
+    <div class="crosshair-grid" aria-hidden="true">
+      <div class="crosshair"></div><div class="crosshair"></div>
+      <div class="crosshair"></div><div class="crosshair"></div>
+      <div class="crosshair"></div><div class="crosshair"></div>
+      <div class="crosshair"></div><div class="crosshair"></div>
+    </div>
 
-  <div class="stage" id="stage">
-    <!-- Top-Left Stacked Rhine Brand -->
-    <header class="brand-lockup">
-      <div class="b-l1" id="brand1">RINTAIGYOKU</div>
-      <div class="b-l2" id="brand2">SAKURA TECH-RAIN</div>
-      <div class="b-l3">
-        <span class="thin" id="brand3a">ARKNIGHTS</span>
-        <span class="bold" id="brand3b">T2D</span>
+    <!-- Top-Left Brand -->
+    <header class="top-brand">
+      <div class="tb-1" id="tb1">RINTAIGYOKU</div>
+      <div class="tb-2" id="tb2">SAKURA TECH-RAIN</div>
+      <div class="tb-3">
+        <span class="thin" id="tb3a">ARKNIGHTS</span>
+        <span class="bold" id="tb3b">T2D</span>
       </div>
     </header>
 
-    <!-- Top-Right Large Thin Clock -->
-    <div class="clock-block">
-      <div class="orange-dots" aria-hidden="true">
-        <i></i><i></i><i class="link-seg"></i><i></i><i></i>
+    <!-- Iconic Center -> Left Rail Black Core Box with X -> Vertical Line Animation -->
+    <div class="core-box" id="coreBox">
+      <span class="core-tag" id="coreTag">SECTION</span>
+      <div class="core-title">
+        <div id="coreTitle1">ARKNIGHTS</div>
+        <div id="coreTitle2">T2D</div>
       </div>
-      <div class="clock-time-wrap">
-        <span class="clock-hm" id="clockHM">00:00</span>
-        <span class="clock-sec" id="clockSec">00</span>
-      </div>
-      <div class="clock-date" id="clockDate">MON · 07 DEC 2026</div>
-      <div class="clock-node"><i></i><span>TERMINAL / ARKNIGHTS-T2D</span></div>
+      <div class="core-sub" id="coreSub">SAKURA TECH-RAIN</div>
     </div>
 
-    <!-- Left Architectural Info Rail -->
-    <aside class="left-rail">
-      <div class="rail-section">
-        <i class="dash-bar" aria-hidden="true"></i>
-        <div class="chip" id="railDbChip">SAKURA TECH-RAIN PROFILE</div>
-        <p class="rail-micro" id="railDbCopy">PERSONAL INTRODUCTION &amp; PUBLIC ARCHIVE NODE FOR RINTAIGYOKU. INDEXED UNDER ARKNIGHTS-T2D (T2D).</p>
-      </div>
-
-      <div class="rail-section">
-        <div class="chip" id="railLogChip">SYSTEM FEED</div>
-        <div class="rail-feed" id="railFeed"></div>
-      </div>
-
-      <div class="rail-section">
-        <i class="dash-bar" aria-hidden="true"></i>
-        <div class="rail-hints">
-          <span><b>T</b>THEME</span>
-          <span><b>G</b>GITHUB</span>
-        </div>
-        <div class="rail-section-label" id="railSectionLabel">T2D · PERSONAL PROFILE</div>
+    <!-- Far-Left Quiet Icon Dock -->
+    <aside class="left-dock" aria-label="快捷工具">
+      <span class="dock-chip">SAKURA TECH</span>
+      <div class="dock-icons">
+        <a class="dock-btn" href="https://github.com/RinTaigyoku" target="_blank" rel="noopener noreferrer" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
+          </svg>
+        </a>
+        <button class="dock-btn" id="themeToggle" type="button" title="切换深浅色主题 (T)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="8"/>
+            <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/>
+          </svg>
+        </button>
+        <button class="dock-btn" id="replayBtn" type="button" title="重播入场动画 (R)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </button>
       </div>
     </aside>
 
-    <!-- Center/Right Workspace: Callouts + Frosted Personnel Panel -->
-    <main class="main-workspace">
-      <div class="callout callout-top">
-        <div class="chip" id="callTopChip">INDEX ANCHOR</div>
-        <div class="callout-title" id="callTopTitle">ARKNIGHTS-T2D</div>
-        <div class="callout-sub" id="callTopSub">T2D · RINTAIGYOKU PERSONAL SITE</div>
-        <div class="callout-line"></div>
+    <!-- Right 3D Tilted Showcase Frame -->
+    <main class="stage-3d-wrap" id="stage3d">
+      <div class="panel-3d">
+        <section class="hero-card-col" aria-label="个人名片">
+          <div class="portrait-card">
+            <img id="avatarImg" src="https://avatars.githubusercontent.com/u/90033375?v=4" alt="RinTaigyoku Arknights-T2D 头像" />
+            <div class="portrait-scan" aria-hidden="true"></div>
+          </div>
+
+          <div class="nameplate-block">
+            <span class="np-badge" id="npBadge">CREATOR</span>
+            <div class="np-main"><h1 id="npName">RINTAIGYOKU</h1></div>
+            <div class="np-sub">
+              <div><i></i><span id="npLine1">桜都科技 · 开发者 / 音乐人 / UP主</span></div>
+              <div><i></i><span id="npLine2">ARKNIGHTS-T2D · PERSONAL INDEX</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nav-col" id="navCol" aria-label="导航与简介">
+          <nav class="nav-menu" id="navMenu"></nav>
+
+          <div class="about-view" id="aboutView">
+            <h2 class="about-title" id="aboutTitle">关于 RinTaigyoku</h2>
+            <p class="about-summary" id="aboutSummary">你好，我是 RinTaigyoku（桜都科技）。平时喜欢折腾代码与前端、业余做点音乐和视频，也是明日方舟与 Arknights-T2D（T2D）的同好与维护者。</p>
+            <div class="about-rows" id="aboutRows"></div>
+            <button class="about-back" id="aboutBack" type="button">← 返回导航</button>
+          </div>
+        </section>
       </div>
-
-      <div class="callout callout-bottom">
-        <div class="chip" id="callBotChip">AFFILIATION</div>
-        <div class="callout-title" id="callBotTitle">SAKURA TECH-RAIN</div>
-        <div class="callout-sub" id="callBotSub">桜都科技 · CODE · MUSIC · ACG</div>
-        <div class="callout-line"></div>
-      </div>
-
-      <!-- Frosted Acrylic Personnel File Card -->
-      <section class="personnel-panel" aria-label="RinTaigyoku 个人档案">
-        <div class="panel-rear" aria-hidden="true"></div>
-        <div class="panel-glass">
-          <div class="panel-hex" aria-hidden="true"></div>
-          <div class="ghost-name" id="ghostName" aria-hidden="true">RINTAIGYOKU</div>
-          <div class="ghost-info" aria-hidden="true">INFO</div>
-
-          <!-- Panel Header Tags -->
-          <div class="panel-top">
-            <div class="tags-l">
-              <i></i>
-              <span id="panelSecTag">SECTION PROFILE</span>
-              <span class="tags-slot"></span>
-            </div>
-            <div class="tags-r">
-              <span class="tag-outline" id="panelAccessTag">GENERAL ACCESS CONTENT</span>
-              <span class="tag-solid" id="panelOrgBadge">SAKURA TECH-RAIN</span>
-            </div>
-          </div>
-
-          <!-- Two-Column Personnel Body -->
-          <div class="panel-grid">
-            <div class="photo-col">
-              <div class="photo-frame">
-                <div class="photo-film">
-                  <img id="panelAvatar" src="https://avatars.githubusercontent.com/u/90033375?v=4" alt="RinTaigyoku Arknights-T2D 头像" />
-                  <span class="photo-stamp" id="photoStamp">ID // T2D</span>
-                </div>
-                <div class="photo-badge" aria-hidden="true">
-                  <svg width="16" height="10" viewBox="0 0 36 20" fill="none">
-                    <circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="2.4"/>
-                    <circle cx="26" cy="10" r="6.5" stroke="currentColor" stroke-width="2.4"/>
-                    <line x1="7.5" y1="10" x2="12.5" y2="10" stroke="currentColor" stroke-width="1.8"/>
-                    <line x1="10" y1="7.5" x2="10" y2="12.5" stroke="currentColor" stroke-width="1.8"/>
-                    <line x1="23.5" y1="10" x2="28.5" y2="10" stroke="currentColor" stroke-width="1.8"/>
-                  </svg>
-                </div>
-                <i class="tick t-tr"></i>
-                <i class="tick t-bl"></i>
-                <i class="tick t-br"></i>
-              </div>
-
-              <div class="rings-row" id="ringsRow"></div>
-            </div>
-
-            <div class="identity-col">
-              <div class="rank-row">
-                <span class="rank-pill" id="panelRank">CREATOR</span>
-                <span class="state-pill" id="panelState">ARKNIGHTS-T2D</span>
-              </div>
-
-              <div class="nameplate">
-                <h1 id="panelName">RINTAIGYOKU</h1>
-              </div>
-
-              <div class="file-strip">
-                <div class="tile-mini" id="tileCode">T2D</div>
-                <div class="file-info">
-                  <div class="file-loaded"><span id="loadedLabel">PERSONAL INFORMATION LOADED</span><i></i></div>
-                  <div class="file-meta" id="fileMeta">■ T2D-01   SAKURA TECH-RAIN</div>
-                </div>
-                <svg class="orange-emblem" width="58" height="28" viewBox="0 0 64 32" fill="none" aria-hidden="true">
-                  <path d="M18 6 C11 6 6 10.5 6 16 C6 21.5 11 26 18 26 C24.5 26 28 21.2 32 16 C36 10.8 39.5 6 46 6 C53 6 58 10.5 58 16 C58 21.5 53 26 46 26 C39.5 26 36 21.2 32 16 C28 10.8 24.5 6 18 6 Z" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/>
-                  <line x1="13.5" y1="16" x2="21.5" y2="16" stroke="currentColor" stroke-width="2.2"/>
-                  <line x1="17.5" y1="12" x2="17.5" y2="20" stroke="currentColor" stroke-width="2.2"/>
-                  <line x1="42.5" y1="16" x2="50.5" y2="16" stroke="currentColor" stroke-width="2.2"/>
-                </svg>
-              </div>
-
-              <div class="profile-card">
-                <div class="profile-card-head">PROFILE</div>
-                <dl class="profile-dl" id="profileDl">
-                  <dt>ROLE</dt><dd>开发者 · 音乐人 · UP主</dd>
-                  <dt>STACK</dt><dd>JS · PHP · HTML · XML · JSON</dd>
-                  <dt>GAMES</dt><dd>明日方舟 · 彩虹六号 · 第五人格</dd>
-                  <dt>INDEX</dt><dd>Arknights-T2D (T2D)</dd>
-                </dl>
-                <i class="profile-card-rule" aria-hidden="true"></i>
-                <span class="profile-card-foot" id="profileFoot">SAKURA TECH-RAIN.</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Bottom Dark Action Bar -->
-          <div class="access-bar-wrap">
-            <div class="access-head">
-              <span><i></i><span id="barTitle">PUBLIC ACCESS</span></span>
-              <span class="access-meta" id="barMeta">ARKNIGHTS-T2D · LEVEL-A</span>
-            </div>
-            <div class="access-bar">
-              <span class="access-bio" id="bioLine">桜都科技 · 探索代码、音乐、游戏与二次元世界</span>
-              <a class="access-cta" id="primaryBtn" href="https://github.com/RinTaigyoku" target="_blank" rel="noopener noreferrer">GITHUB →</a>
-            </div>
-          </div>
-        </div>
-      </section>
     </main>
 
-    <!-- Bottom Controls & Bilingual Subtitle -->
-    <footer class="footer-area">
-      <div class="footer-controls">
-        <button class="ft-btn" id="themeBtn" type="button" title="切换浅色 / 深色模式 (T)">
-          <i></i><span id="themeLabel">DARK MODE</span>
-        </button>
-        <a class="ft-btn" id="ftGithub" href="https://github.com/RinTaigyoku" target="_blank" rel="noopener noreferrer">
-          <i></i>GITHUB
-        </a>
-        <a class="ft-btn" id="ftReadme" href="https://github.com/RinTaigyoku/RinTaigyoku" target="_blank" rel="noopener noreferrer">
-          <i></i>README
-        </a>
-        <i class="ft-sep" aria-hidden="true"></i>
-        <div class="ft-sig">
-          <span id="poweredLeft">POWERED BY</span>
-          <b id="poweredRight">SAKURA TECH</b>
-          <i aria-hidden="true"></i>
-        </div>
+    <!-- Bottom-Right Creator Anchor -->
+    <div class="right-sign">
+      <div class="sign-block" aria-hidden="true"></div>
+      <div class="sign-text">
+        <div class="sign-role" id="signRole">CREATOR</div>
+        <div class="sign-name" id="signName">RINTAIGYOKU</div>
       </div>
+      <div class="sign-code" id="signCode">T2D</div>
+    </div>
 
-      <div class="subtitle-bar">
-        <div class="sub-zh" id="subZh">你好，我是 RinTaigyoku（桜都科技）— 欢迎访问 Arknights-T2D 个人主页。</div>
-        <div class="sub-en" id="subEn">RINTAIGYOKU · ARKNIGHTS-T2D PERSONAL PROFILE INTERFACE.</div>
-      </div>
-    </footer>
+    <!-- Minimal Footer -->
+    <div class="foot-left">
+      <span class="foot-bar" aria-hidden="true"></span>
+      <span id="footLeft">COPYRIGHT © 2026 RINTAIGYOKU</span>
+    </div>
+    <div class="foot-right">
+      <span id="footRight">ARKNIGHTS-T2D | SAKURA TECH-RAIN</span>
+      <span class="foot-bar" aria-hidden="true"></span>
+    </div>
   </div>
 
   <script src="./js/config.js"></script>
