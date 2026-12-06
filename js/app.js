@@ -105,9 +105,11 @@
     item.addEventListener("mouseenter", () => decodeText(enEl, orig, 240));
   });
 
-  /* ── 3. Adaptive System Light/Dark Mode (Auto + Manual Cycle) ────────── */
+  /* ── 3. Adaptive System Light/Dark Mode with Optical Aperture Motion ─── */
   const mediaDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const themeModeTag = $("#themeModeTag");
+  const themeToggle = $("#themeToggle");
+  const themeWave = $("#themeWave");
 
   function getStoredPref() {
     try {
@@ -118,13 +120,16 @@
     }
   }
 
-  function applyThemePref(pref) {
-    const effective =
-      pref === "auto"
-        ? mediaDark && mediaDark.matches
-          ? "dark"
-          : "light"
-        : pref;
+  function resolveEffectiveTheme(pref) {
+    return pref === "auto"
+      ? mediaDark && mediaDark.matches
+        ? "dark"
+        : "light"
+      : pref;
+  }
+
+  function commitThemeDom(pref) {
+    const effective = resolveEffectiveTheme(pref);
     document.documentElement.setAttribute("data-theme", effective);
     if (themeModeTag) {
       themeModeTag.textContent = pref === "auto" ? "AUTO" : effective.toUpperCase();
@@ -135,20 +140,91 @@
     } catch (_) {}
   }
 
+  function getToggleOrigin(evt) {
+    if (evt && typeof evt.clientX === "number" && (evt.clientX || evt.clientY)) {
+      return { x: evt.clientX, y: evt.clientY };
+    }
+    if (themeToggle) {
+      const r = themeToggle.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      }
+    }
+    return { x: window.innerWidth * 0.06, y: window.innerHeight * 0.45 };
+  }
+
+  function fireThemeWave(x, y, maxRadius) {
+    if (!themeWave) return;
+    themeWave.style.setProperty("--wx", `${x}px`);
+    themeWave.style.setProperty("--wy", `${y}px`);
+    themeWave.style.setProperty("--wscale", `${Math.ceil((maxRadius * 2) / 24)}`);
+    themeWave.classList.remove("is-rippling");
+    void themeWave.offsetWidth;
+    themeWave.classList.add("is-rippling");
+  }
+
+  function applyThemePref(pref, animate, evt) {
+    const prevEffective = document.documentElement.getAttribute("data-theme") || "light";
+    const nextEffective = resolveEffectiveTheme(pref);
+
+    if (!animate || prevEffective === nextEffective) {
+      commitThemeDom(pref);
+      if (animate && themeModeTag) {
+        decodeText(themeModeTag, pref === "auto" ? "AUTO" : nextEffective.toUpperCase(), 220);
+      }
+      return;
+    }
+
+    const { x, y } = getToggleOrigin(evt);
+    const maxRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    fireThemeWave(x, y, maxRadius);
+
+    if (typeof document.startViewTransition === "function") {
+      const vt = document.startViewTransition(() => {
+        commitThemeDom(pref);
+      });
+      vt.ready
+        .then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${maxRadius}px at ${x}px ${y}px)`
+              ]
+            },
+            {
+              duration: 680,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              pseudoElement: "::view-transition-new(root)"
+            }
+          );
+        })
+        .catch(() => {});
+    } else {
+      commitThemeDom(pref);
+    }
+
+    if (themeModeTag) {
+      decodeText(themeModeTag, pref === "auto" ? "AUTO" : nextEffective.toUpperCase(), 260);
+    }
+  }
+
   let themePref = getStoredPref();
-  applyThemePref(themePref);
+  applyThemePref(themePref, false);
 
   if (mediaDark) {
     const onSystemChange = () => {
-      if (themePref === "auto") applyThemePref("auto");
+      if (themePref === "auto") applyThemePref("auto", true);
     };
     if (mediaDark.addEventListener) mediaDark.addEventListener("change", onSystemChange);
     else if (mediaDark.addListener) mediaDark.addListener(onSystemChange);
   }
 
-  function cycleTheme() {
-    // Instant visual feedback: from AUTO jump to opposite of current effective theme,
-    // then next click flips to the other theme, then back to AUTO.
+  function cycleTheme(evt) {
     const currentEffective = document.documentElement.getAttribute("data-theme") || "light";
     if (themePref === "auto") {
       themePref = currentEffective === "dark" ? "light" : "dark";
@@ -157,11 +233,10 @@
     } else {
       themePref = mediaDark && !mediaDark.matches ? "auto" : "dark";
     }
-    applyThemePref(themePref);
+    applyThemePref(themePref, true, evt);
   }
 
-  const themeToggle = $("#themeToggle");
-  if (themeToggle) themeToggle.addEventListener("click", cycleTheme);
+  if (themeToggle) themeToggle.addEventListener("click", (e) => cycleTheme(e));
 
   /* ── 4. Five-Beat Cinematic Rhine Lab Entrance Choreography ─────────── */
   const scene = $("#scene");
