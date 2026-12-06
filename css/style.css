@@ -103,7 +103,7 @@ body {
   transition: background-color 0.55s var(--ease-snappy), color 0.55s var(--ease-snappy);
 }
 
-/* Smooth View Transition Circular Aperture for Theme Switch */
+/* GPU-Accelerated Linear Optical Wipe for Theme Switch (Locked 60/120fps) */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -115,58 +115,44 @@ body {
 ::view-transition-new(root) {
   z-index: 9998;
 }
-::view-transition-group(theme-wave) {
-  z-index: 10001;
+
+/* Disable redundant element color transitions while View Transition composites */
+.is-vt-switching,
+.is-vt-switching * {
+  transition: none !important;
 }
 
-/* Synchronized Rhine Orange Optical Ring Expanding on Theme Switch */
+/* Razor-thin Hardware-Accelerated Rhine Orange Scanline (translate3d only) */
 .theme-wave {
-  view-transition-name: theme-wave;
   position: fixed;
   z-index: 10000;
-  left: var(--wx, 50%);
-  top: var(--wy, 50%);
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 1.5px solid var(--accent-orange);
-  box-shadow: 0 0 18px rgba(255, 123, 0, 0.35);
-  transform: translate(-50%, -50%) scale(0);
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: var(--accent-orange);
   opacity: 0;
+  transform: translate3d(-4px, 0, 0);
+  will-change: transform, opacity;
   pointer-events: none;
 }
 
 .theme-wave.is-rippling {
-  animation: themeRipple 0.72s var(--ease-snappy) forwards;
+  animation: opticalSweep 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes themeRipple {
+@keyframes opticalSweep {
   0% {
-    transform: translate(-50%, -50%) scale(0.4);
+    transform: translate3d(-4px, 0, 0);
     opacity: 0.95;
   }
-  70% {
-    opacity: 0.45;
+  85% {
+    opacity: 0.85;
   }
   100% {
-    transform: translate(-50%, -50%) scale(var(--wscale, 120));
+    transform: translate3d(100vw, 0, 0);
     opacity: 0;
   }
-}
-
-/* Fallback Smooth Color Transitions Across Key Surfaces */
-.panel-3d,
-.portrait-card,
-.np-main,
-.np-sub,
-.np-badge,
-.core-face,
-.dock-chip,
-.sign-block,
-.foot-bar,
-.right-sign,
-.left-dock {
-  transition-property: background-color, color, border-color, box-shadow, opacity, transform, clip-path;
 }
 
 /* Distinct Animated Icons for AUTO / LIGHT / DARK Modes */
@@ -175,8 +161,8 @@ body {
   width: 19px;
   height: 19px;
   opacity: 0;
-  transform: scale(0.55) rotate(-45deg);
-  transition: opacity 0.35s var(--ease-expo), transform 0.45s var(--ease-expo);
+  transform: scale(0.6) rotate(-35deg);
+  transition: opacity 0.28s var(--ease-expo), transform 0.36s var(--ease-expo);
   pointer-events: none;
 }
 

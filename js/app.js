@@ -149,76 +149,61 @@
     } catch (_) {}
   }
 
-  function getToggleOrigin(evt) {
-    if (evt && typeof evt.clientX === "number" && (evt.clientX || evt.clientY)) {
-      return { x: evt.clientX, y: evt.clientY };
-    }
-    if (themeToggle) {
-      const r = themeToggle.getBoundingClientRect();
-      if (r.width > 0 && r.height > 0) {
-        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-      }
-    }
-    return { x: window.innerWidth * 0.06, y: window.innerHeight * 0.45 };
-  }
+  let isThemeSwitching = false;
 
-  function fireThemeWave(x, y, maxRadius) {
+  function fireScanSweep() {
     if (!themeWave) return;
-    themeWave.style.setProperty("--wx", `${x}px`);
-    themeWave.style.setProperty("--wy", `${y}px`);
-    themeWave.style.setProperty("--wscale", `${Math.ceil((maxRadius * 2) / 24)}`);
     themeWave.classList.remove("is-rippling");
     void themeWave.offsetWidth;
     themeWave.classList.add("is-rippling");
   }
 
-  function applyThemePref(pref, animate, evt) {
+  function applyThemePref(pref, animate) {
     const prevEffective = document.documentElement.getAttribute("data-theme") || "light";
     const nextEffective = resolveEffectiveTheme(pref);
 
     if (!animate || prevEffective === nextEffective) {
       commitThemeDom(pref);
       if (animate && themeModeTag) {
-        decodeText(themeModeTag, pref === "auto" ? "AUTO" : nextEffective.toUpperCase(), 220);
+        decodeText(themeModeTag, pref === "auto" ? "AUTO" : nextEffective.toUpperCase(), 200);
       }
       return;
     }
 
-    const { x, y } = getToggleOrigin(evt);
-    const maxRadius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
-    );
-
-    fireThemeWave(x, y, maxRadius);
-
     if (typeof document.startViewTransition === "function") {
+      isThemeSwitching = true;
+      document.documentElement.classList.add("is-vt-switching");
       const vt = document.startViewTransition(() => {
         commitThemeDom(pref);
       });
       vt.ready
         .then(() => {
+          fireScanSweep();
           document.documentElement.animate(
             {
-              clipPath: [
-                `circle(0px at ${x}px ${y}px)`,
-                `circle(${maxRadius}px at ${x}px ${y}px)`
-              ]
+              clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"]
             },
             {
-              duration: 680,
+              duration: 380,
               easing: "cubic-bezier(0.22, 1, 0.36, 1)",
               pseudoElement: "::view-transition-new(root)"
             }
           );
         })
         .catch(() => {});
+      vt.finished.finally(() => {
+        isThemeSwitching = false;
+        document.documentElement.classList.remove("is-vt-switching");
+        if (themeModeTag) {
+          decodeText(themeModeTag, pref === "auto" ? "AUTO" : nextEffective.toUpperCase(), 220);
+        }
+      });
     } else {
+      fireScanSweep();
       commitThemeDom(pref);
-    }
-
-    if (themeModeTag) {
-      decodeText(themeModeTag, pref === "auto" ? "AUTO" : nextEffective.toUpperCase(), 260);
+      if (themeModeTag) {
+        decodeText(themeModeTag, pref === "auto" ? "AUTO" : nextEffective.toUpperCase(), 220);
+      }
     }
   }
 
@@ -233,7 +218,8 @@
     else if (mediaDark.addListener) mediaDark.addListener(onSystemChange);
   }
 
-  function cycleTheme(evt) {
+  function cycleTheme() {
+    if (isThemeSwitching) return;
     const currentEffective = document.documentElement.getAttribute("data-theme") || "light";
     if (themePref === "auto") {
       themePref = currentEffective === "dark" ? "light" : "dark";
@@ -242,10 +228,10 @@
     } else {
       themePref = mediaDark && !mediaDark.matches ? "auto" : "dark";
     }
-    applyThemePref(themePref, true, evt);
+    applyThemePref(themePref, true);
   }
 
-  if (themeToggle) themeToggle.addEventListener("click", (e) => cycleTheme(e));
+  if (themeToggle) themeToggle.addEventListener("click", () => cycleTheme());
 
   /* ── 4. Five-Beat Cinematic Rhine Lab Entrance Choreography ─────────── */
   const scene = $("#scene");
@@ -405,11 +391,13 @@
   }
 
   function tickTilt() {
-    curY += (targetY - curY) * 0.085;
-    curX += (targetX - curX) * 0.085;
-    if (stage3d) {
-      stage3d.style.setProperty("--tilt-y", `${curY.toFixed(2)}deg`);
-      stage3d.style.setProperty("--tilt-x", `${curX.toFixed(2)}deg`);
+    if (!isThemeSwitching) {
+      curY += (targetY - curY) * 0.085;
+      curX += (targetX - curX) * 0.085;
+      if (stage3d) {
+        stage3d.style.setProperty("--tilt-y", `${curY.toFixed(2)}deg`);
+        stage3d.style.setProperty("--tilt-x", `${curX.toFixed(2)}deg`);
+      }
     }
     requestAnimationFrame(tickTilt);
   }
@@ -444,6 +432,10 @@
 
     let angle = 0;
     function draw() {
+      if (isThemeSwitching) {
+        requestAnimationFrame(draw);
+        return;
+      }
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
       ctx.clearRect(0, 0, w, h);
 
