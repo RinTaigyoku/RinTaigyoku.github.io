@@ -1,35 +1,71 @@
 /**
- * 极简个人介绍页配置
- * 直接修改以下文字或链接即可更新页面，无需改动 HTML/CSS。
+ * RHINE-LOCK STYLE PERSONAL PROFILE CONFIG
+ * 修改本文件即可快速自定义全部文字、头像与链接。
  */
 window.SITE_CONFIG = {
-  brand: {
+  header: {
     line1: "RINTAIGYOKU",
     line2: "SAKURA TECH-RAIN",
-    line3Left: "ARKNIGHTS",
-    line3Right: "T2D",
-    rev: "REV 1.0 · PROFILE"
+    line3a: "ARKNIGHTS",
+    line3b: "T2D"
   },
-  hero: {
-    title: "RinTaigyoku",
-    subtitleEn: "ARKNIGHTS-T2D  ·  SAKURA TECH-RAIN",
-    tagline: "桜都科技 · 技术爱好者 · 业余音乐人 · UP主",
-    intro: "热衷于代码与前端折腾、业余音乐与视频创作，以及二次元与游戏文化；同时是 Arknights-T2D（T2D）的个人主页入口。"
+  rail: {
+    dbChip: "SAKURA TECH-RAIN PROFILE",
+    dbCopy:
+      "PERSONAL INTRODUCTION & PUBLIC ARCHIVE NODE FOR RINTAIGYOKU. INDEXED UNDER ARKNIGHTS-T2D (T2D) THROUGH THE ANALYSIS INTERFACE.",
+    logChip: "SYSTEM FEED",
+    logs: [
+      "LINK ESTABLISHED · RINTAIGYOKU",
+      "INDEX ANCHOR · ARKNIGHTS-T2D / T2D",
+      "ROLES · DEV / MUSICIAN / UP",
+      "AFFILIATION · SAKURA TECH-RAIN",
+      "STATUS · PUBLIC ACCESS READY"
+    ],
+    sectionLabel: "T2D · PERSONAL PROFILE"
   },
-  specs: [
-    { key: "STACK", value: "JavaScript · PHP · HTML · XML · JSON" },
-    { key: "GAMES", value: "明日方舟 · 彩虹六号 · 第五人格 · 王者荣耀" },
-    { key: "FOCUS", value: "二次元 · 音乐 · 游戏 · 资源收集 · Arknights-T2D" }
-  ],
-  links: [
-    { labelZh: "访问 GITHUB", labelEn: "GITHUB PROFILE", url: "https://github.com/RinTaigyoku" },
-    { labelZh: "个人名片", labelEn: "README", url: "https://github.com/RinTaigyoku/RinTaigyoku" }
-  ],
+  callouts: {
+    topChip: "INDEX ANCHOR",
+    topTitle: "ARKNIGHTS-T2D",
+    topSub: "T2D · RINTAIGYOKU PERSONAL SITE",
+    bottomChip: "AFFILIATION",
+    bottomTitle: "SAKURA TECH-RAIN",
+    bottomSub: "桜都科技 · CODE · MUSIC · ACG"
+  },
+  panel: {
+    sectionTag: "SECTION PROFILE",
+    accessTag: "GENERAL ACCESS CONTENT",
+    orgBadge: "SAKURA TECH-RAIN",
+    rank: "CREATOR",
+    state: "ARKNIGHTS-T2D",
+    displayName: "RINTAIGYOKU",
+    avatarUrl: "https://avatars.githubusercontent.com/u/90033375?v=4",
+    photoStamp: "ID // T2D",
+    tileCode: "T2D",
+    loadedLabel: "PERSONAL INFORMATION LOADED",
+    fileMeta: "■ T2D-01   SAKURA TECH-RAIN",
+    rings: [
+      { label: "DEV", active: true },
+      { label: "MUS", active: true },
+      { label: "ACG", active: false }
+    ],
+    profileRows: [
+      { key: "ROLE", value: "开发者 · 音乐人 · UP主" },
+      { key: "STACK", value: "JS · PHP · HTML · XML · JSON" },
+      { key: "GAMES", value: "明日方舟 · 彩虹六号 · 第五人格" },
+      { key: "INDEX", value: "Arknights-T2D (T2D)" }
+    ],
+    profileFoot: "SAKURA TECH-RAIN.",
+    barTitle: "PUBLIC ACCESS",
+    barMeta: "ARKNIGHTS-T2D · LEVEL-A",
+    bioLine: "桜都科技 · 探索代码、音乐、游戏与二次元世界",
+    primaryUrl: "https://github.com/RinTaigyoku",
+    primaryText: "GITHUB →",
+    readmeUrl: "https://github.com/RinTaigyoku/RinTaigyoku"
+  },
   footer: {
-    indexLabel: "[ 01 / 01 ] PERSONAL DOSSIER",
-    captionZh: "Arknights-T2D · 个人介绍主页",
-    captionEn: "RINTAIGYOKU PERSONAL INTERFACE",
-    idConfirmed: "· ID CONFIRMED : T2D",
-    poweredBy: "POWERED BY SAKURA TECH-RAIN"
+    subtitleZh: "你好，我是 RinTaigyoku（桜都科技）— 欢迎访问 Arknights-T2D 个人主页。",
+    subtitleEn: "RINTAIGYOKU · ARKNIGHTS-T2D PERSONAL PROFILE INTERFACE.",
+    poweredByLeft: "POWERED BY",
+    poweredByRight: "SAKURA TECH"
   }
 };
