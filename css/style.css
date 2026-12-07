@@ -19,8 +19,8 @@
   --grid-dot: rgba(17, 18, 20, 0.055);
   --col-fill: rgba(255, 255, 255, 0.48);
   --col-border: rgba(17, 18, 20, 0.065);
-  --orb-a: rgba(255, 255, 255, 0.52);
-  --orb-b: rgba(185, 228, 50, 0.09);
+  --orb-a: rgba(255, 255, 255, 0.56);
+  --orb-b: rgba(215, 212, 204, 0.42);
   --card: #ffffff;
   --card-glass-a: rgba(255, 255, 255, 0.74);
   --card-glass-b: rgba(248, 247, 244, 0.42);
@@ -67,8 +67,8 @@
     --grid-dot: rgba(236, 240, 246, 0.055);
     --col-fill: rgba(255, 255, 255, 0.036);
     --col-border: rgba(255, 255, 255, 0.07);
-    --orb-a: rgba(206, 218, 232, 0.09);
-    --orb-b: rgba(185, 228, 50, 0.075);
+    --orb-a: rgba(210, 220, 234, 0.085);
+    --orb-b: rgba(160, 172, 190, 0.065);
     --card: #181b20;
     --card-glass-a: rgba(28, 32, 39, 0.7);
     --card-glass-b: rgba(18, 21, 26, 0.42);
@@ -100,8 +100,8 @@
   --grid-dot: rgba(236, 240, 246, 0.055);
   --col-fill: rgba(255, 255, 255, 0.036);
   --col-border: rgba(255, 255, 255, 0.07);
-  --orb-a: rgba(206, 218, 232, 0.09);
-  --orb-b: rgba(185, 228, 50, 0.075);
+  --orb-a: rgba(210, 220, 234, 0.085);
+  --orb-b: rgba(160, 172, 190, 0.065);
   --card: #181b20;
   --card-glass-a: rgba(28, 32, 39, 0.7);
   --card-glass-b: rgba(18, 21, 26, 0.42);

@@ -463,7 +463,7 @@
     });
   }
 
-  /* ── 6. Visibility-Aware 3D Rhine Infinity Sculpture & Orbital Canvas ── */
+  /* ── 6. Continuous Smooth 3D Monochrome Rhine Ribbon & Calibration Canvas ─ */
   function initAmbientCanvas() {
     const canvas = $("#ambientCanvas");
     if (!canvas) return;
@@ -481,34 +481,59 @@
     resize();
     window.addEventListener("resize", resize, { passive: true });
 
-    const marks = Array.from({ length: 16 }, (_, i) => ({
+    const marks = Array.from({ length: 14 }, (_, i) => ({
       x: Math.random(),
       y: Math.random(),
-      vx: (Math.random() - 0.5) * 0.00012,
-      vy: -0.00008 - Math.random() * 0.00012,
-      size: 3 + (i % 3) * 1.3,
-      isLime: i % 6 === 0
+      vx: (Math.random() - 0.5) * 0.0001,
+      vy: -0.00007 - Math.random() * 0.0001,
+      size: 2.8 + (i % 3) * 1.1
     }));
 
-    const SLICES = 200; // High-density smooth architectural porcelain/titanium slices
+    const SEGS = 144;
     let t = 0;
     let rafId = 0;
 
-    function project(x, y, z, cx, cy, sc) {
-      const fov = 4.8;
-      const p = fov / (fov + z);
-      return { x: cx + x * sc * p, y: cy + y * sc * p, z };
+    function norm3(v) {
+      const len = Math.hypot(v[0], v[1], v[2]) || 1;
+      return [v[0] / len, v[1] / len, v[2] / len];
     }
 
-    function rotY(x, y, z, a) {
-      const c = Math.cos(a), s = Math.sin(a);
-      return [x * c + z * s, y, -x * s + z * c];
+    function cross3(a, b) {
+      return [
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0]
+      ];
     }
 
-    function rotX(x, y, z, a) {
-      const c = Math.cos(a), s = Math.sin(a);
-      return [x, y * c - z * s, y * s + z * c];
+    function dot3(a, b) {
+      return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
     }
+
+    function rotY(v, a) {
+      const c = Math.cos(a), s = Math.sin(a);
+      return [v[0] * c + v[2] * s, v[1], -v[0] * s + v[2] * c];
+    }
+
+    function rotX(v, a) {
+      const c = Math.cos(a), s = Math.sin(a);
+      return [v[0], v[1] * c - v[2] * s, v[1] * s + v[2] * c];
+    }
+
+    function curvePt(u) {
+      const s = Math.sin(u);
+      const c = Math.cos(u);
+      const d = 1 + 0.45 * s * s;
+      return [(1.72 * c) / d, (1.28 * s * c) / d, 0.46 * Math.sin(2 * u)];
+    }
+
+    function project(v, cx, cy, sc) {
+      const fov = 5.0;
+      const p = fov / (fov + v[2]);
+      return { x: cx + v[0] * sc * p, y: cy + v[1] * sc * p, z: v[2] };
+    }
+
+    const lightDir = norm3([-0.42, -0.58, -0.7]);
 
     function draw() {
       rafId = 0;
@@ -516,116 +541,151 @@
       if (!isThemeSwitching && bootFinished) {
         ctx.clearRect(0, 0, w, h);
 
-        // 1) Silky Porcelain/Titanium 3D Stacked-Slab Rhine Infinity Sculpture (ZERO orange)
-        const rCx = w * 0.49;
+        // 1) True Continuous Seamless 3D Silk/Titanium Möbius Ribbon (Pure Monochrome)
+        const rCx = w * 0.48;
         const rCy = h * 0.52;
-        const rScale = Math.min(w, h) * 0.315;
-        const ay = 0.24 + Math.sin(t * 0.3) * 0.13;
-        const ax = -0.22 + Math.cos(t * 0.24) * 0.08;
-        const slabs = [];
+        const rScale = Math.min(w, h) * 0.31;
+        const ay = 0.22 + Math.sin(t * 0.28) * 0.14;
+        const ax = -0.2 + Math.cos(t * 0.22) * 0.09;
+        const halfW = 0.23;
 
-        for (let i = 0; i < SLICES; i++) {
-          const u = (i / SLICES) * Math.PI * 2 + t * 0.07;
-          const sinU = Math.sin(u);
-          const cosU = Math.cos(u);
-          const denom = 1 + sinU * sinU * 0.48;
-          const px = (1.68 * cosU) / denom;
-          const py = (1.26 * sinU * cosU) / denom;
-          const pz = 0.42 * Math.sin(u * 2 + 0.35);
+        const edgeA3 = [];
+        const edgeB3 = [];
+        const edgeA2 = [];
+        const edgeB2 = [];
 
-          const twist = u * 1.5 + t * 0.18;
-          const hw = 0.2;
-          const hh = 0.062;
-          const nx = Math.cos(twist);
-          const ny = Math.sin(twist);
+        for (let i = 0; i <= SEGS; i++) {
+          const u = (i / SEGS) * Math.PI * 2;
+          const p0 = curvePt(u);
+          const pNext = curvePt(u + 0.005);
+          const pPrev = curvePt(u - 0.005);
+          const tan = norm3([pNext[0] - pPrev[0], pNext[1] - pPrev[1], pNext[2] - pPrev[2]]);
 
-          const pts = [
-            [px + nx * hw, py + ny * hw, pz + hh],
-            [px - nx * hw, py - ny * hw, pz + hh],
-            [px - nx * hw, py - ny * hw, pz - hh],
-            [px + nx * hw, py + ny * hw, pz - hh]
-          ].map(([x, y, z]) => {
-            let r = rotY(x, y, z, ay);
-            r = rotX(r[0], r[1], r[2], ax);
-            return project(r[0], r[1], r[2], rCx, rCy, rScale);
-          });
+          // Stable parallel frame (no sudden flipping)
+          const up = [0, 0, 1];
+          const binorm = norm3(cross3(tan, up));
+          const norm = norm3(cross3(binorm, tan));
 
-          const avgZ = (pts[0].z + pts[1].z + pts[2].z + pts[3].z) * 0.25;
-          const shade = Math.max(0, Math.min(1, 0.54 - avgZ * 0.38 + ny * 0.24));
-          const rim = Math.pow(Math.max(0, Math.sin(u * 2 - t * 0.5)), 10);
-          slabs.push({ pts, z: avgZ, shade, rim });
+          // Integer full twist around 2*PI so seam closes seamlessly
+          const twist = u + t * 0.22;
+          const ct = Math.cos(twist);
+          const st = Math.sin(twist);
+          const span = [
+            norm[0] * ct + binorm[0] * st,
+            norm[1] * ct + binorm[1] * st,
+            norm[2] * ct + binorm[2] * st
+          ];
+
+          let a3 = [p0[0] + span[0] * halfW, p0[1] + span[1] * halfW, p0[2] + span[2] * halfW];
+          let b3 = [p0[0] - span[0] * halfW, p0[1] - span[1] * halfW, p0[2] - span[2] * halfW];
+
+          a3 = rotX(rotY(a3, ay), ax);
+          b3 = rotX(rotY(b3, ay), ax);
+
+          edgeA3.push(a3);
+          edgeB3.push(b3);
+          edgeA2.push(project(a3, rCx, rCy, rScale));
+          edgeB2.push(project(b3, rCx, rCy, rScale));
         }
 
-        slabs.sort((a, b) => b.z - a.z);
+        // Build seamless connected quads between slice i and slice i+1
+        const quads = [];
+        for (let i = 0; i < SEGS; i++) {
+          const a0 = edgeA3[i], b0 = edgeB3[i], a1 = edgeA3[i + 1], b1 = edgeB3[i + 1];
+          const e1 = [a1[0] - a0[0], a1[1] - a0[1], a1[2] - a0[2]];
+          const e2 = [b0[0] - a0[0], b0[1] - a0[1], b0[2] - a0[2]];
+          const fn = norm3(cross3(e1, e2));
+          const ndotl = Math.abs(dot3(fn, lightDir));
+          const spec = Math.pow(ndotl, 6);
+          const avgZ = (a0[2] + b0[2] + a1[2] + b1[2]) * 0.25;
+          quads.push({
+            p: [edgeA2[i], edgeB2[i], edgeB2[i + 1], edgeA2[i + 1]],
+            z: avgZ,
+            diff: ndotl,
+            spec
+          });
+        }
 
-        for (let i = 0; i < slabs.length; i++) {
-          const s = slabs[i];
-          const c = s.pts;
+        quads.sort((a, b) => b.z - a.z);
+
+        for (let i = 0; i < quads.length; i++) {
+          const q = quads[i];
+          const p = q.p;
           ctx.beginPath();
-          ctx.moveTo(c[0].x, c[0].y);
-          ctx.lineTo(c[1].x, c[1].y);
-          ctx.lineTo(c[2].x, c[2].y);
-          ctx.lineTo(c[3].x, c[3].y);
+          ctx.moveTo(p[0].x, p[0].y);
+          ctx.lineTo(p[1].x, p[1].y);
+          ctx.lineTo(p[2].x, p[2].y);
+          ctx.lineTo(p[3].x, p[3].y);
           ctx.closePath();
 
           if (cachedIsDark) {
-            const v = Math.round(32 + s.shade * 52);
-            ctx.fillStyle = `rgba(${v + 4}, ${v + 8}, ${v + 15}, 0.84)`;
-            ctx.strokeStyle =
-              s.rim > 0.36
-                ? `rgba(185, 228, 50, ${(0.18 + s.rim * 0.34).toFixed(2)})`
-                : `rgba(226, 234, 244, ${(0.05 + s.shade * 0.14).toFixed(2)})`;
+            const lum = Math.round(24 + q.diff * 46 + q.spec * 42);
+            const fill = `rgba(${lum}, ${lum + 3}, ${lum + 9}, 0.86)`;
+            ctx.fillStyle = fill;
+            ctx.strokeStyle = fill; // Matching 0.6px hairline eliminates subpixel cracks cleanly
+            ctx.lineWidth = 0.7;
+            ctx.fill();
+            ctx.stroke();
+
+            // Crisp monochrome silver outer rim rails only (edge 0->3 and 1->2)
+            ctx.strokeStyle = `rgba(235, 240, 248, ${(0.12 + q.spec * 0.36).toFixed(2)})`;
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(p[0].x, p[0].y);
+            ctx.lineTo(p[3].x, p[3].y);
+            ctx.moveTo(p[1].x, p[1].y);
+            ctx.lineTo(p[2].x, p[2].y);
+            ctx.stroke();
           } else {
-            const rv = Math.round(212 + s.shade * 41);
-            const gv = Math.round(210 + s.shade * 42);
-            const bv = Math.round(205 + s.shade * 43);
-            ctx.fillStyle = `rgba(${rv}, ${gv}, ${bv}, 0.88)`;
-            ctx.strokeStyle =
-              s.rim > 0.38
-                ? `rgba(125, 168, 30, ${(0.16 + s.rim * 0.26).toFixed(2)})`
-                : `rgba(92, 88, 82, ${(0.07 + (1 - s.shade) * 0.11).toFixed(2)})`;
+            const lum = Math.round(196 + q.diff * 44 + q.spec * 15);
+            const fill = `rgba(${lum}, ${lum - 1}, ${lum - 5}, 0.9)`;
+            ctx.fillStyle = fill;
+            ctx.strokeStyle = fill;
+            ctx.lineWidth = 0.7;
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.strokeStyle = `rgba(60, 58, 54, ${(0.08 + (1 - q.diff) * 0.14).toFixed(2)})`;
+            ctx.lineWidth = 0.85;
+            ctx.beginPath();
+            ctx.moveTo(p[0].x, p[0].y);
+            ctx.lineTo(p[3].x, p[3].y);
+            ctx.moveTo(p[1].x, p[1].y);
+            ctx.lineTo(p[2].x, p[2].y);
+            ctx.stroke();
           }
-          ctx.lineWidth = 0.65;
-          ctx.fill();
-          ctx.stroke();
         }
 
-        // 2) Whisper-thin rotating calibration arc behind the 3D panel
+        // 2) Whisper-quiet monochrome calibration arc behind 3D card
         const cx = w * 0.64;
         const cy = h * 0.5;
         const rad = Math.min(w, h) * 0.42;
 
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.rotate(t * 0.16);
-        ctx.strokeStyle = cachedIsDark ? "rgba(241,240,236,0.09)" : "rgba(17,18,20,0.08)";
+        ctx.rotate(t * 0.14);
+        ctx.strokeStyle = cachedIsDark ? "rgba(241,240,236,0.075)" : "rgba(17,18,20,0.075)";
         ctx.lineWidth = 1;
-        ctx.setLineDash([8, 12]);
+        ctx.setLineDash([8, 14]);
         ctx.beginPath();
         ctx.arc(0, 0, rad, 0, Math.PI * 1.65);
         ctx.stroke();
 
         ctx.setLineDash([]);
-        ctx.fillStyle = cachedIsDark ? "rgba(185, 228, 50, 0.82)" : "rgba(125, 168, 30, 0.82)";
+        ctx.fillStyle = cachedIsDark ? "rgba(241, 240, 236, 0.5)" : "rgba(17, 18, 20, 0.4)";
         ctx.beginPath();
-        ctx.arc(rad, 0, 2.8, 0, Math.PI * 2);
+        ctx.arc(rad, 0, 2.4, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
 
-        // 3) Drifting tiny '+' micro-crosshairs (Pure Silver & Subtle Rhine Lime)
+        // 3) Quiet monochrome drifting '+' calibration micro-ticks
+        ctx.strokeStyle = cachedIsDark ? "rgba(241, 240, 236, 0.11)" : "rgba(17, 18, 20, 0.1)";
+        ctx.lineWidth = 1;
         for (const m of marks) {
           m.x = (m.x + m.vx + 1) % 1;
           m.y = (m.y + m.vy + 1) % 1;
           const px = m.x * w;
           const py = m.y * h;
-          ctx.strokeStyle = m.isLime
-            ? cachedIsDark
-              ? "rgba(185, 228, 50, 0.35)"
-              : "rgba(125, 168, 30, 0.34)"
-            : cachedIsDark
-              ? "rgba(241, 240, 236, 0.14)"
-              : "rgba(17, 18, 20, 0.12)";
-          ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(px - m.size, py);
           ctx.lineTo(px + m.size, py);
@@ -634,7 +694,7 @@
           ctx.stroke();
         }
 
-        t += 0.007;
+        t += 0.0065;
       }
       rafId = requestAnimationFrame(draw);
     }
