@@ -1,10 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="4" fill="#15171A"/>
-  <polygon points="32,8 53,20 53,44 32,56 11,44 11,20" stroke="#F3F4F2" stroke-width="2" fill="none"/>
-  <polygon points="32,16 46,24 46,40 32,48 18,40 18,24" stroke="#E65C2E" stroke-width="2" fill="none"/>
-  <circle cx="32" cy="32" r="5" fill="#E65C2E"/>
-  <line x1="32" y1="4" x2="32" y2="14" stroke="#0FA39A" stroke-width="2"/>
-  <line x1="32" y1="50" x2="32" y2="60" stroke="#0FA39A" stroke-width="2"/>
-  <line x1="6" y1="32" x2="15" y2="32" stroke="#F3F4F2" stroke-width="1.5"/>
-  <line x1="49" y1="32" x2="58" y2="32" stroke="#F3F4F2" stroke-width="1.5"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#121418"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="13.25" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
+  <!-- Bold Rhine-inspired Infinity Mark (razor-sharp at 16x16) -->
+  <path d="M18.5 21 C12 21 8 25.6 8 32 C8 38.4 12 43 18.5 43 C24.5 43 28 37.8 32 32 C36 26.2 39.5 21 45.5 21 C52 21 56 25.6 56 32 C56 38.4 52 43 45.5 43 C39.5 43 36 37.8 32 32 C28 26.2 24.5 21 18.5 21 Z" stroke="#F4F3EF" stroke-width="5.2" stroke-linejoin="round"/>
+  <!-- High-contrast Rhine Orange + and - -->
+  <path d="M14.5 32 H22.5 M18.5 28 V36" stroke="#FF7B00" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M41.5 32 H49.5" stroke="#FF7B00" stroke-width="3.6" stroke-linecap="round"/>
 </svg>

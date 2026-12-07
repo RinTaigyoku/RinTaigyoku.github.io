@@ -438,13 +438,13 @@
     });
   }
 
-  /* ── 6. Visibility-Aware Ambient Orbital Canvas ──────────────────────── */
+  /* ── 6. Visibility-Aware 3D Rhine Infinity Sculpture & Orbital Canvas ── */
   function initAmbientCanvas() {
     const canvas = $("#ambientCanvas");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     let w = 0, h = 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
 
     function resize() {
       w = window.innerWidth;
@@ -456,17 +456,34 @@
     resize();
     window.addEventListener("resize", resize, { passive: true });
 
-    const marks = Array.from({ length: 18 }, (_, i) => ({
+    const marks = Array.from({ length: 16 }, (_, i) => ({
       x: Math.random(),
       y: Math.random(),
-      vx: (Math.random() - 0.5) * 0.00018,
-      vy: -0.00012 - Math.random() * 0.00018,
-      size: 3 + (i % 3) * 1.5,
-      isOrange: i % 6 === 0
+      vx: (Math.random() - 0.5) * 0.00014,
+      vy: -0.00009 - Math.random() * 0.00014,
+      size: 3 + (i % 3) * 1.4,
+      isOrange: i % 5 === 0
     }));
 
-    let angle = 0;
+    const SLICES = 116;
+    let t = 0;
     let rafId = 0;
+
+    function project(x, y, z, cx, cy, sc) {
+      const fov = 4.6;
+      const p = fov / (fov + z);
+      return { x: cx + x * sc * p, y: cy + y * sc * p, z };
+    }
+
+    function rotY(x, y, z, a) {
+      const c = Math.cos(a), s = Math.sin(a);
+      return [x * c + z * s, y, -x * s + z * c];
+    }
+
+    function rotX(x, y, z, a) {
+      const c = Math.cos(a), s = Math.sin(a);
+      return [x, y * c - z * s, y * s + z * c];
+    }
 
     function draw() {
       rafId = 0;
@@ -474,37 +491,113 @@
       if (!isThemeSwitching && bootFinished) {
         ctx.clearRect(0, 0, w, h);
 
+        // 1) Architectural 3D Stacked-Slab Rhine Infinity Ribbon (gives frosted glass real depth)
+        const rCx = w * 0.48;
+        const rCy = h * 0.52;
+        const rScale = Math.min(w, h) * 0.31;
+        const ay = 0.24 + Math.sin(t * 0.34) * 0.14;
+        const ax = -0.22 + Math.cos(t * 0.26) * 0.08;
+        const slabs = [];
+
+        for (let i = 0; i < SLICES; i++) {
+          const u = (i / SLICES) * Math.PI * 2 + t * 0.085;
+          const sinU = Math.sin(u);
+          const cosU = Math.cos(u);
+          const denom = 1 + sinU * sinU * 0.48;
+          const px = (1.66 * cosU) / denom;
+          const py = (1.28 * sinU * cosU) / denom;
+          const pz = 0.4 * Math.sin(u * 2 + 0.35);
+
+          const twist = u * 1.5 + t * 0.2;
+          const hw = 0.21;
+          const hh = 0.075;
+          const nx = Math.cos(twist);
+          const ny = Math.sin(twist);
+
+          const pts = [
+            [px + nx * hw, py + ny * hw, pz + hh],
+            [px - nx * hw, py - ny * hw, pz + hh],
+            [px - nx * hw, py - ny * hw, pz - hh],
+            [px + nx * hw, py + ny * hw, pz - hh]
+          ].map(([x, y, z]) => {
+            let r = rotY(x, y, z, ay);
+            r = rotX(r[0], r[1], r[2], ax);
+            return project(r[0], r[1], r[2], rCx, rCy, rScale);
+          });
+
+          const avgZ = (pts[0].z + pts[1].z + pts[2].z + pts[3].z) * 0.25;
+          const shade = Math.max(0, Math.min(1, 0.55 - avgZ * 0.36 + ny * 0.2));
+          const glint = Math.pow(Math.max(0, Math.sin(u * 2 - t * 0.55)), 9);
+          slabs.push({ pts, z: avgZ, shade, glint });
+        }
+
+        slabs.sort((a, b) => b.z - a.z);
+
+        for (let i = 0; i < slabs.length; i++) {
+          const s = slabs[i];
+          const c = s.pts;
+          ctx.beginPath();
+          ctx.moveTo(c[0].x, c[0].y);
+          ctx.lineTo(c[1].x, c[1].y);
+          ctx.lineTo(c[2].x, c[2].y);
+          ctx.lineTo(c[3].x, c[3].y);
+          ctx.closePath();
+
+          if (cachedIsDark) {
+            const v = Math.round(28 + s.shade * 38);
+            ctx.fillStyle = `rgba(${v + 4}, ${v + 6}, ${v + 12}, 0.72)`;
+            ctx.strokeStyle =
+              s.glint > 0.32
+                ? `rgba(255, 123, 0, ${(0.24 + s.glint * 0.52).toFixed(2)})`
+                : `rgba(220, 228, 240, ${(0.07 + s.shade * 0.13).toFixed(2)})`;
+          } else {
+            const rv = Math.round(202 + s.shade * 48);
+            const gv = Math.round(199 + s.shade * 48);
+            const bv = Math.round(192 + s.shade * 49);
+            ctx.fillStyle = `rgba(${rv}, ${gv}, ${bv}, 0.78)`;
+            ctx.strokeStyle =
+              s.glint > 0.35
+                ? `rgba(235, 102, 0, ${(0.18 + s.glint * 0.42).toFixed(2)})`
+                : `rgba(82, 74, 62, ${(0.11 + (1 - s.shade) * 0.14).toFixed(2)})`;
+          }
+          ctx.lineWidth = 0.8;
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        // 2) Whisper-thin rotating calibration arc behind the 3D panel
         const cx = w * 0.64;
         const cy = h * 0.5;
-        const r = Math.min(w, h) * 0.42;
+        const rad = Math.min(w, h) * 0.42;
 
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.rotate(angle);
-        ctx.strokeStyle = cachedIsDark ? "rgba(241,240,236,0.06)" : "rgba(17,18,20,0.065)";
+        ctx.rotate(t * 0.18);
+        ctx.strokeStyle = cachedIsDark ? "rgba(241,240,236,0.09)" : "rgba(17,18,20,0.08)";
         ctx.lineWidth = 1;
         ctx.setLineDash([8, 12]);
         ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 1.65);
+        ctx.arc(0, 0, rad, 0, Math.PI * 1.65);
         ctx.stroke();
 
         ctx.setLineDash([]);
-        ctx.fillStyle = "rgba(255, 123, 0, 0.72)";
+        ctx.fillStyle = "rgba(255, 123, 0, 0.78)";
         ctx.beginPath();
-        ctx.arc(r, 0, 2.8, 0, Math.PI * 2);
+        ctx.arc(rad, 0, 3, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
 
+        // 3) Drifting tiny '+' micro-crosshairs
         for (const m of marks) {
           m.x = (m.x + m.vx + 1) % 1;
           m.y = (m.y + m.vy + 1) % 1;
           const px = m.x * w;
           const py = m.y * h;
           ctx.strokeStyle = m.isOrange
-            ? "rgba(255, 123, 0, 0.34)"
+            ? "rgba(255, 123, 0, 0.38)"
             : cachedIsDark
-              ? "rgba(241, 240, 236, 0.12)"
-              : "rgba(17, 18, 20, 0.11)";
+              ? "rgba(241, 240, 236, 0.15)"
+              : "rgba(17, 18, 20, 0.13)";
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(px - m.size, py);
@@ -514,7 +607,7 @@
           ctx.stroke();
         }
 
-        angle += 0.0014;
+        t += 0.0075;
       }
       rafId = requestAnimationFrame(draw);
     }

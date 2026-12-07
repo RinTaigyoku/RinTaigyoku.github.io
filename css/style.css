@@ -7,17 +7,23 @@
 :root {
   color-scheme: light dark;
 
-  --bg: #eae9e5;
-  --bg-glow: #f7f6f2;
+  --bg: #e8e6e0;
+  --bg-glow: #f7f6f1;
+  --bg-deep: #dcd9d0;
   --ink: #111214;
   --ink-inverse: #f4f3ef;
   --ink-soft: #4a4945;
   --mute: #85837d;
   --line: rgba(17, 18, 20, 0.84);
   --hair: rgba(17, 18, 20, 0.16);
+  --grid-dot: rgba(17, 18, 20, 0.055);
+  --col-fill: rgba(255, 255, 255, 0.42);
+  --col-border: rgba(17, 18, 20, 0.065);
+  --orb-warm: rgba(255, 123, 0, 0.085);
+  --orb-cool: rgba(126, 163, 82, 0.08);
   --card: #ffffff;
   --card-glass-a: rgba(255, 255, 255, 0.72);
-  --card-glass-b: rgba(255, 255, 255, 0.34);
+  --card-glass-b: rgba(255, 255, 255, 0.36);
   --wash: rgba(17, 18, 20, 0.045);
   --shadow: rgba(24, 22, 18, 0.15);
   --sheen: rgba(255, 255, 255, 0.48);
@@ -44,20 +50,26 @@
 /* Native System Dark Mode Adaptation */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0e1013;
-    --bg-glow: #171a20;
+    --bg: #111317;
+    --bg-glow: #1c2028;
+    --bg-deep: #090a0d;
     --ink: #f1f0ec;
     --ink-inverse: #101114;
     --ink-soft: #b8b6b0;
     --mute: #7a7974;
     --line: rgba(241, 240, 236, 0.78);
     --hair: rgba(241, 240, 236, 0.18);
+    --grid-dot: rgba(241, 240, 236, 0.055);
+    --col-fill: rgba(255, 255, 255, 0.032);
+    --col-border: rgba(255, 255, 255, 0.06);
+    --orb-warm: rgba(255, 123, 0, 0.13);
+    --orb-cool: rgba(120, 168, 210, 0.1);
     --card: #181b20;
-    --card-glass-a: rgba(26, 29, 35, 0.8);
-    --card-glass-b: rgba(18, 20, 24, 0.48);
-    --wash: rgba(255, 255, 255, 0.03);
+    --card-glass-a: rgba(28, 32, 39, 0.72);
+    --card-glass-b: rgba(18, 21, 26, 0.44);
+    --wash: rgba(255, 255, 255, 0.035);
     --shadow: rgba(0, 0, 0, 0.56);
-    --sheen: rgba(255, 255, 255, 0.12);
+    --sheen: rgba(255, 255, 255, 0.14);
     --flash-color: rgba(255, 123, 0, 0.24);
     --core-bg: #1a1d23;
     --core-border: rgba(255, 255, 255, 0.15);
@@ -66,20 +78,26 @@
 
 /* Explicit Manual Dark Override */
 :root[data-theme="dark"] {
-  --bg: #0e1013;
-  --bg-glow: #171a20;
+  --bg: #111317;
+  --bg-glow: #1c2028;
+  --bg-deep: #090a0d;
   --ink: #f1f0ec;
   --ink-inverse: #101114;
   --ink-soft: #b8b6b0;
   --mute: #7a7974;
   --line: rgba(241, 240, 236, 0.78);
   --hair: rgba(241, 240, 236, 0.18);
+  --grid-dot: rgba(241, 240, 236, 0.055);
+  --col-fill: rgba(255, 255, 255, 0.032);
+  --col-border: rgba(255, 255, 255, 0.06);
+  --orb-warm: rgba(255, 123, 0, 0.13);
+  --orb-cool: rgba(120, 168, 210, 0.1);
   --card: #181b20;
-  --card-glass-a: rgba(26, 29, 35, 0.8);
-  --card-glass-b: rgba(18, 20, 24, 0.48);
-  --wash: rgba(255, 255, 255, 0.03);
+  --card-glass-a: rgba(28, 32, 39, 0.72);
+  --card-glass-b: rgba(18, 21, 26, 0.44);
+  --wash: rgba(255, 255, 255, 0.035);
   --shadow: rgba(0, 0, 0, 0.56);
-  --sheen: rgba(255, 255, 255, 0.12);
+  --sheen: rgba(255, 255, 255, 0.14);
   --flash-color: rgba(255, 123, 0, 0.24);
   --core-bg: #1a1d23;
   --core-border: rgba(255, 255, 255, 0.15);
@@ -101,11 +119,78 @@ body {
 }
 
 body {
-  background: radial-gradient(92% 82% at 72% 24%, var(--bg-glow) 0%, var(--bg) 74%);
+  background:
+    radial-gradient(85% 75% at 72% 18%, var(--bg-glow) 0%, transparent 62%),
+    linear-gradient(162deg, var(--bg) 0%, var(--bg-deep) 100%);
   color: var(--ink);
   font-family: var(--font-display);
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.55s var(--ease-snappy), color 0.55s var(--ease-snappy);
+}
+
+/* ── Atmospheric Architectural Backdrop Layers ────────────────────────────── */
+.bg-architecture {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-dot) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-dot) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 75% at 55% 50%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 55% 50%, #000 35%, transparent 100%);
+}
+
+/* Translucent Architectural Archive Panels (Rhine / Lone Trail depth) */
+.bg-col {
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  background: linear-gradient(180deg, var(--col-fill) 0%, transparent 82%);
+  border: 1px solid var(--col-border);
+}
+
+.col-1 { left: 4%; width: 11%; bottom: 42%; }
+.col-2 { right: 26%; width: 15%; top: 18px; }
+.col-3 { right: 7%; width: 16%; top: 38px; }
+
+/* Soft Studio Volumetric Light Orbs (makes frosted 3D glass come alive) */
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.9;
+}
+
+.orb-warm {
+  width: 44vw;
+  height: 44vw;
+  left: 26%;
+  top: 12%;
+  background: radial-gradient(circle, var(--orb-warm) 0%, transparent 68%);
+}
+
+.orb-cool {
+  width: 40vw;
+  height: 40vw;
+  right: 4%;
+  bottom: 4%;
+  background: radial-gradient(circle, var(--orb-cool) 0%, transparent 70%);
+}
+
+/* Subtle Archival Film Grain */
+.bg-grain {
+  position: absolute;
+  inset: -40%;
+  opacity: 0.036;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='0.6'/></svg>");
 }
 
 /* GPU-Accelerated Linear Optical Wipe for Theme Switch (Locked 60/120fps) */

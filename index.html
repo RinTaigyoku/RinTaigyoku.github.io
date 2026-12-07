@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RinTaigyoku // 桜都科技 — Arknights-T2D (T2D)</title>
+  <title>Arknights-T2D</title>
   <meta name="description" content="RinTaigyoku（桜都科技 / Sakura Tech-Rain）莱茵生命风格个人引导主页与 Arknights-T2D（T2D）识别入口。" />
   <meta name="keywords" content="Arknights-T2D, T2D, 明日方舟 T2D, RinTaigyoku, 桜都科技, Sakura Tech-Rain, 莱茵生命, Rhine Lab" />
   <meta name="author" content="RinTaigyoku" />
@@ -12,13 +12,13 @@
   <link rel="canonical" href="https://rintaigyoku.github.io/" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="RinTaigyoku // Arknights-T2D" />
-  <meta property="og:title" content="RinTaigyoku // 桜都科技 — Arknights-T2D (T2D)" />
+  <meta property="og:site_name" content="Arknights-T2D" />
+  <meta property="og:title" content="Arknights-T2D" />
   <meta property="og:description" content="RinTaigyoku（桜都科技）个人介绍主页与 Arknights-T2D（T2D）入口。" />
   <meta property="og:url" content="https://rintaigyoku.github.io/" />
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/90033375?v=4" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="RinTaigyoku // Arknights-T2D (T2D)" />
+  <meta name="twitter:title" content="Arknights-T2D" />
   <meta name="twitter:description" content="RinTaigyoku（桜都科技）个人介绍主页与 Arknights-T2D（T2D）入口。" />
 
   <!-- Zero-flash adaptive light/dark init before first paint -->
@@ -36,12 +36,13 @@
     })();
   </script>
 
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261207g" />
+  <link rel="shortcut icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261207g" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Montserrat:wght@300;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Montserrat:wght@300;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" /></noscript>
-  <link rel="stylesheet" href="./css/style.css?v=20261207f" />
+  <link rel="stylesheet" href="./css/style.css?v=20261207g" />
 
   <script type="application/ld+json">
   {
@@ -108,7 +109,18 @@
   <div class="exposure-flash" id="exposureFlash" aria-hidden="true"></div>
   <div class="theme-wave" id="themeWave" aria-hidden="true"></div>
 
-  <!-- Subtle Ambient Geometry Canvas -->
+  <!-- Atmospheric Architectural Backdrop Layers -->
+  <div class="bg-architecture" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-col col-1"></div>
+    <div class="bg-col col-2"></div>
+    <div class="bg-col col-3"></div>
+    <div class="bg-orb orb-warm"></div>
+    <div class="bg-orb orb-cool"></div>
+    <div class="bg-grain"></div>
+  </div>
+
+  <!-- Subtle Ambient 3D Sculpture & Telemetry Canvas -->
   <canvas id="ambientCanvas" aria-hidden="true"></canvas>
 
   <!-- Main Minimalist Rhine Lab Stage -->
@@ -238,7 +250,7 @@
     </div>
   </div>
 
-  <script src="./js/config.js?v=20261207f"></script>
-  <script src="./js/app.js?v=20261207f"></script>
+  <script src="./js/config.js?v=20261207g"></script>
+  <script src="./js/app.js?v=20261207g"></script>
 </body>
 </html>
