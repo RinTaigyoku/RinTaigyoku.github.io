@@ -244,18 +244,19 @@
     };
   }
 
-  function mat4Perspective(fovRad, aspect, near, far) {
+  function mat4Perspective(out, fovRad, aspect, near, far) {
     const f = 1 / Math.tan(fovRad / 2);
     const nf = 1 / (near - far);
-    return new Float32Array([
-      f / aspect, 0, 0, 0,
-      0, f, 0, 0,
-      0, 0, (far + near) * nf, -1,
-      0, 0, 2 * far * near * nf, 0
-    ]);
+    out.fill(0);
+    out[0] = f / aspect;
+    out[5] = f;
+    out[10] = (far + near) * nf;
+    out[11] = -1;
+    out[14] = 2 * far * near * nf;
+    return out;
   }
 
-  function mat4LookAt(eye, target, up) {
+  function mat4LookAt(out, eye, target, up) {
     let zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
     let zl = Math.hypot(zx, zy, zz) || 1;
     zx /= zl; zy /= zl; zz /= zl;
@@ -267,37 +268,38 @@
     const yx = zy * xz - zz * xy;
     const yy = zz * xx - zx * xz;
     const yz = zx * xy - zy * xx;
-    return new Float32Array([
-      xx, yx, zx, 0,
-      xy, yy, zy, 0,
-      xz, yz, zz, 0,
-      -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
-      -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
-      -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
-      1
-    ]);
+    out[0] = xx; out[1] = yx; out[2] = zx; out[3] = 0;
+    out[4] = xy; out[5] = yy; out[6] = zy; out[7] = 0;
+    out[8] = xz; out[9] = yz; out[10] = zz; out[11] = 0;
+    out[12] = -(xx * eye[0] + xy * eye[1] + xz * eye[2]);
+    out[13] = -(yx * eye[0] + yy * eye[1] + yz * eye[2]);
+    out[14] = -(zx * eye[0] + zy * eye[1] + zz * eye[2]);
+    out[15] = 1;
+    return out;
   }
 
-  function mat4Model(tx, ty, tz, rx, ry, rz) {
+  function mat4Model(out, tx, ty, tz, rx, ry, rz) {
     const cx = Math.cos(rx), sx = Math.sin(rx);
     const cy = Math.cos(ry), sy = Math.sin(ry);
     const cz = Math.cos(rz), sz = Math.sin(rz);
     // Y * X * Z order (matches rhine-lock Stage.ts)
-    const m00 = cy * cz + sy * sx * sz;
-    const m01 = cz * sy * sx - cy * sz;
-    const m02 = cx * sy;
-    const m10 = cx * sz;
-    const m11 = cx * cz;
-    const m12 = -sx;
-    const m20 = cy * sx * sz - cz * sy;
-    const m21 = sy * sz + cy * cz * sx;
-    const m22 = cy * cx;
-    return new Float32Array([
-      m00, m10, m20, 0,
-      m01, m11, m21, 0,
-      m02, m12, m22, 0,
-      tx,  ty,  tz,  1
-    ]);
+    out[0] = cy * cz + sy * sx * sz;
+    out[1] = cx * sz;
+    out[2] = cy * sx * sz - cz * sy;
+    out[3] = 0;
+    out[4] = cz * sy * sx - cy * sz;
+    out[5] = cx * cz;
+    out[6] = sy * sz + cy * cz * sx;
+    out[7] = 0;
+    out[8] = cx * sy;
+    out[9] = -sx;
+    out[10] = cy * cx;
+    out[11] = 0;
+    out[12] = tx;
+    out[13] = ty;
+    out[14] = tz;
+    out[15] = 1;
+    return out;
   }
 
   function compileShader(gl, type, src) {
@@ -375,16 +377,49 @@
     };
 
     let width = 1, height = 1;
+    let contextLost = false;
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = Math.max(1, window.innerWidth);
       height = Math.max(1, window.innerHeight);
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      gl.viewport(0, 0, canvas.width, canvas.height);
+      const maxDpr = width <= 768 ? 1.5 : 2;
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+      const pw = Math.floor(width * dpr);
+      const ph = Math.floor(height * dpr);
+      if (canvas.width !== pw || canvas.height !== ph) {
+        canvas.width = pw;
+        canvas.height = ph;
+        gl.viewport(0, 0, pw, ph);
+      }
     }
     resize();
-    window.addEventListener("resize", resize, { passive: true });
+    let resizeTimer = 0;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 80);
+    }, { passive: true });
+
+    canvas.addEventListener("webglcontextlost", (e) => {
+      e.preventDefault();
+      contextLost = true;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    });
+    canvas.addEventListener("webglcontextrestored", () => {
+      contextLost = false;
+      resize();
+      lastNow = performance.now();
+      if (!document.hidden && !rafId) rafId = requestAnimationFrame(frame);
+    });
+
+    // Pre-allocated typed arrays for zero per-frame GC allocations
+    const projMat = new Float32Array(16);
+    const viewMat = new Float32Array(16);
+    const modelMat = new Float32Array(16);
+    const camPosArr = new Float32Array(3);
+    const lookTarget = [0.12, -0.02, 0];
+    const upVec = [0, 1, 0];
 
     let time = 0;
     let flow = 0;
@@ -401,6 +436,7 @@
     let rafId = 0;
 
     function drawScene() {
+      if (contextLost) return;
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.DEPTH_TEST);
@@ -408,29 +444,36 @@
       gl.disable(gl.CULL_FACE);
 
       const aspect = width / height;
-      const proj = mat4Perspective((34 * Math.PI) / 180, aspect, 0.2, 40);
-      const camX = pxCur * 0.32;
-      const camY = 0.32 + pyCur * 0.2;
-      const camZ = 8.45 + (1 - assemble) * 1.45;
-      const camPos = [camX, camY, camZ];
-      const view = mat4LookAt(camPos, [0.12, -0.02, 0], [0, 1, 0]);
+      const isPortrait = aspect < 1.0;
+      mat4Perspective(projMat, (34 * Math.PI) / 180, aspect, 0.2, 48);
+
+      // Adapt camera distance smoothly for narrow portrait phones so infinity lobes stay framed
+      const baseDist = isPortrait ? 8.45 / Math.max(0.56, Math.min(1, aspect * 1.16)) : 8.45;
+      camPosArr[0] = pxCur * 0.32;
+      camPosArr[1] = 0.32 + pyCur * 0.2;
+      camPosArr[2] = baseDist + (1 - assemble) * 1.45;
+
+      lookTarget[0] = isPortrait ? 0 : 0.12;
+      lookTarget[1] = isPortrait ? 0.15 : -0.02;
+      mat4LookAt(viewMat, camPosArr, lookTarget, upVec);
 
       const offsetX = width > 1040 ? 0.08 : 0.0;
+      const offsetY = isPortrait ? 0.35 : -0.05;
       const rx = ((17 + Math.sin(time * 0.14) * 3.2) * Math.PI) / 180;
       const ry = ((Math.sin(time * 0.09) * 10 - (1 - assemble) * 28) * Math.PI) / 180;
       const rz = (-3 * Math.PI) / 180;
-      const model = mat4Model(offsetX, -0.05, 0, rx, ry, rz);
+      mat4Model(modelMat, offsetX, offsetY, 0, rx, ry, rz);
 
       gl.useProgram(prog);
       gl.bindVertexArray(vao);
-      gl.uniformMatrix4fv(uLoc.proj, false, proj);
-      gl.uniformMatrix4fv(uLoc.view, false, view);
-      gl.uniformMatrix4fv(uLoc.model, false, model);
+      gl.uniformMatrix4fv(uLoc.proj, false, projMat);
+      gl.uniformMatrix4fv(uLoc.view, false, viewMat);
+      gl.uniformMatrix4fv(uLoc.model, false, modelMat);
       gl.uniform1f(uLoc.time, time);
       gl.uniform1f(uLoc.flow, flow);
       gl.uniform1f(uLoc.assemble, assemble);
       gl.uniform1f(uLoc.dark, darkCur);
-      gl.uniform3fv(uLoc.camPos, camPos);
+      gl.uniform3fv(uLoc.camPos, camPosArr);
       gl.uniform1f(uLoc.pulseTime, pulseTime);
       gl.uniform1f(uLoc.pulseOrigin, pulseOrigin);
 

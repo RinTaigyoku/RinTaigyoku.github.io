@@ -77,9 +77,22 @@
     if (Array.isArray(cfg.navItems)) {
       $("#navMenu").innerHTML = cfg.navItems
         .map((item, idx) => {
-          const dots = `<i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i><i class="dot d4"></i>`;
-          const inner = `${dots}<span class="rhine-nav-zh">${esc(item.label)}</span><span class="rhine-nav-en" data-en="${esc(item.en)}">${esc(item.en)}</span>`;
-          if (item.action === "about") {
+          const code = item.code || String(idx + 1).padStart(2, "0");
+          const isInternal = item.action === "about";
+          const arrow = isInternal ? "→" : "↗";
+          const descHtml = item.desc ? `<span class="rhine-nav-desc">${esc(item.desc)}</span>` : "";
+          const inner = `
+            <span class="rhine-nav-idx">${esc(code)}</span>
+            <span class="rhine-nav-body">
+              <span class="rhine-nav-title-row">
+                <span class="rhine-nav-zh">${esc(item.label)}</span>
+                <span class="rhine-nav-en" data-en="${esc(item.en)}">${esc(item.en)}</span>
+              </span>
+              ${descHtml}
+            </span>
+            <span class="rhine-nav-arrow" aria-hidden="true">${arrow}</span>
+          `;
+          if (isInternal) {
             return `<button class="rhine-nav-item" style="--idx:${idx}" type="button" data-action="about">${inner}</button>`;
           }
           return `<a class="rhine-nav-item" style="--idx:${idx}" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
@@ -117,26 +130,38 @@
     });
   });
 
-  /* Minimal Top-Right Rhine Clock (UTC+8) */
+  /* Minimal Top-Right Rhine Clock (UTC+8, paused while tab is hidden) */
   const clockHM = $("#clockHM");
   const clockSec = $("#clockSec");
   const clockDate = $("#clockDate");
   const days = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
   const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  const pad2 = (n) => String(n).padStart(2, "0");
+  let clockTimer = 0;
+
   function updateClock() {
     if (!clockHM) return;
     const now = new Date();
-    const utc = now.getTime() + now.getTimezoneOffset() * 60000;
-    const bj = new Date(utc + 8 * 3600000);
-    const pad = (n) => String(n).padStart(2, "0");
-    clockHM.textContent = `${pad(bj.getHours())}:${pad(bj.getMinutes())}`;
-    if (clockSec) clockSec.textContent = pad(bj.getSeconds());
+    const bj = new Date(now.getTime() + (now.getTimezoneOffset() + 480) * 60000);
+    clockHM.textContent = `${pad2(bj.getHours())}:${pad2(bj.getMinutes())}`;
+    if (clockSec) clockSec.textContent = pad2(bj.getSeconds());
     if (clockDate) {
-      clockDate.textContent = `${days[bj.getDay()]} · ${pad(bj.getDate())} ${months[bj.getMonth()]} · T2D`;
+      clockDate.textContent = `${days[bj.getDay()]} · ${pad2(bj.getDate())} ${months[bj.getMonth()]} · T2D`;
     }
   }
-  updateClock();
-  setInterval(updateClock, 1000);
+
+  function syncClockTimer() {
+    if (clockTimer) {
+      clearInterval(clockTimer);
+      clockTimer = 0;
+    }
+    if (!document.hidden && clockHM) {
+      updateClock();
+      clockTimer = setInterval(updateClock, 1000);
+    }
+  }
+  syncClockTimer();
+  document.addEventListener("visibilitychange", syncClockTimer);
 
   /* ── 4. Adaptive System Light/Dark Mode + GPU Optical Wipe ───────────── */
   const mediaDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
@@ -366,12 +391,13 @@
   const replayBtn = $("#replayBtn");
   if (replayBtn) replayBtn.addEventListener("click", runChoreography);
 
-  /* ── 6. On-Demand Mouse Parallax (3D Panel + WebGL2 Camera) ──────────── */
+  /* ── 6. On-Demand Mouse Parallax (Desktop Fine-Pointer Only) ─────────── */
+  const hasFinePointer = !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
   const stage3d = $("#stage3d");
   const panel3d = $("#panel3d");
-  let targetY = -12;
+  let targetY = -11;
   let targetX = 0;
-  let curY = -12;
+  let curY = -11;
   let curX = 0;
   let hoverPanel = false;
   let tiltRaf = 0;
@@ -410,50 +436,54 @@
     }
   }
 
-  window.addEventListener(
-    "mousemove",
-    (e) => {
-      if (window.innerWidth <= 1040 || !bootFinished) return;
-      const nx = e.clientX / window.innerWidth - 0.5;
-      const ny = e.clientY / window.innerHeight - 0.5;
-      targetY = (hoverPanel ? -5 : -12) + nx * 8;
-      targetX = -ny * 4.5;
-      if (sculpture) sculpture.setParallax(nx * 2, ny * 2);
+  if (hasFinePointer) {
+    window.addEventListener(
+      "mousemove",
+      (e) => {
+        if (window.innerWidth <= 1040 || !bootFinished) return;
+        const nx = e.clientX / window.innerWidth - 0.5;
+        const ny = e.clientY / window.innerHeight - 0.5;
+        targetY = (hoverPanel ? -5 : -11) + nx * 8;
+        targetX = -ny * 4.5;
+        if (sculpture) sculpture.setParallax(nx * 2, ny * 2);
 
-      if (!panelRect && panel3d) refreshPanelRect();
-      if (panelRect && panelRect.width > 0) {
-        pendingSheenX = Math.max(0, Math.min(100, ((e.clientX - panelRect.left) / panelRect.width) * 100));
-        pendingSheenY = Math.max(0, Math.min(100, ((e.clientY - panelRect.top) / panelRect.height) * 100));
-      }
-      scheduleTilt();
-    },
-    { passive: true }
-  );
+        if (!panelRect && panel3d) refreshPanelRect();
+        if (panelRect && panelRect.width > 0) {
+          pendingSheenX = Math.max(0, Math.min(100, ((e.clientX - panelRect.left) / panelRect.width) * 100));
+          pendingSheenY = Math.max(0, Math.min(100, ((e.clientY - panelRect.top) / panelRect.height) * 100));
+        }
+        scheduleTilt();
+      },
+      { passive: true }
+    );
 
-  window.addEventListener("resize", () => { panelRect = null; }, { passive: true });
+    window.addEventListener("resize", () => { panelRect = null; }, { passive: true });
 
-  if (stage3d) {
-    stage3d.addEventListener("mouseenter", () => {
-      hoverPanel = true;
-      refreshPanelRect();
-      scheduleTilt();
-    });
-    stage3d.addEventListener("mouseleave", () => {
-      hoverPanel = false;
-      targetY = -12;
-      targetX = 0;
-      if (sculpture) sculpture.setParallax(0, 0);
-      scheduleTilt();
-    });
+    if (stage3d) {
+      stage3d.addEventListener("mouseenter", () => {
+        hoverPanel = true;
+        refreshPanelRect();
+        scheduleTilt();
+      });
+      stage3d.addEventListener("mouseleave", () => {
+        hoverPanel = false;
+        targetY = -11;
+        targetX = 0;
+        if (sculpture) sculpture.setParallax(0, 0);
+        scheduleTilt();
+      });
+    }
   }
 
   /* ── 7. Inline About Toggle & Keyboard Shortcuts ─────────────────────── */
   const navCol = $("#navCol");
-  const aboutTrigger = document.querySelector('[data-action="about"]');
+  const navMenu = $("#navMenu");
   const aboutBack = $("#aboutBack");
 
-  if (aboutTrigger && navCol) {
-    aboutTrigger.addEventListener("click", () => {
+  if (navMenu && navCol) {
+    navMenu.addEventListener("click", (e) => {
+      const btn = e.target.closest('[data-action="about"]');
+      if (!btn) return;
       navCol.classList.add("is-about");
       decodeText($("#aboutTitle"), cfg && cfg.about ? cfg.about.title : "关于 RinTaigyoku", 340);
     });
@@ -466,6 +496,10 @@
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (!bootFinished && (e.key === "Escape" || e.key === " " || e.key === "Enter")) {
       enterMainStage();
+      return;
+    }
+    if (e.key === "Escape" && navCol && navCol.classList.contains("is-about")) {
+      navCol.classList.remove("is-about");
       return;
     }
     if (e.key === "t" || e.key === "T") {

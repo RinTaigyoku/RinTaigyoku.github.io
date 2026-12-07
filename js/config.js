@@ -32,9 +32,9 @@ window.SITE_CONFIG = {
     ]
   },
   navItems: [
-    { label: "关于我", en: "ABOUT", action: "about" },
-    { label: "GitHub", en: "PROFILE", url: "https://github.com/RinTaigyoku" },
-    { label: "个人名片", en: "README", url: "https://github.com/RinTaigyoku/RinTaigyoku" }
+    { code: "01", label: "关于我", en: "ABOUT", desc: "个人简介与兴趣标签", action: "about" },
+    { code: "02", label: "GitHub", en: "PROFILE", desc: "github.com/RinTaigyoku", url: "https://github.com/RinTaigyoku" },
+    { code: "03", label: "个人名片", en: "README", desc: "完整主页档案与动态", url: "https://github.com/RinTaigyoku/RinTaigyoku" }
   ],
   rightSign: {
     role: "CREATOR",
