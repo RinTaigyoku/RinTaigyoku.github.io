@@ -1,9 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <rect x="2" y="2" width="60" height="60" rx="14" fill="#121418"/>
   <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="13.25" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
-  <!-- Bold Rhine-inspired Infinity Mark (razor-sharp at 16x16) -->
   <path d="M18.5 21 C12 21 8 25.6 8 32 C8 38.4 12 43 18.5 43 C24.5 43 28 37.8 32 32 C36 26.2 39.5 21 45.5 21 C52 21 56 25.6 56 32 C56 38.4 52 43 45.5 43 C39.5 43 36 37.8 32 32 C28 26.2 24.5 21 18.5 21 Z" stroke="#F4F3EF" stroke-width="5.2" stroke-linejoin="round"/>
-  <!-- High-contrast Rhine Orange + and - -->
-  <path d="M14.5 32 H22.5 M18.5 28 V36" stroke="#FF7B00" stroke-width="3.6" stroke-linecap="round"/>
-  <path d="M41.5 32 H49.5" stroke="#FF7B00" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M14.5 32 H22.5 M18.5 28 V36" stroke="#B9E432" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M41.5 32 H49.5" stroke="#B9E432" stroke-width="3.6" stroke-linecap="round"/>
 </svg>

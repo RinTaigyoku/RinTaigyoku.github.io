@@ -97,13 +97,38 @@
     }
   }
 
-  /* Hover decode micro-motion on navigation subtitles */
-  document.querySelectorAll(".rhine-nav-item").forEach((item) => {
+  /* Hover decode micro-motion + synchronized left-rail Rhine lime cursor */
+  const railCursor = $("#railCursor");
+  const cursorStops = ["24%", "66%", "79%"];
+  document.querySelectorAll(".rhine-nav-item").forEach((item, idx) => {
     const enEl = item.querySelector(".rhine-nav-en");
-    if (!enEl) return;
-    const orig = enEl.getAttribute("data-en") || enEl.textContent;
-    item.addEventListener("mouseenter", () => decodeText(enEl, orig, 240));
+    const orig = enEl ? enEl.getAttribute("data-en") || enEl.textContent : "";
+    item.addEventListener("mouseenter", () => {
+      if (enEl) decodeText(enEl, orig, 240);
+      if (railCursor) railCursor.style.setProperty("--cursor-y", cursorStops[idx] || "26%");
+    });
   });
+
+  /* Minimal Top-Right Rhine Clock (UTC+8) */
+  const clockHM = $("#clockHM");
+  const clockSec = $("#clockSec");
+  const clockDate = $("#clockDate");
+  const days = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+  const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  function updateClock() {
+    if (!clockHM) return;
+    const now = new Date();
+    const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+    const bj = new Date(utc + 8 * 3600000);
+    const pad = (n) => String(n).padStart(2, "0");
+    clockHM.textContent = `${pad(bj.getHours())}:${pad(bj.getMinutes())}`;
+    if (clockSec) clockSec.textContent = pad(bj.getSeconds());
+    if (clockDate) {
+      clockDate.textContent = `${days[bj.getDay()]} · ${pad(bj.getDate())} ${months[bj.getMonth()]} · T2D`;
+    }
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
 
   /* ── 3. Adaptive System Light/Dark Mode with Optical Aperture Motion ─── */
   const mediaDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
@@ -459,18 +484,18 @@
     const marks = Array.from({ length: 16 }, (_, i) => ({
       x: Math.random(),
       y: Math.random(),
-      vx: (Math.random() - 0.5) * 0.00014,
-      vy: -0.00009 - Math.random() * 0.00014,
-      size: 3 + (i % 3) * 1.4,
-      isOrange: i % 5 === 0
+      vx: (Math.random() - 0.5) * 0.00012,
+      vy: -0.00008 - Math.random() * 0.00012,
+      size: 3 + (i % 3) * 1.3,
+      isLime: i % 6 === 0
     }));
 
-    const SLICES = 116;
+    const SLICES = 200; // High-density smooth architectural porcelain/titanium slices
     let t = 0;
     let rafId = 0;
 
     function project(x, y, z, cx, cy, sc) {
-      const fov = 4.6;
+      const fov = 4.8;
       const p = fov / (fov + z);
       return { x: cx + x * sc * p, y: cy + y * sc * p, z };
     }
@@ -491,26 +516,26 @@
       if (!isThemeSwitching && bootFinished) {
         ctx.clearRect(0, 0, w, h);
 
-        // 1) Architectural 3D Stacked-Slab Rhine Infinity Ribbon (gives frosted glass real depth)
-        const rCx = w * 0.48;
+        // 1) Silky Porcelain/Titanium 3D Stacked-Slab Rhine Infinity Sculpture (ZERO orange)
+        const rCx = w * 0.49;
         const rCy = h * 0.52;
-        const rScale = Math.min(w, h) * 0.31;
-        const ay = 0.24 + Math.sin(t * 0.34) * 0.14;
-        const ax = -0.22 + Math.cos(t * 0.26) * 0.08;
+        const rScale = Math.min(w, h) * 0.315;
+        const ay = 0.24 + Math.sin(t * 0.3) * 0.13;
+        const ax = -0.22 + Math.cos(t * 0.24) * 0.08;
         const slabs = [];
 
         for (let i = 0; i < SLICES; i++) {
-          const u = (i / SLICES) * Math.PI * 2 + t * 0.085;
+          const u = (i / SLICES) * Math.PI * 2 + t * 0.07;
           const sinU = Math.sin(u);
           const cosU = Math.cos(u);
           const denom = 1 + sinU * sinU * 0.48;
-          const px = (1.66 * cosU) / denom;
-          const py = (1.28 * sinU * cosU) / denom;
-          const pz = 0.4 * Math.sin(u * 2 + 0.35);
+          const px = (1.68 * cosU) / denom;
+          const py = (1.26 * sinU * cosU) / denom;
+          const pz = 0.42 * Math.sin(u * 2 + 0.35);
 
-          const twist = u * 1.5 + t * 0.2;
-          const hw = 0.21;
-          const hh = 0.075;
+          const twist = u * 1.5 + t * 0.18;
+          const hw = 0.2;
+          const hh = 0.062;
           const nx = Math.cos(twist);
           const ny = Math.sin(twist);
 
@@ -526,9 +551,9 @@
           });
 
           const avgZ = (pts[0].z + pts[1].z + pts[2].z + pts[3].z) * 0.25;
-          const shade = Math.max(0, Math.min(1, 0.55 - avgZ * 0.36 + ny * 0.2));
-          const glint = Math.pow(Math.max(0, Math.sin(u * 2 - t * 0.55)), 9);
-          slabs.push({ pts, z: avgZ, shade, glint });
+          const shade = Math.max(0, Math.min(1, 0.54 - avgZ * 0.38 + ny * 0.24));
+          const rim = Math.pow(Math.max(0, Math.sin(u * 2 - t * 0.5)), 10);
+          slabs.push({ pts, z: avgZ, shade, rim });
         }
 
         slabs.sort((a, b) => b.z - a.z);
@@ -544,23 +569,23 @@
           ctx.closePath();
 
           if (cachedIsDark) {
-            const v = Math.round(28 + s.shade * 38);
-            ctx.fillStyle = `rgba(${v + 4}, ${v + 6}, ${v + 12}, 0.72)`;
+            const v = Math.round(32 + s.shade * 52);
+            ctx.fillStyle = `rgba(${v + 4}, ${v + 8}, ${v + 15}, 0.84)`;
             ctx.strokeStyle =
-              s.glint > 0.32
-                ? `rgba(255, 123, 0, ${(0.24 + s.glint * 0.52).toFixed(2)})`
-                : `rgba(220, 228, 240, ${(0.07 + s.shade * 0.13).toFixed(2)})`;
+              s.rim > 0.36
+                ? `rgba(185, 228, 50, ${(0.18 + s.rim * 0.34).toFixed(2)})`
+                : `rgba(226, 234, 244, ${(0.05 + s.shade * 0.14).toFixed(2)})`;
           } else {
-            const rv = Math.round(202 + s.shade * 48);
-            const gv = Math.round(199 + s.shade * 48);
-            const bv = Math.round(192 + s.shade * 49);
-            ctx.fillStyle = `rgba(${rv}, ${gv}, ${bv}, 0.78)`;
+            const rv = Math.round(212 + s.shade * 41);
+            const gv = Math.round(210 + s.shade * 42);
+            const bv = Math.round(205 + s.shade * 43);
+            ctx.fillStyle = `rgba(${rv}, ${gv}, ${bv}, 0.88)`;
             ctx.strokeStyle =
-              s.glint > 0.35
-                ? `rgba(235, 102, 0, ${(0.18 + s.glint * 0.42).toFixed(2)})`
-                : `rgba(82, 74, 62, ${(0.11 + (1 - s.shade) * 0.14).toFixed(2)})`;
+              s.rim > 0.38
+                ? `rgba(125, 168, 30, ${(0.16 + s.rim * 0.26).toFixed(2)})`
+                : `rgba(92, 88, 82, ${(0.07 + (1 - s.shade) * 0.11).toFixed(2)})`;
           }
-          ctx.lineWidth = 0.8;
+          ctx.lineWidth = 0.65;
           ctx.fill();
           ctx.stroke();
         }
@@ -572,7 +597,7 @@
 
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.rotate(t * 0.18);
+        ctx.rotate(t * 0.16);
         ctx.strokeStyle = cachedIsDark ? "rgba(241,240,236,0.09)" : "rgba(17,18,20,0.08)";
         ctx.lineWidth = 1;
         ctx.setLineDash([8, 12]);
@@ -581,23 +606,25 @@
         ctx.stroke();
 
         ctx.setLineDash([]);
-        ctx.fillStyle = "rgba(255, 123, 0, 0.78)";
+        ctx.fillStyle = cachedIsDark ? "rgba(185, 228, 50, 0.82)" : "rgba(125, 168, 30, 0.82)";
         ctx.beginPath();
-        ctx.arc(rad, 0, 3, 0, Math.PI * 2);
+        ctx.arc(rad, 0, 2.8, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
 
-        // 3) Drifting tiny '+' micro-crosshairs
+        // 3) Drifting tiny '+' micro-crosshairs (Pure Silver & Subtle Rhine Lime)
         for (const m of marks) {
           m.x = (m.x + m.vx + 1) % 1;
           m.y = (m.y + m.vy + 1) % 1;
           const px = m.x * w;
           const py = m.y * h;
-          ctx.strokeStyle = m.isOrange
-            ? "rgba(255, 123, 0, 0.38)"
+          ctx.strokeStyle = m.isLime
+            ? cachedIsDark
+              ? "rgba(185, 228, 50, 0.35)"
+              : "rgba(125, 168, 30, 0.34)"
             : cachedIsDark
-              ? "rgba(241, 240, 236, 0.15)"
-              : "rgba(17, 18, 20, 0.13)";
+              ? "rgba(241, 240, 236, 0.14)"
+              : "rgba(17, 18, 20, 0.12)";
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(px - m.size, py);
@@ -607,7 +634,7 @@
           ctx.stroke();
         }
 
-        t += 0.0075;
+        t += 0.007;
       }
       rafId = requestAnimationFrame(draw);
     }

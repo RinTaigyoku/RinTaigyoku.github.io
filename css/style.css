@@ -7,28 +7,33 @@
 :root {
   color-scheme: light dark;
 
-  --bg: #e8e6e0;
-  --bg-glow: #f7f6f1;
-  --bg-deep: #dcd9d0;
+  --bg: #e7e5e0;
+  --bg-glow: #f7f6f2;
+  --bg-deep: #dcdad3;
   --ink: #111214;
   --ink-inverse: #f4f3ef;
   --ink-soft: #4a4945;
   --mute: #85837d;
-  --line: rgba(17, 18, 20, 0.84);
+  --line: rgba(17, 18, 20, 0.82);
   --hair: rgba(17, 18, 20, 0.16);
   --grid-dot: rgba(17, 18, 20, 0.055);
-  --col-fill: rgba(255, 255, 255, 0.42);
+  --col-fill: rgba(255, 255, 255, 0.48);
   --col-border: rgba(17, 18, 20, 0.065);
-  --orb-warm: rgba(255, 123, 0, 0.085);
-  --orb-cool: rgba(126, 163, 82, 0.08);
+  --orb-a: rgba(255, 255, 255, 0.52);
+  --orb-b: rgba(185, 228, 50, 0.09);
   --card: #ffffff;
-  --card-glass-a: rgba(255, 255, 255, 0.72);
-  --card-glass-b: rgba(255, 255, 255, 0.36);
-  --wash: rgba(17, 18, 20, 0.045);
+  --card-glass-a: rgba(255, 255, 255, 0.74);
+  --card-glass-b: rgba(248, 247, 244, 0.42);
+  --bevel-light: rgba(255, 255, 255, 0.92);
+  --rear-bg: rgba(255, 255, 255, 0.2);
+  --rear-border: rgba(17, 18, 20, 0.14);
+  --wash: rgba(17, 18, 20, 0.04);
   --shadow: rgba(24, 22, 18, 0.15);
-  --sheen: rgba(255, 255, 255, 0.48);
+  --sheen: rgba(255, 255, 255, 0.5);
 
-  --accent-orange: #ff7b00;
+  /* Authentic Rhine Lab Accent: Signature Bio-Lime (No Orange in Background) */
+  --accent: #7da81e;
+  --accent-bright: #b9e432;
   --accent-sage: #7ea352;
   --accent-sand: #b8af9e;
   --core-bg: #111214;
@@ -37,7 +42,7 @@
   --boot-bg: #0c0d0f;
   --boot-ink: #f2f1ed;
   --boot-mute: rgba(242, 241, 237, 0.52);
-  --flash-color: rgba(255, 255, 255, 0.92);
+  --flash-color: rgba(255, 255, 255, 0.9);
 
   --font-display: "Montserrat", "Bahnschrift", "DIN Alternate", "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", monospace;
@@ -50,57 +55,67 @@
 /* Native System Dark Mode Adaptation */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #111317;
-    --bg-glow: #1c2028;
-    --bg-deep: #090a0d;
+    --bg: #121418;
+    --bg-glow: #20242c;
+    --bg-deep: #090b0e;
     --ink: #f1f0ec;
     --ink-inverse: #101114;
     --ink-soft: #b8b6b0;
-    --mute: #7a7974;
-    --line: rgba(241, 240, 236, 0.78);
+    --mute: #7c7d82;
+    --line: rgba(241, 240, 236, 0.74);
     --hair: rgba(241, 240, 236, 0.18);
-    --grid-dot: rgba(241, 240, 236, 0.055);
-    --col-fill: rgba(255, 255, 255, 0.032);
-    --col-border: rgba(255, 255, 255, 0.06);
-    --orb-warm: rgba(255, 123, 0, 0.13);
-    --orb-cool: rgba(120, 168, 210, 0.1);
+    --grid-dot: rgba(236, 240, 246, 0.055);
+    --col-fill: rgba(255, 255, 255, 0.036);
+    --col-border: rgba(255, 255, 255, 0.07);
+    --orb-a: rgba(206, 218, 232, 0.09);
+    --orb-b: rgba(185, 228, 50, 0.075);
     --card: #181b20;
-    --card-glass-a: rgba(28, 32, 39, 0.72);
-    --card-glass-b: rgba(18, 21, 26, 0.44);
-    --wash: rgba(255, 255, 255, 0.035);
-    --shadow: rgba(0, 0, 0, 0.56);
+    --card-glass-a: rgba(28, 32, 39, 0.7);
+    --card-glass-b: rgba(18, 21, 26, 0.42);
+    --bevel-light: rgba(255, 255, 255, 0.24);
+    --rear-bg: rgba(255, 255, 255, 0.025);
+    --rear-border: rgba(255, 255, 255, 0.14);
+    --wash: rgba(255, 255, 255, 0.03);
+    --shadow: rgba(0, 0, 0, 0.58);
     --sheen: rgba(255, 255, 255, 0.14);
-    --flash-color: rgba(255, 123, 0, 0.24);
-    --core-bg: #1a1d23;
-    --core-border: rgba(255, 255, 255, 0.15);
+    --accent: #b9e432;
+    --accent-bright: #c8f042;
+    --flash-color: rgba(235, 242, 250, 0.22);
+    --core-bg: #171a20;
+    --core-border: rgba(255, 255, 255, 0.16);
   }
 }
 
 /* Explicit Manual Dark Override */
 :root[data-theme="dark"] {
-  --bg: #111317;
-  --bg-glow: #1c2028;
-  --bg-deep: #090a0d;
+  --bg: #121418;
+  --bg-glow: #20242c;
+  --bg-deep: #090b0e;
   --ink: #f1f0ec;
   --ink-inverse: #101114;
   --ink-soft: #b8b6b0;
-  --mute: #7a7974;
-  --line: rgba(241, 240, 236, 0.78);
+  --mute: #7c7d82;
+  --line: rgba(241, 240, 236, 0.74);
   --hair: rgba(241, 240, 236, 0.18);
-  --grid-dot: rgba(241, 240, 236, 0.055);
-  --col-fill: rgba(255, 255, 255, 0.032);
-  --col-border: rgba(255, 255, 255, 0.06);
-  --orb-warm: rgba(255, 123, 0, 0.13);
-  --orb-cool: rgba(120, 168, 210, 0.1);
+  --grid-dot: rgba(236, 240, 246, 0.055);
+  --col-fill: rgba(255, 255, 255, 0.036);
+  --col-border: rgba(255, 255, 255, 0.07);
+  --orb-a: rgba(206, 218, 232, 0.09);
+  --orb-b: rgba(185, 228, 50, 0.075);
   --card: #181b20;
-  --card-glass-a: rgba(28, 32, 39, 0.72);
-  --card-glass-b: rgba(18, 21, 26, 0.44);
-  --wash: rgba(255, 255, 255, 0.035);
-  --shadow: rgba(0, 0, 0, 0.56);
+  --card-glass-a: rgba(28, 32, 39, 0.7);
+  --card-glass-b: rgba(18, 21, 26, 0.42);
+  --bevel-light: rgba(255, 255, 255, 0.24);
+  --rear-bg: rgba(255, 255, 255, 0.025);
+  --rear-border: rgba(255, 255, 255, 0.14);
+  --wash: rgba(255, 255, 255, 0.03);
+  --shadow: rgba(0, 0, 0, 0.58);
   --sheen: rgba(255, 255, 255, 0.14);
-  --flash-color: rgba(255, 123, 0, 0.24);
-  --core-bg: #1a1d23;
-  --core-border: rgba(255, 255, 255, 0.15);
+  --accent: #b9e432;
+  --accent-bright: #c8f042;
+  --flash-color: rgba(235, 242, 250, 0.22);
+  --core-bg: #171a20;
+  --core-border: rgba(255, 255, 255, 0.16);
 }
 
 *,
@@ -169,29 +184,42 @@ body {
   opacity: 0.9;
 }
 
-.orb-warm {
-  width: 44vw;
-  height: 44vw;
-  left: 26%;
-  top: 12%;
-  background: radial-gradient(circle, var(--orb-warm) 0%, transparent 68%);
+.orb-a {
+  width: 46vw;
+  height: 46vw;
+  left: 24%;
+  top: 8%;
+  background: radial-gradient(circle, var(--orb-a) 0%, transparent 68%);
 }
 
-.orb-cool {
-  width: 40vw;
-  height: 40vw;
-  right: 4%;
+.orb-b {
+  width: 38vw;
+  height: 38vw;
+  right: 6%;
   bottom: 4%;
-  background: radial-gradient(circle, var(--orb-cool) 0%, transparent 70%);
+  background: radial-gradient(circle, var(--orb-b) 0%, transparent 70%);
 }
 
 /* Subtle Archival Film Grain */
 .bg-grain {
   position: absolute;
   inset: -40%;
-  opacity: 0.036;
+  opacity: 0.034;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='0.6'/></svg>");
 }
+
+/* Viewport Corner Registration L-Brackets */
+.vp-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--hair);
+  border-style: solid;
+}
+.vc-tl { top: 14px; left: 14px; border-width: 1px 0 0 1px; }
+.vc-tr { top: 14px; right: 14px; border-width: 1px 1px 0 0; }
+.vc-bl { bottom: 14px; left: 14px; border-width: 0 0 1px 1px; }
+.vc-br { bottom: 14px; right: 14px; border-width: 0 1px 1px 0; }
 
 /* GPU-Accelerated Linear Optical Wipe for Theme Switch (Locked 60/120fps) */
 ::view-transition-old(root),
@@ -212,7 +240,7 @@ body {
   transition: none !important;
 }
 
-/* Razor-thin Hardware-Accelerated Rhine Orange Scanline (translate3d only) */
+/* Razor-thin Hardware-Accelerated Rhine Lime Scanline (translate3d only) */
 .theme-wave {
   position: fixed;
   z-index: 10000;
@@ -220,7 +248,7 @@ body {
   bottom: 0;
   left: 0;
   width: 2px;
-  background: var(--accent-orange);
+  background: var(--accent-bright);
   opacity: 0;
   transform: translate3d(-4px, 0, 0);
   will-change: transform, opacity;
@@ -275,7 +303,7 @@ button {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--accent-orange);
+  outline: 2px solid var(--accent-bright);
   outline-offset: 3px;
 }
 
@@ -364,7 +392,7 @@ body.ambient-on #ambientCanvas {
   bottom: 0;
   left: 0;
   width: 38vw;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.08) 46%, rgba(255, 123, 0, 0.14) 50%, rgba(255, 255, 255, 0.06) 54%, transparent);
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.08) 46%, rgba(185, 228, 50, 0.14) 50%, rgba(255, 255, 255, 0.06) 54%, transparent);
   transform: translate3d(-110%, 0, 0);
   will-change: transform;
   pointer-events: none;
@@ -429,7 +457,7 @@ body.ambient-on #ambientCanvas {
 
 .boot-logo-plus,
 .boot-logo-minus {
-  stroke: var(--accent-orange);
+  stroke: var(--accent-bright);
   stroke-width: 4;
   stroke-linecap: round;
   opacity: 0;
@@ -494,7 +522,7 @@ body.ambient-on #ambientCanvas {
 }
 
 .boot-line i.o {
-  background: var(--accent-orange);
+  background: var(--accent-bright);
 }
 
 .boot-caption {
@@ -527,7 +555,7 @@ body.ambient-on #ambientCanvas {
 }
 
 .boot-skip:hover {
-  color: var(--accent-orange);
+  color: var(--accent-bright);
 }
 
 /* Exposure Flash Wash Between Boot & Stage */
@@ -682,6 +710,107 @@ body.ambient-on #ambientCanvas {
 .tb-3 .thin { font-weight: 300; letter-spacing: 0.06em; }
 .tb-3 .bold { font-weight: 800; }
 
+/* Top-Right Minimal Rhine Clock (Balances Top-Left Lockup) */
+.top-clock {
+  position: absolute;
+  right: 44px;
+  top: 34px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  opacity: 0;
+  transform: translateX(18px);
+  transition: opacity 0.8s var(--ease-expo) 0.2s, transform 0.8s var(--ease-expo) 0.2s;
+  pointer-events: none;
+}
+
+.scene.is-preload .top-clock,
+.scene.is-active .top-clock {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.tc-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 5px;
+}
+
+.tc-dots i {
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.tc-dots .tc-bar {
+  width: 22px;
+  height: 1.5px;
+  border-radius: 0;
+  background: var(--hair);
+}
+
+.tc-time {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 5px;
+  line-height: 0.92;
+}
+
+.tc-hm {
+  font-size: 40px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tc-sec {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--mute);
+  padding-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tc-meta {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--mute);
+}
+
+.tc-live {
+  width: 5px;
+  height: 5px;
+  background: var(--accent-bright);
+  display: inline-block;
+}
+
+/* Interactive Rhine Lime Cursor Block Riding the Vertical Rail */
+.rail-cursor {
+  position: absolute;
+  left: calc(15.5% + 98px);
+  top: var(--cursor-y, 26%);
+  width: 26px;
+  height: 12px;
+  background: var(--accent-bright);
+  transform: translate(-50%, -50%);
+  z-index: 36;
+  pointer-events: none;
+  opacity: 0;
+  transition: top 0.45s var(--ease-expo), opacity 0.6s ease 0.25s;
+}
+
+.scene.is-active .rail-cursor {
+  opacity: 1;
+}
+
 /* Core Black Box & X-Cross -> Vertical Rail Mechanical Lock */
 .core-box {
   position: absolute;
@@ -780,14 +909,14 @@ body.ambient-on #ambientCanvas {
   color: rgba(244, 243, 239, 0.56);
 }
 
-/* Small Animated Accent Pulse Bar (GPU scaleX only — zero reflow) */
+/* Small Animated Rhine Lime Pulse Bar (GPU scaleX only — zero reflow) */
 .core-pulse {
   position: absolute;
   right: 0;
   bottom: 0;
   width: 42px;
   height: 3px;
-  background: var(--accent-orange);
+  background: var(--accent-bright);
   transform-origin: right center;
   opacity: 0.9;
   animation: pulseBar 2.4s ease-in-out infinite;
@@ -855,7 +984,7 @@ body.ambient-on #ambientCanvas {
 
 .dock-btn:hover {
   transform: scale(1.14);
-  color: var(--accent-orange);
+  color: var(--accent);
   border-color: var(--hair);
   background: var(--card-glass-a);
 }
@@ -900,22 +1029,127 @@ body.ambient-on #ambientCanvas {
   transform: translate3d(0, -50%, 0) rotateY(var(--tilt-y, -13deg)) rotateX(var(--tilt-x, 0deg)) scale(1);
 }
 
+/* Offset Rear Architectural Glass Frame behind 3D Panel */
+.panel-rear {
+  position: absolute;
+  inset: 0;
+  transform: translate(16px, -16px);
+  background: var(--rear-bg);
+  border: 1px solid var(--rear-border);
+  pointer-events: none;
+}
+
 .panel-3d {
   position: relative;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: linear-gradient(115deg, var(--card-glass-a) 0%, var(--card-glass-b) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1.5px solid var(--hair);
+  background: linear-gradient(125deg, var(--card-glass-a) 0%, var(--card-glass-b) 100%);
+  backdrop-filter: blur(22px) saturate(1.05);
+  -webkit-backdrop-filter: blur(22px) saturate(1.05);
+  border-top: 1.5px solid var(--bevel-light);
+  border-left: 1.5px solid var(--bevel-light);
+  border-right: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
   box-shadow: 24px 30px 64px var(--shadow);
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   align-items: center;
-  padding: 36px 40px;
+  padding: 46px 40px 36px;
   gap: 32px;
 }
+
+/* Subtle Hexagonal Honeycomb Micro-Texture inside 3D Glass */
+.panel-hex {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 56%;
+  height: 54%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='31' viewBox='0 0 36 31'><polygon points='18,1 35,9.5 35,21.5 18,30 1,21.5 1,9.5' fill='none' stroke='%2399a0a8' stroke-width='0.8'/></svg>");
+  mask-image: linear-gradient(130deg, transparent 25%, #000 90%);
+  -webkit-mask-image: linear-gradient(130deg, transparent 25%, #000 90%);
+}
+
+/* Oversized Ghost Watermark inside 3D Glass */
+.panel-ghost {
+  position: absolute;
+  left: 24px;
+  top: -12px;
+  font-size: 74px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  opacity: 0.032;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Top Micro Header Tags inside 3D Glass */
+.panel-head-l,
+.panel-head-r {
+  position: absolute;
+  top: 16px;
+  z-index: 3;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--mute);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  pointer-events: none;
+}
+
+.panel-head-l { left: 26px; }
+.panel-head-r { right: 26px; }
+.panel-head-l i { width: 4px; height: 4px; background: var(--accent-bright); }
+.panel-slot { width: 76px; height: 6px; border: 1px solid var(--hair); }
+
+/* Portrait Wrapper with Corner Crosshairs & Rhine Infinity Badge */
+.portrait-wrap {
+  position: relative;
+  width: min(258px, 100%);
+}
+
+.portrait-badge {
+  position: absolute;
+  left: -7px;
+  top: -7px;
+  z-index: 5;
+  width: 28px;
+  height: 28px;
+  background: var(--ink);
+  color: var(--ink-inverse);
+  display: grid;
+  place-items: center;
+}
+
+.p-tick {
+  position: absolute;
+  z-index: 5;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.p-tick::before,
+.p-tick::after {
+  content: "";
+  position: absolute;
+  background: var(--ink-soft);
+  opacity: 0.65;
+}
+
+.p-tick::before { left: 6.5px; top: 0; width: 1px; height: 14px; }
+.p-tick::after { top: 6.5px; left: 0; height: 1px; width: 14px; }
+.pt-tr { right: -6px; top: -6px; }
+.pt-bl { left: -6px; bottom: -6px; }
+.pt-br { right: -6px; bottom: -6px; }
 
 /* Dynamic Specular Glass Glare Following Cursor */
 .panel-sheen {
@@ -940,7 +1174,7 @@ body.ambient-on #ambientCanvas {
 
 .portrait-card {
   position: relative;
-  width: min(268px, 100%);
+  width: 100%;
   aspect-ratio: 1 / 1.05;
   background: var(--card);
   box-shadow: 0 18px 42px var(--shadow);
@@ -999,8 +1233,8 @@ body.ambient-on #ambientCanvas {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent-orange), transparent);
-  box-shadow: 0 0 12px var(--accent-orange);
+  background: linear-gradient(90deg, transparent, var(--accent-bright), transparent);
+  box-shadow: 0 0 12px var(--accent-bright);
   opacity: 0;
   z-index: 3;
   will-change: transform, opacity;
@@ -1163,7 +1397,7 @@ body.ambient-on #ambientCanvas {
 .rhine-nav-item .d4 { bottom: 0; right: 0; }
 
 .rhine-nav-item:hover .dot {
-  background: var(--accent-orange);
+  background: var(--accent-bright);
   width: 10px;
   height: 3px;
 }
@@ -1196,7 +1430,7 @@ body.ambient-on #ambientCanvas {
 }
 
 .rhine-nav-item:hover .rhine-nav-en {
-  color: var(--accent-orange);
+  color: var(--accent-bright);
 }
 
 /* Inline About Panel with Smooth Clip Reveal */
@@ -1344,7 +1578,7 @@ body.ambient-on #ambientCanvas {
   .top-brand { left: 22px; top: 22px; }
   .tb-1 { font-size: 24px; }
   .tb-3 { font-size: 20px; }
-  .core-box, .scene.is-unactive .core-box { display: none; }
+  .core-box, .scene.is-unactive .core-box, .top-clock, .rail-cursor, .panel-rear { display: none; }
   .left-dock {
     position: fixed;
     top: 22px;
