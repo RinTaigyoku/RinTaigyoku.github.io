@@ -116,19 +116,41 @@
       ? window.createRhineSculpture($("#rhineGL"))
       : null;
 
-  /* Hover decode + rail cursor + travelling wave pulse through 400 3D fins */
+  /* Hover decode + rail cursor + core-box telemetry sync + travelling wave pulse through 400 3D fins */
   const railCursor = $("#railCursor");
+  const coreSubEl = $("#coreSub");
+  const coreBoxEl = $("#coreBox");
+  const defaultCoreSub = cfg && cfg.coreBox ? cfg.coreBox.sub : "SAKURA TECH-RAIN";
   const cursorStops = ["24%", "66%", "79%"];
   const pulseOrigins = [0.22, 0.5, 0.78];
+  const coreSubLabels = ["01 // ABOUT DOSSIER", "02 // GITHUB PROFILE", "03 // README CARD"];
+
   document.querySelectorAll(".rhine-nav-item").forEach((item, idx) => {
     const enEl = item.querySelector(".rhine-nav-en");
     const orig = enEl ? enEl.getAttribute("data-en") || enEl.textContent : "";
     item.addEventListener("mouseenter", () => {
       if (enEl) decodeText(enEl, orig, 220);
       if (railCursor) railCursor.style.setProperty("--cursor-y", cursorStops[idx] || "24%");
+      if (coreSubEl) decodeText(coreSubEl, coreSubLabels[idx] || defaultCoreSub, 240);
       if (sculpture) sculpture.triggerPulse(pulseOrigins[idx] || 0.25);
     });
   });
+
+  const navMenuEl = $("#navMenu");
+  if (navMenuEl && coreSubEl) {
+    navMenuEl.addEventListener("mouseleave", () => {
+      decodeText(coreSubEl, defaultCoreSub, 260);
+    });
+  }
+  if (coreBoxEl) {
+    coreBoxEl.addEventListener("click", () => {
+      if (sculpture) sculpture.triggerPulse(0.0);
+      if (coreSubEl) decodeText(coreSubEl, "RESONANCE // PULSE", 260);
+      setTimeout(() => {
+        if (coreSubEl) decodeText(coreSubEl, defaultCoreSub, 280);
+      }, 900);
+    });
+  }
 
   /* Minimal Top-Right Rhine Clock (UTC+8, paused while tab is hidden) */
   const clockHM = $("#clockHM");

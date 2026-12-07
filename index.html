@@ -38,13 +38,13 @@
     })();
   </script>
 
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261208c" />
-  <link rel="shortcut icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261208c" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261208d" />
+  <link rel="shortcut icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261208d" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Encode+Sans+Expanded:wght@300;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Encode+Sans+Expanded:wght@300;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" /></noscript>
-  <link rel="stylesheet" href="./css/style.css?v=20261208c" />
+  <link rel="stylesheet" href="./css/style.css?v=20261208d" />
 
   <script type="application/ld+json">
   {
@@ -187,13 +187,21 @@
       <div class="tc-meta"><i class="tc-live"></i><span id="clockDate">ARKNIGHTS-T2D · UTC+8</span></div>
     </div>
 
-    <!-- Interactive Rhine Lime Rail Cursor Riding the Vertical Line -->
+    <!-- Interactive Rhine Lime Rail Cursor + Swiss Coordinate Ruler -->
+    <div class="rail-ruler" aria-hidden="true">
+      <span class="rr-mark" style="top:14%"><i></i>00</span>
+      <span class="rr-mark" style="top:24%"><i></i>01</span>
+      <span class="rr-mark" style="top:66%"><i></i>02</span>
+      <span class="rr-mark" style="top:79%"><i></i>03</span>
+      <span class="rr-mark" style="top:89%"><i></i>AXIS·Y</span>
+    </div>
     <div class="rail-cursor" id="railCursor" aria-hidden="true"></div>
 
     <!-- Core Black Section Box (BV1rr4y1b7sz STRU/NRG/ORIG/ECO Signature) -->
-    <div class="core-box" id="coreBox">
+    <div class="core-box" id="coreBox" title="点击触发莱茵雕塑波纹">
       <div class="core-face">
         <span class="core-tag" id="coreTag">SECTION</span>
+        <span class="core-index" aria-hidden="true">RL·01</span>
         <div class="core-title">
           <div id="coreTitle1">ARKNIGHTS</div>
           <div id="coreTitle2">T2D</div>
@@ -248,7 +256,12 @@
         <!-- Precision Architectural Top Bar -->
         <header class="panel-topbar" aria-hidden="true">
           <div class="ptb-left">
-            <i class="ptb-sq"></i>
+            <svg class="ptb-rhine-mark" width="26" height="13" viewBox="0 0 140 70" fill="none">
+              <path d="M38 11 C21 11 11 21 11 35 C11 49 21 59 38 59 C54 59 62 47 70 35 C78 23 86 11 102 11 C119 11 129 21 129 35 C129 49 119 59 102 59 C86 59 78 47 70 35 C62 23 54 11 38 11 Z" stroke="currentColor" stroke-width="8.5" stroke-linejoin="round"/>
+              <line x1="29" y1="35" x2="47" y2="35" stroke="var(--accent-bright)" stroke-width="7" stroke-linecap="round"/>
+              <line x1="38" y1="26" x2="38" y2="44" stroke="var(--accent-bright)" stroke-width="7" stroke-linecap="round"/>
+              <line x1="93" y1="35" x2="111" y2="35" stroke="var(--accent-bright)" stroke-width="7" stroke-linecap="round"/>
+            </svg>
             <span class="ptb-sec">PERSONNEL DOSSIER</span>
             <span class="ptb-sep">//</span>
             <span class="ptb-id">ID·T2D-01</span>
@@ -352,14 +365,21 @@
       </div>
     </main>
 
-    <!-- Bottom-Right Creator Anchor -->
+    <!-- Bottom-Right Official Rhine Lab Seal Anchor -->
     <div class="right-sign">
-      <div class="sign-block" aria-hidden="true"></div>
-      <div class="sign-text">
-        <div class="sign-role" id="signRole">CREATOR</div>
-        <div class="sign-name" id="signName">RINTAIGYOKU</div>
+      <div class="sign-block" aria-hidden="true">
+        <svg width="36" height="18" viewBox="0 0 140 70" fill="none">
+          <path d="M38 11 C21 11 11 21 11 35 C11 49 21 59 38 59 C54 59 62 47 70 35 C78 23 86 11 102 11 C119 11 129 21 129 35 C129 49 119 59 102 59 C86 59 78 47 70 35 C62 23 54 11 38 11 Z" stroke="currentColor" stroke-width="8.5" stroke-linejoin="round"/>
+          <line x1="29" y1="35" x2="47" y2="35" stroke="var(--accent-bright)" stroke-width="7" stroke-linecap="round"/>
+          <line x1="38" y1="26" x2="38" y2="44" stroke="var(--accent-bright)" stroke-width="7" stroke-linecap="round"/>
+          <line x1="93" y1="35" x2="111" y2="35" stroke="var(--accent-bright)" stroke-width="7" stroke-linecap="round"/>
+        </svg>
       </div>
-      <div class="sign-code" id="signCode">T2D</div>
+      <div class="sign-text">
+        <div class="sign-role" id="signRole">SYNTHESIZE INFORMATION</div>
+        <div class="sign-name" id="signName">RHINE · T2D</div>
+      </div>
+      <div class="sign-code" id="signCode">ANALYSIS OS // RINTAIGYOKU</div>
     </div>
 
     <!-- Minimal Rhine Footer -->
@@ -373,8 +393,8 @@
     </div>
   </div>
 
-  <script src="./js/config.js?v=20261208c"></script>
-  <script src="./js/rhine-gl.js?v=20261208c"></script>
-  <script src="./js/app.js?v=20261208c"></script>
+  <script src="./js/config.js?v=20261208d"></script>
+  <script src="./js/rhine-gl.js?v=20261208d"></script>
+  <script src="./js/app.js?v=20261208d"></script>
 </body>
 </html>

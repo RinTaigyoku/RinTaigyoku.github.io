@@ -37,9 +37,9 @@ window.SITE_CONFIG = {
     { code: "03", label: "个人名片", en: "README", desc: "完整主页档案与动态", url: "https://github.com/RinTaigyoku/RinTaigyoku" }
   ],
   rightSign: {
-    role: "CREATOR",
-    name: "RINTAIGYOKU",
-    code: "T2D"
+    role: "SYNTHESIZE INFORMATION",
+    name: "RHINE · T2D",
+    code: "ANALYSIS OS // RINTAIGYOKU"
   },
   footer: {
     left: "COPYRIGHT © 2026 RINTAIGYOKU",

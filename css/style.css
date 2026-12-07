@@ -588,6 +588,40 @@ body.gl-on #rhineGL { opacity: 1; }
 .tc-meta { margin-top: 6px; display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.16em; color: var(--mute); }
 .tc-live { width: 5px; height: 5px; background: var(--accent-bright); display: inline-block; }
 
+/* Swiss Coordinate Ruler along Vertical Architectural Rail */
+.rail-ruler {
+  position: absolute;
+  left: calc(15.5% + 98px);
+  top: 0;
+  bottom: 0;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease 0.3s;
+}
+.scene.is-active .rail-ruler { opacity: 1; }
+.rr-mark {
+  position: absolute;
+  left: 0;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  color: var(--mute);
+  opacity: 0.62;
+  white-space: nowrap;
+}
+.rr-mark i {
+  width: 9px;
+  height: 1px;
+  background: var(--line);
+  display: inline-block;
+  margin-left: -4px;
+}
+
 /* Interactive Rhine Lime Rail Cursor */
 .rail-cursor {
   position: absolute;
@@ -610,6 +644,7 @@ body.gl-on #rhineGL { opacity: 1; }
   z-index: 40;
   top: 36%; left: 15.5%;
   width: 196px; height: 154px;
+  cursor: pointer;
   transform: translate(0, 0) scale(1);
   transition: top 0.95s var(--ease-expo), left 0.95s var(--ease-expo), transform 0.95s var(--ease-expo);
 }
@@ -626,6 +661,18 @@ body.gl-on #rhineGL { opacity: 1; }
   justify-content: center;
   text-align: center;
   box-shadow: 0 18px 42px var(--shadow);
+  transition: border-color 0.25s ease, transform 0.25s var(--ease-expo);
+}
+.core-box:hover .core-face { border-color: rgba(185, 228, 50, 0.55); }
+.core-box:active .core-face { transform: scale(0.975); }
+.core-index {
+  position: absolute;
+  top: 9px;
+  right: 11px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  color: rgba(244, 243, 239, 0.42);
 }
 .core-box::before,
 .core-box::after {
@@ -782,7 +829,11 @@ body.gl-on #rhineGL { opacity: 1; }
   letter-spacing: 0.14em;
   color: var(--ink-soft);
 }
-.ptb-sq { width: 5px; height: 5px; background: var(--accent-bright); display: inline-block; }
+.ptb-rhine-mark {
+  color: var(--ink);
+  flex-shrink: 0;
+  display: block;
+}
 .ptb-sec { font-weight: 700; color: var(--ink); }
 .ptb-sep { color: var(--mute); opacity: 0.5; }
 .ptb-id { color: var(--mute); }
@@ -1276,14 +1327,22 @@ body.gl-on #rhineGL { opacity: 1; }
 }
 .about-back:hover { background: var(--ink); color: var(--ink-inverse); }
 
-/* Bottom-Right Creator Anchor */
+/* Bottom-Right Official Rhine Lab Seal Anchor */
 .right-sign { position: absolute; right: 0; bottom: 108px; z-index: 35; display: flex; align-items: flex-end; gap: 12px; padding-right: 48px; border-bottom: 2px solid var(--ink); opacity: 0; transform: translateX(70px); transition: opacity 0.8s var(--ease-expo) 0.15s, transform 0.8s var(--ease-expo) 0.15s; }
 .scene.is-preload .right-sign, .scene.is-active .right-sign { opacity: 1; transform: translateX(0); }
-.sign-block { width: 56px; height: 36px; background: var(--ink); }
-.sign-text { padding-bottom: 4px; line-height: 1.05; }
-.sign-role { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--ink-soft); }
-.sign-name { font-size: 22px; font-weight: 800; letter-spacing: 0.05em; }
-.sign-code { position: absolute; left: 68px; bottom: -22px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; color: var(--ink-soft); }
+.sign-block {
+  width: 58px;
+  height: 36px;
+  background: var(--ink);
+  color: var(--ink-inverse);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.sign-text { padding-bottom: 4px; line-height: 1.08; }
+.sign-role { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.16em; color: var(--ink-soft); }
+.sign-name { font-size: 21px; font-weight: 800; letter-spacing: 0.06em; }
+.sign-code { position: absolute; left: 70px; bottom: -21px; font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.14em; color: var(--mute); white-space: nowrap; }
 
 /* Minimal Footer */
 .foot-left, .foot-right { position: absolute; bottom: 26px; z-index: 30; display: flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; color: var(--ink-soft); opacity: 0; transition: opacity 0.75s ease 0.22s; }
@@ -1315,6 +1374,7 @@ body.gl-on #rhineGL { opacity: 1; }
   .core-box,
   .scene.is-unactive .core-box,
   .top-clock,
+  .rail-ruler,
   .rail-cursor,
   .panel-rear,
   .boot-top-brand,
