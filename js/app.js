@@ -10,7 +10,7 @@
       .replace(/"/g, "&quot;");
   }
 
-  /* ── 1. Rhine Lab Scramble-Decode Text Engine (from rhine-lock) ─────── */
+  /* ── 1. Scramble-Decode Text Engine ──────────────────────────────────── */
   const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=/<>";
   const decodeRafs = new WeakMap();
 
@@ -20,7 +20,7 @@
     if (prev) cancelAnimationFrame(prev);
 
     const src = String(targetText);
-    const total = duration || Math.min(720, 26 * src.length + 140);
+    const total = duration || Math.min(680, 24 * src.length + 130);
     const tailLen = 3;
     const t0 = performance.now();
 
@@ -97,15 +97,15 @@
     }
   }
 
-  /* Hover decode micro-motion + synchronized left-rail Rhine lime cursor */
+  /* Hover decode micro-motion + synchronized left-rail cursor */
   const railCursor = $("#railCursor");
   const cursorStops = ["24%", "66%", "79%"];
   document.querySelectorAll(".rhine-nav-item").forEach((item, idx) => {
     const enEl = item.querySelector(".rhine-nav-en");
     const orig = enEl ? enEl.getAttribute("data-en") || enEl.textContent : "";
     item.addEventListener("mouseenter", () => {
-      if (enEl) decodeText(enEl, orig, 240);
-      if (railCursor) railCursor.style.setProperty("--cursor-y", cursorStops[idx] || "26%");
+      if (enEl) decodeText(enEl, orig, 220);
+      if (railCursor) railCursor.style.setProperty("--cursor-y", cursorStops[idx] || "24%");
     });
   });
 
@@ -130,11 +130,12 @@
   updateClock();
   setInterval(updateClock, 1000);
 
-  /* ── 3. Adaptive System Light/Dark Mode with Optical Aperture Motion ─── */
+  /* ── 3. Adaptive System Light/Dark Mode + GPU Optical Wipe ───────────── */
   const mediaDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const themeModeTag = $("#themeModeTag");
   const themeToggle = $("#themeToggle");
   const themeWave = $("#themeWave");
+  let isThemeSwitching = false;
 
   function getStoredPref() {
     try {
@@ -153,11 +154,8 @@
       : pref;
   }
 
-  let cachedIsDark = false;
-
   function commitThemeDom(pref) {
     const effective = resolveEffectiveTheme(pref);
-    cachedIsDark = effective === "dark";
     document.documentElement.setAttribute("data-theme", effective);
     if (themeToggle) {
       themeToggle.setAttribute("data-mode", pref);
@@ -176,8 +174,6 @@
       else localStorage.setItem("rl_theme_pref", pref);
     } catch (_) {}
   }
-
-  let isThemeSwitching = false;
 
   function fireScanSweep() {
     if (!themeWave) return;
@@ -201,16 +197,12 @@
     if (typeof document.startViewTransition === "function") {
       isThemeSwitching = true;
       document.documentElement.classList.add("is-vt-switching");
-      const vt = document.startViewTransition(() => {
-        commitThemeDom(pref);
-      });
+      const vt = document.startViewTransition(() => commitThemeDom(pref));
       vt.ready
         .then(() => {
           fireScanSweep();
           document.documentElement.animate(
-            {
-              clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"]
-            },
+            { clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"] },
             {
               duration: 380,
               easing: "cubic-bezier(0.22, 1, 0.36, 1)",
@@ -223,14 +215,14 @@
         isThemeSwitching = false;
         document.documentElement.classList.remove("is-vt-switching");
         if (themeModeTag) {
-          decodeText(themeModeTag, pref === "auto" ? "AUTO" : nextEffective.toUpperCase(), 220);
+          decodeText(themeModeTag, pref === "auto" ? "AUTO" : nextEffective.toUpperCase(), 200);
         }
       });
     } else {
       fireScanSweep();
       commitThemeDom(pref);
       if (themeModeTag) {
-        decodeText(themeModeTag, pref === "auto" ? "AUTO" : nextEffective.toUpperCase(), 220);
+        decodeText(themeModeTag, pref === "auto" ? "AUTO" : nextEffective.toUpperCase(), 200);
       }
     }
   }
@@ -261,13 +253,11 @@
 
   if (themeToggle) themeToggle.addEventListener("click", () => cycleTheme());
 
-  /* ── 4. Five-Beat Cinematic Rhine Lab Entrance Choreography ─────────── */
+  /* ── 4. BV1Qj411x745 AE/MG Kinetic Opening -> Rhine Stage Choreography ─ */
   const scene = $("#scene");
   const boot = $("#bootCurtain");
-  const flash = $("#exposureFlash");
   const bootCaption = $("#bootCaption");
-  const bootLine1 = $("#bootLine1");
-  const bootLine2 = $("#bootLine2");
+  const bootIdCode = $("#bootIdCode");
   let timers = [];
   let bootFinished = false;
 
@@ -276,39 +266,32 @@
     timers = [];
   }
 
-  function enterMainStage(skipToActive) {
+  function enterMainStage() {
     bootFinished = true;
     clearAllTimers();
     if (boot) {
       boot.classList.add("is-done");
-      boot.classList.remove("b-draw", "b-shift", "b-zoom");
+      boot.classList.remove("b-in", "b-out");
     }
 
-    if (skipToActive) {
-      scene.classList.remove("is-unactive");
-      scene.classList.add("is-preload", "is-active");
-      document.body.classList.add("ambient-on");
-      return;
-    }
-
-    // Beat 4: X-cross lines swing & lock into vertical rail
+    // Beat 4: X-cross lines swing & lock into vertical architectural rail
     timers.push(
       setTimeout(() => {
         scene.classList.remove("is-unactive");
         scene.classList.add("is-preload");
-        decodeText($("#signName"), cfg && cfg.rightSign ? cfg.rightSign.name : "RINTAIGYOKU", 520);
-      }, 260)
+        decodeText($("#signName"), cfg && cfg.rightSign ? cfg.rightSign.name : "RINTAIGYOKU", 480);
+      }, 180)
     );
 
-    // Beat 5: 3D tilted Rhine frame + portrait wipe + nameplate wipe + nav stagger
+    // Beat 5: 3D tilted panel + vector blueprint + staggered inner reveals
     timers.push(
       setTimeout(() => {
         scene.classList.add("is-active");
-        document.body.classList.add("ambient-on");
+        document.body.classList.add("blueprint-on");
         if (cfg && cfg.profile) {
-          decodeText($("#npLine2"), cfg.profile.line2, 620);
+          decodeText($("#npLine2"), cfg.profile.line2, 560);
         }
-      }, 920)
+      }, 780)
     );
   }
 
@@ -316,53 +299,37 @@
     clearAllTimers();
     bootFinished = false;
     $("#navCol").classList.remove("is-about");
-    document.body.classList.remove("ambient-on");
+    document.body.classList.remove("blueprint-on");
 
-    // Reset main stage to Beat 4 starting state (X-cross centered)
     scene.classList.remove("is-preload", "is-active");
     scene.classList.add("is-unactive");
 
-    // Reset flash & boot curtain
-    if (flash) {
-      flash.classList.remove("is-flashing");
-      void flash.offsetWidth;
-    }
     if (boot) {
-      boot.classList.remove("is-done", "b-draw", "b-shift", "b-zoom");
+      boot.classList.remove("is-done", "b-in", "b-out");
       void boot.offsetWidth;
     }
-    if (bootLine1) bootLine1.textContent = "";
-    if (bootLine2) bootLine2.textContent = "";
 
-    // Beat 1: Infinity vector draw + luminous sweep + decode caption
+    // Beat 1: 4 corner squares snap + ADMINISTRATOR / [IDENTIFIED] / WELCOME + SVG segmented frame draw
     timers.push(
       setTimeout(() => {
-        if (boot) boot.classList.add("b-draw");
-        decodeText(bootCaption, "INITIALIZING PERSONAL DOSSIER // ARKNIGHTS-T2D", 680);
+        if (boot) boot.classList.add("b-in");
+        decodeText(bootIdCode, "T2D-01", 360);
+        decodeText(bootCaption, "ARKNIGHTS-T2D // PERSONAL INTERFACE VERIFIED", 640);
       }, 60)
     );
 
-    // Beat 2: Shift mark left & decode ID confirmed lines
+    // Beat 2: Corner squares expand out & stage snaps through
     timers.push(
       setTimeout(() => {
-        if (boot) boot.classList.add("b-shift");
-        decodeText(bootLine1, "ID CONFIRMED : RINTAIGYOKU", 440);
-        decodeText(bootLine2, "INDEX LOCKED · ARKNIGHTS-T2D", 480);
-      }, 760)
+        if (boot) boot.classList.add("b-out");
+      }, 1320)
     );
 
-    // Beat 3: Lens zoom-through + soft exposure flash -> reveal Stage
+    // Beat 3: Reveal main Rhine Lab stage
     timers.push(
       setTimeout(() => {
-        if (boot) boot.classList.add("b-zoom");
-        if (flash) flash.classList.add("is-flashing");
-      }, 1360)
-    );
-
-    timers.push(
-      setTimeout(() => {
-        enterMainStage(false);
-      }, 1620)
+        enterMainStage();
+      }, 1680)
     );
   }
 
@@ -372,12 +339,12 @@
   if (bootSkip) {
     bootSkip.addEventListener("click", (e) => {
       e.stopPropagation();
-      enterMainStage(false);
+      enterMainStage();
     });
   }
   if (boot) {
     boot.addEventListener("click", () => {
-      if (!bootFinished) enterMainStage(false);
+      if (!bootFinished) enterMainStage();
     });
   }
 
@@ -387,9 +354,9 @@
   /* ── 5. On-Demand Mouse Parallax 3D Tilt + Cached-Rect Specular Sheen ── */
   const stage3d = $("#stage3d");
   const panel3d = $("#panel3d");
-  let targetY = -13;
+  let targetY = -12;
   let targetX = 0;
-  let curY = -13;
+  let curY = -12;
   let curX = 0;
   let hoverPanel = false;
   let tiltRaf = 0;
@@ -434,8 +401,8 @@
       if (window.innerWidth <= 1040 || !bootFinished) return;
       const nx = e.clientX / window.innerWidth - 0.5;
       const ny = e.clientY / window.innerHeight - 0.5;
-      targetY = (hoverPanel ? -6 : -13) + nx * 9;
-      targetX = -ny * 5;
+      targetY = (hoverPanel ? -5 : -12) + nx * 8;
+      targetX = -ny * 4.5;
 
       if (!panelRect && panel3d) refreshPanelRect();
       if (panelRect && panelRect.width > 0) {
@@ -457,259 +424,13 @@
     });
     stage3d.addEventListener("mouseleave", () => {
       hoverPanel = false;
-      targetY = -13;
+      targetY = -12;
       targetX = 0;
       scheduleTilt();
     });
   }
 
-  /* ── 6. Continuous Smooth 3D Monochrome Rhine Ribbon & Calibration Canvas ─ */
-  function initAmbientCanvas() {
-    const canvas = $("#ambientCanvas");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    let w = 0, h = 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-
-    function resize() {
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resize();
-    window.addEventListener("resize", resize, { passive: true });
-
-    const marks = Array.from({ length: 14 }, (_, i) => ({
-      x: Math.random(),
-      y: Math.random(),
-      vx: (Math.random() - 0.5) * 0.0001,
-      vy: -0.00007 - Math.random() * 0.0001,
-      size: 2.8 + (i % 3) * 1.1
-    }));
-
-    const SEGS = 144;
-    let t = 0;
-    let rafId = 0;
-
-    function norm3(v) {
-      const len = Math.hypot(v[0], v[1], v[2]) || 1;
-      return [v[0] / len, v[1] / len, v[2] / len];
-    }
-
-    function cross3(a, b) {
-      return [
-        a[1] * b[2] - a[2] * b[1],
-        a[2] * b[0] - a[0] * b[2],
-        a[0] * b[1] - a[1] * b[0]
-      ];
-    }
-
-    function dot3(a, b) {
-      return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-    }
-
-    function rotY(v, a) {
-      const c = Math.cos(a), s = Math.sin(a);
-      return [v[0] * c + v[2] * s, v[1], -v[0] * s + v[2] * c];
-    }
-
-    function rotX(v, a) {
-      const c = Math.cos(a), s = Math.sin(a);
-      return [v[0], v[1] * c - v[2] * s, v[1] * s + v[2] * c];
-    }
-
-    function curvePt(u) {
-      const s = Math.sin(u);
-      const c = Math.cos(u);
-      const d = 1 + 0.45 * s * s;
-      return [(1.72 * c) / d, (1.28 * s * c) / d, 0.46 * Math.sin(2 * u)];
-    }
-
-    function project(v, cx, cy, sc) {
-      const fov = 5.0;
-      const p = fov / (fov + v[2]);
-      return { x: cx + v[0] * sc * p, y: cy + v[1] * sc * p, z: v[2] };
-    }
-
-    const lightDir = norm3([-0.42, -0.58, -0.7]);
-
-    function draw() {
-      rafId = 0;
-      if (document.hidden) return;
-      if (!isThemeSwitching && bootFinished) {
-        ctx.clearRect(0, 0, w, h);
-
-        // 1) True Continuous Seamless 3D Silk/Titanium Möbius Ribbon (Pure Monochrome)
-        const rCx = w * 0.48;
-        const rCy = h * 0.52;
-        const rScale = Math.min(w, h) * 0.31;
-        const ay = 0.22 + Math.sin(t * 0.28) * 0.14;
-        const ax = -0.2 + Math.cos(t * 0.22) * 0.09;
-        const halfW = 0.23;
-
-        const edgeA3 = [];
-        const edgeB3 = [];
-        const edgeA2 = [];
-        const edgeB2 = [];
-
-        for (let i = 0; i <= SEGS; i++) {
-          const u = (i / SEGS) * Math.PI * 2;
-          const p0 = curvePt(u);
-          const pNext = curvePt(u + 0.005);
-          const pPrev = curvePt(u - 0.005);
-          const tan = norm3([pNext[0] - pPrev[0], pNext[1] - pPrev[1], pNext[2] - pPrev[2]]);
-
-          // Stable parallel frame (no sudden flipping)
-          const up = [0, 0, 1];
-          const binorm = norm3(cross3(tan, up));
-          const norm = norm3(cross3(binorm, tan));
-
-          // Integer full twist around 2*PI so seam closes seamlessly
-          const twist = u + t * 0.22;
-          const ct = Math.cos(twist);
-          const st = Math.sin(twist);
-          const span = [
-            norm[0] * ct + binorm[0] * st,
-            norm[1] * ct + binorm[1] * st,
-            norm[2] * ct + binorm[2] * st
-          ];
-
-          let a3 = [p0[0] + span[0] * halfW, p0[1] + span[1] * halfW, p0[2] + span[2] * halfW];
-          let b3 = [p0[0] - span[0] * halfW, p0[1] - span[1] * halfW, p0[2] - span[2] * halfW];
-
-          a3 = rotX(rotY(a3, ay), ax);
-          b3 = rotX(rotY(b3, ay), ax);
-
-          edgeA3.push(a3);
-          edgeB3.push(b3);
-          edgeA2.push(project(a3, rCx, rCy, rScale));
-          edgeB2.push(project(b3, rCx, rCy, rScale));
-        }
-
-        // Build seamless connected quads between slice i and slice i+1
-        const quads = [];
-        for (let i = 0; i < SEGS; i++) {
-          const a0 = edgeA3[i], b0 = edgeB3[i], a1 = edgeA3[i + 1], b1 = edgeB3[i + 1];
-          const e1 = [a1[0] - a0[0], a1[1] - a0[1], a1[2] - a0[2]];
-          const e2 = [b0[0] - a0[0], b0[1] - a0[1], b0[2] - a0[2]];
-          const fn = norm3(cross3(e1, e2));
-          const ndotl = Math.abs(dot3(fn, lightDir));
-          const spec = Math.pow(ndotl, 6);
-          const avgZ = (a0[2] + b0[2] + a1[2] + b1[2]) * 0.25;
-          quads.push({
-            p: [edgeA2[i], edgeB2[i], edgeB2[i + 1], edgeA2[i + 1]],
-            z: avgZ,
-            diff: ndotl,
-            spec
-          });
-        }
-
-        quads.sort((a, b) => b.z - a.z);
-
-        for (let i = 0; i < quads.length; i++) {
-          const q = quads[i];
-          const p = q.p;
-          ctx.beginPath();
-          ctx.moveTo(p[0].x, p[0].y);
-          ctx.lineTo(p[1].x, p[1].y);
-          ctx.lineTo(p[2].x, p[2].y);
-          ctx.lineTo(p[3].x, p[3].y);
-          ctx.closePath();
-
-          if (cachedIsDark) {
-            const lum = Math.round(24 + q.diff * 46 + q.spec * 42);
-            const fill = `rgba(${lum}, ${lum + 3}, ${lum + 9}, 0.86)`;
-            ctx.fillStyle = fill;
-            ctx.strokeStyle = fill; // Matching 0.6px hairline eliminates subpixel cracks cleanly
-            ctx.lineWidth = 0.7;
-            ctx.fill();
-            ctx.stroke();
-
-            // Crisp monochrome silver outer rim rails only (edge 0->3 and 1->2)
-            ctx.strokeStyle = `rgba(235, 240, 248, ${(0.12 + q.spec * 0.36).toFixed(2)})`;
-            ctx.lineWidth = 0.9;
-            ctx.beginPath();
-            ctx.moveTo(p[0].x, p[0].y);
-            ctx.lineTo(p[3].x, p[3].y);
-            ctx.moveTo(p[1].x, p[1].y);
-            ctx.lineTo(p[2].x, p[2].y);
-            ctx.stroke();
-          } else {
-            const lum = Math.round(196 + q.diff * 44 + q.spec * 15);
-            const fill = `rgba(${lum}, ${lum - 1}, ${lum - 5}, 0.9)`;
-            ctx.fillStyle = fill;
-            ctx.strokeStyle = fill;
-            ctx.lineWidth = 0.7;
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.strokeStyle = `rgba(60, 58, 54, ${(0.08 + (1 - q.diff) * 0.14).toFixed(2)})`;
-            ctx.lineWidth = 0.85;
-            ctx.beginPath();
-            ctx.moveTo(p[0].x, p[0].y);
-            ctx.lineTo(p[3].x, p[3].y);
-            ctx.moveTo(p[1].x, p[1].y);
-            ctx.lineTo(p[2].x, p[2].y);
-            ctx.stroke();
-          }
-        }
-
-        // 2) Whisper-quiet monochrome calibration arc behind 3D card
-        const cx = w * 0.64;
-        const cy = h * 0.5;
-        const rad = Math.min(w, h) * 0.42;
-
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(t * 0.14);
-        ctx.strokeStyle = cachedIsDark ? "rgba(241,240,236,0.075)" : "rgba(17,18,20,0.075)";
-        ctx.lineWidth = 1;
-        ctx.setLineDash([8, 14]);
-        ctx.beginPath();
-        ctx.arc(0, 0, rad, 0, Math.PI * 1.65);
-        ctx.stroke();
-
-        ctx.setLineDash([]);
-        ctx.fillStyle = cachedIsDark ? "rgba(241, 240, 236, 0.5)" : "rgba(17, 18, 20, 0.4)";
-        ctx.beginPath();
-        ctx.arc(rad, 0, 2.4, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-
-        // 3) Quiet monochrome drifting '+' calibration micro-ticks
-        ctx.strokeStyle = cachedIsDark ? "rgba(241, 240, 236, 0.11)" : "rgba(17, 18, 20, 0.1)";
-        ctx.lineWidth = 1;
-        for (const m of marks) {
-          m.x = (m.x + m.vx + 1) % 1;
-          m.y = (m.y + m.vy + 1) % 1;
-          const px = m.x * w;
-          const py = m.y * h;
-          ctx.beginPath();
-          ctx.moveTo(px - m.size, py);
-          ctx.lineTo(px + m.size, py);
-          ctx.moveTo(px, py - m.size);
-          ctx.lineTo(px, py + m.size);
-          ctx.stroke();
-        }
-
-        t += 0.0065;
-      }
-      rafId = requestAnimationFrame(draw);
-    }
-
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && !rafId) {
-        rafId = requestAnimationFrame(draw);
-      }
-    });
-
-    rafId = requestAnimationFrame(draw);
-  }
-  initAmbientCanvas();
-
-  /* ── 7. Inline About Toggle & Keyboard Shortcuts ─────────────────────── */
+  /* ── 6. Inline About Toggle & Keyboard Shortcuts ─────────────────────── */
   const navCol = $("#navCol");
   const aboutTrigger = document.querySelector('[data-action="about"]');
   const aboutBack = $("#aboutBack");
@@ -717,7 +438,7 @@
   if (aboutTrigger && navCol) {
     aboutTrigger.addEventListener("click", () => {
       navCol.classList.add("is-about");
-      decodeText($("#aboutTitle"), cfg && cfg.about ? cfg.about.title : "关于 RinTaigyoku", 360);
+      decodeText($("#aboutTitle"), cfg && cfg.about ? cfg.about.title : "关于 RinTaigyoku", 340);
     });
   }
   if (aboutBack && navCol) {
@@ -727,7 +448,7 @@
   window.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (!bootFinished && (e.key === "Escape" || e.key === " " || e.key === "Enter")) {
-      enterMainStage(false);
+      enterMainStage();
       return;
     }
     if (e.key === "t" || e.key === "T") {
