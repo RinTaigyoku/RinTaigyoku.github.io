@@ -638,6 +638,46 @@ body.gl-on #rhineGL { opacity: 1; }
 }
 .scene.is-active .rail-cursor { opacity: 1; }
 
+/* Signature Rhine Lab Access PV 45° Architectural Callouts */
+.rl-callout {
+  position: absolute;
+  z-index: 22;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.85s var(--ease-expo) 0.45s, transform 0.85s var(--ease-expo) 0.45s;
+}
+.scene.is-active .rl-callout { opacity: 0.92; transform: translateY(0); }
+.rl-co-top { left: 32.5%; top: 10.5%; }
+.rl-co-bot { left: 31%; bottom: 13.5%; align-items: flex-end; }
+.co-line { color: var(--ink); opacity: 0.72; flex-shrink: 0; }
+.co-body { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.co-tag {
+  background: var(--ink);
+  color: var(--ink-inverse);
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 2px 6px;
+}
+.co-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.co-sub {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: var(--mute);
+}
+
 /* Core Black Section Box */
 .core-box {
   position: absolute;
@@ -808,79 +848,52 @@ body.gl-on #rhineGL { opacity: 1; }
   opacity: 0.55;
 }
 
-/* Precision Architectural Top Bar */
-.panel-topbar {
-  position: relative;
+/* Quiet Floating Corner Anchors (Swiss Minimalist Glass Plate) */
+.panel-corner-l,
+.panel-corner-r {
+  position: absolute;
+  top: 20px;
   z-index: 3;
-  height: 44px;
-  padding: 0 26px;
-  border-bottom: 1px solid var(--hair);
+  pointer-events: none;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  flex-shrink: 0;
 }
-.ptb-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 9.5px;
-  letter-spacing: 0.14em;
-  color: var(--ink-soft);
-}
+.panel-corner-l { left: 26px; }
+.panel-corner-r { right: 26px; }
 .ptb-rhine-mark {
   color: var(--ink);
-  flex-shrink: 0;
+  opacity: 0.82;
   display: block;
-}
-.ptb-sec { font-weight: 700; color: var(--ink); }
-.ptb-sep { color: var(--mute); opacity: 0.5; }
-.ptb-id { color: var(--mute); }
-
-.ptb-right {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-.phr-outline {
-  font-size: 8px;
-  letter-spacing: 0.14em;
-  border: 1px solid var(--hair);
-  padding: 3px 7px;
-  color: var(--ink-soft);
 }
 .phr-solid {
   background: var(--ink);
   color: var(--ink-inverse);
+  font-family: var(--font-mono);
   font-size: 8.5px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   padding: 3px 8px;
 }
 
-/* Precision 2-Column Dossier Body */
+/* Spacious 2-Column Minimalist Body */
 .panel-body {
   position: relative;
   z-index: 2;
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 262px 1fr;
-  gap: 28px;
-  padding: 24px 28px;
-  align-items: stretch;
+  grid-template-columns: 244px 1fr;
+  gap: 44px;
+  padding: 58px 42px 38px;
+  align-items: center;
 }
 
-/* Left Identity Dossier Column */
+/* Left Identity Column (Pure Gallery Frame + Crisp Rhine Nameplate) */
 .hero-card-col {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
-  padding-right: 26px;
-  border-right: 1px solid var(--hair);
+  gap: 18px;
 }
 
 .portrait-wrap {
@@ -893,8 +906,8 @@ body.gl-on #rhineGL { opacity: 1; }
   width: 100%;
   background: var(--card);
   border: 1px solid var(--hair);
-  box-shadow: 0 12px 30px var(--shadow);
-  padding: 7px 7px 0;
+  box-shadow: 0 14px 32px var(--shadow);
+  padding: 6px;
   clip-path: inset(0 0 100% 0);
   transform: translateY(12px);
   transition: clip-path 0.8s var(--ease-expo) 0.15s, transform 0.8s var(--ease-expo) 0.15s;
@@ -903,9 +916,8 @@ body.gl-on #rhineGL { opacity: 1; }
 
 .portrait-img-box {
   width: 100%;
-  aspect-ratio: 1 / 0.94;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
-  border: 1px solid var(--hair);
   background: var(--bg);
 }
 
@@ -918,136 +930,84 @@ body.gl-on #rhineGL { opacity: 1; }
 }
 .portrait-card:hover img { transform: scale(1.035); }
 
-.portrait-meta {
-  height: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 2px;
-  font-family: var(--font-mono);
-  font-size: 8.5px;
-  letter-spacing: 0.12em;
-  color: var(--ink-soft);
-  opacity: 0.86;
-}
-.pm-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--ink-soft);
-  font-weight: 600;
-}
-.pm-status i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent-bright);
-  display: inline-block;
-}
-
 .p-tick { position: absolute; z-index: 5; width: 12px; height: 12px; pointer-events: none; }
-.p-tick::before, .p-tick::after { content: ""; position: absolute; background: var(--ink-soft); opacity: 0.55; }
+.p-tick::before, .p-tick::after { content: ""; position: absolute; background: var(--ink-soft); opacity: 0.52; }
 .p-tick::before { left: 5.5px; top: 0; width: 1px; height: 12px; }
 .p-tick::after { top: 5.5px; left: 0; height: 1px; width: 12px; }
-.pt-tl { left: -5px; top: -5px; }
-.pt-tr { right: -5px; top: -5px; }
-.pt-bl { left: -5px; bottom: -5px; }
-.pt-br { right: -5px; bottom: -5px; }
+.pt-tl { left: -6px; top: -6px; }
+.pt-tr { right: -6px; top: -6px; }
+.pt-bl { left: -6px; bottom: -6px; }
+.pt-br { right: -6px; bottom: -6px; }
 
-/* Structured Rhine Lab Nameplate */
+/* Iconic Official Rhine Lab Solid Inverted Nameplate (BV1rr4y1b7sz Signature) */
 .nameplate-block {
   width: 100%;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 6px;
   clip-path: inset(0 100% 0 0);
   transition: clip-path 0.78s var(--ease-expo) 0.28s;
 }
 .scene.is-active .nameplate-block { clip-path: inset(0 0% 0 0); }
 
-.np-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
 .np-badge {
   background: var(--ink);
   color: var(--ink-inverse);
   font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  padding: 2px 8px;
-}
-.np-org {
-  font-family: var(--font-mono);
   font-size: 8.5px;
-  letter-spacing: 0.12em;
-  color: var(--mute);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  padding: 2px 8px;
 }
 
 .np-main {
+  position: relative;
   width: 100%;
-  background: var(--card);
-  border: 1px solid var(--hair);
-  border-left: 3px solid var(--accent-bright);
-  padding: 8px 12px;
+  background: var(--ink);
+  color: var(--ink-inverse);
+  padding: 9px 14px;
+}
+.np-main::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 28px;
+  height: 3px;
+  background: var(--accent-bright);
 }
 .np-main h1 {
-  font-size: clamp(16px, 1.35vw, 18.5px);
+  font-size: clamp(16px, 1.38vw, 19px);
   font-weight: 800;
   letter-spacing: 0.06em;
   line-height: 1.15;
-  color: var(--ink);
+  color: var(--ink-inverse);
 }
 
-.np-sub {
-  width: 100%;
-  border-top: 1px solid var(--hair);
-  padding-top: 7px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.np-row {
-  display: grid;
-  grid-template-columns: 34px 1fr;
-  align-items: baseline;
-  gap: 8px;
-  line-height: 1.45;
-}
-.np-k {
-  font-family: var(--font-mono);
-  font-size: 8.5px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--mute);
-}
-.np-v {
+.np-tagline {
   font-family: var(--font-cjk);
-  font-size: 10.5px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
   color: var(--ink-soft);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  opacity: 0.85;
+  padding-top: 2px;
 }
 
-/* Right Directory & About Column */
+/* Right Minimalist Swiss Navigation List */
 .nav-col {
   position: relative;
   height: 100%;
   min-width: 0;
   display: flex;
   flex-direction: column;
+  justify-content: center;
 }
 
 .nav-stage {
-  height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
+  justify-content: center;
   transition: opacity 0.34s var(--ease-expo), transform 0.34s var(--ease-expo);
 }
 .nav-col.is-about .nav-stage {
@@ -1058,49 +1018,26 @@ body.gl-on #rhineGL { opacity: 1; }
   inset: 0;
 }
 
-.nav-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--hair);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
-  color: var(--mute);
-}
-.nh-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--ink-soft);
-  font-weight: 600;
-}
-.nh-title i { width: 4px; height: 4px; background: var(--ink); display: inline-block; }
-
 .nav-menu {
-  flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 14px;
+  border-top: 1px solid var(--hair);
 }
 
 .rhine-nav-item {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 16px 18px;
+  padding: 24px 16px;
   display: grid;
-  grid-template-columns: 36px 1fr 22px;
+  grid-template-columns: 34px 1fr 22px;
   align-items: center;
   gap: 14px;
   text-align: left;
-  background: rgba(128, 134, 144, 0.055);
-  border: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
   opacity: 0;
   transform: translateX(22px);
-  transition: opacity 0.56s var(--ease-expo), transform 0.56s var(--ease-expo), border-color 0.25s ease;
+  transition: opacity 0.56s var(--ease-expo), transform 0.56s var(--ease-expo);
   transition-delay: calc(0.26s + var(--idx, 0) * 85ms);
 }
 .scene.is-active .rhine-nav-item { opacity: 1; transform: translateX(0); }
@@ -1135,14 +1072,12 @@ body.gl-on #rhineGL { opacity: 1; }
   .rhine-nav-item:hover::before { transform: scaleX(1); }
   .rhine-nav-item:hover::after { transform: scaleY(1); }
   .rhine-nav-item:hover {
-    transform: translateX(5px);
-    border-color: var(--ink);
+    transform: translateX(6px);
     transition-delay: 0s;
   }
-  .rhine-nav-item:hover .rhine-nav-idx { color: var(--accent-bright); border-color: rgba(185, 228, 50, 0.35); }
+  .rhine-nav-item:hover .rhine-nav-idx { color: var(--accent-bright); }
   .rhine-nav-item:hover .rhine-nav-zh { color: var(--ink-inverse); }
   .rhine-nav-item:hover .rhine-nav-en { color: var(--accent-bright); }
-  .rhine-nav-item:hover .rhine-nav-desc { color: var(--ink-inverse); opacity: 0.76; }
   .rhine-nav-item:hover .rhine-nav-arrow { color: var(--accent-bright); transform: translate(3px, -1px); }
 }
 
@@ -1151,13 +1086,10 @@ body.gl-on #rhineGL { opacity: 1; }
   z-index: 2;
   font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--mute);
-  padding-right: 12px;
-  border-right: 1px solid var(--hair);
-  line-height: 28px;
-  transition: color 0.25s ease, border-color 0.25s ease;
+  transition: color 0.25s ease;
 }
 
 .rhine-nav-body {
@@ -1165,19 +1097,14 @@ body.gl-on #rhineGL { opacity: 1; }
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   min-width: 0;
-}
-.rhine-nav-title-row {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
 }
 .rhine-nav-zh {
   font-family: var(--font-cjk);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   color: var(--ink);
   transition: color 0.25s ease;
 }
@@ -1185,58 +1112,22 @@ body.gl-on #rhineGL { opacity: 1; }
   font-family: var(--font-mono);
   font-size: 9.5px;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.24em;
   color: var(--mute);
   transition: color 0.25s ease;
-}
-.rhine-nav-desc {
-  font-family: var(--font-cjk);
-  font-size: 11px;
-  color: var(--ink-soft);
-  opacity: 0.78;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition: color 0.25s ease, opacity 0.25s ease;
 }
 
 .rhine-nav-arrow {
   position: relative;
   z-index: 2;
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 16px;
   color: var(--mute);
   text-align: right;
   transition: transform 0.28s var(--ease-expo), color 0.25s ease;
 }
 
-.nav-foot {
-  padding-top: 10px;
-  border-top: 1px solid var(--hair);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 8.5px;
-  letter-spacing: 0.14em;
-  color: var(--mute);
-}
-.nf-barcode {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  height: 10px;
-  opacity: 0.5;
-}
-.nf-barcode i { display: inline-block; height: 100%; background: var(--ink); }
-.nf-barcode i:nth-child(1) { width: 2px; }
-.nf-barcode i:nth-child(2) { width: 1px; }
-.nf-barcode i:nth-child(3) { width: 3px; }
-.nf-barcode i:nth-child(4) { width: 1px; }
-.nf-barcode i:nth-child(5) { width: 2px; }
-.nf-barcode i:nth-child(6) { width: 4px; }
-
-/* Inline About Dossier Panel */
+/* Inline About View (Clean & Spacious) */
 .about-view {
   opacity: 0;
   transform: translateX(20px);
@@ -1245,8 +1136,8 @@ body.gl-on #rhineGL { opacity: 1; }
   inset: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
+  justify-content: center;
+  gap: 16px;
   transition: opacity 0.38s var(--ease-expo), transform 0.38s var(--ease-expo);
 }
 .nav-col.is-about .about-view {
@@ -1254,32 +1145,6 @@ body.gl-on #rhineGL { opacity: 1; }
   transform: translateX(0);
   pointer-events: auto;
   position: relative;
-  height: 100%;
-}
-
-.about-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--hair);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
-}
-.about-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--ink-soft);
-  font-weight: 700;
-}
-.about-kicker i { width: 5px; height: 5px; background: var(--accent-bright); display: inline-block; }
-.about-tag {
-  border: 1px solid var(--hair);
-  padding: 2px 6px;
-  font-size: 8px;
-  color: var(--mute);
 }
 
 .about-title {
@@ -1371,6 +1236,7 @@ body.gl-on #rhineGL { opacity: 1; }
   }
   .left-wash,
   .crosshair-grid,
+  .rl-callout,
   .core-box,
   .scene.is-unactive .core-box,
   .top-clock,
@@ -1427,30 +1293,23 @@ body.gl-on #rhineGL { opacity: 1; }
     backdrop-filter: blur(16px) saturate(0.95);
     -webkit-backdrop-filter: blur(16px) saturate(0.95);
   }
-  .panel-topbar { height: 40px; padding: 0 18px; }
-  .phr-outline { display: none; }
+  .panel-corner-l { left: 18px; top: 16px; }
+  .panel-corner-r { right: 18px; top: 16px; }
   .panel-body {
     grid-template-columns: 1fr;
-    padding: 18px;
-    gap: 18px;
+    padding: 50px 20px 22px;
+    gap: 20px;
   }
   .hero-card-col {
     display: grid;
-    grid-template-columns: 136px 1fr;
+    grid-template-columns: 120px 1fr;
     align-items: center;
     gap: 16px;
-    padding-right: 0;
-    padding-bottom: 18px;
-    border-right: none;
-    border-bottom: 1px solid var(--hair);
   }
-  .portrait-wrap { width: 100%; }
-  .portrait-card { padding: 5px 5px 0; }
-  .portrait-meta { height: 22px; font-size: 7.5px; }
-  .np-main h1 { font-size: 20px; }
-  .nav-col { min-height: 290px; }
-  .nav-menu { gap: 11px; }
-  .rhine-nav-item { padding: 14px 15px; }
+  .portrait-card { padding: 5px; }
+  .np-main h1 { font-size: 18px; }
+  .nav-col { min-height: 240px; }
+  .rhine-nav-item { padding: 18px 12px; }
 
   .foot-left, .foot-right {
     position: relative;
@@ -1497,37 +1356,27 @@ body.gl-on #rhineGL { opacity: 1; }
   .dock-btn { width: 34px; height: 34px; }
   .dock-btn svg { width: 15px; height: 15px; }
 
-  .panel-topbar { height: 38px; padding: 0 14px; }
-  .ptb-sep, .ptb-id { display: none; }
-  .panel-body { padding: 14px; gap: 14px; }
+  .panel-corner-l { left: 14px; top: 14px; }
+  .panel-corner-r { right: 14px; top: 14px; }
+  .panel-body { padding: 46px 16px 18px; gap: 16px; }
   .hero-card-col {
-    grid-template-columns: 102px 1fr;
-    gap: 12px;
-    padding-bottom: 14px;
+    grid-template-columns: 96px 1fr;
+    gap: 14px;
   }
-  .portrait-card { padding: 4px 4px 0; }
-  .portrait-meta { height: 20px; font-size: 7px; letter-spacing: 0.06em; }
-  .pm-code { display: none; }
-  .portrait-meta { justify-content: center; }
-  .np-top { gap: 4px; }
-  .np-org { display: none; }
+  .portrait-card { padding: 4px; }
   .np-main { padding: 6px 10px; }
   .np-main h1 { font-size: 13.5px; letter-spacing: 0.04em; }
-  .np-sub { padding-top: 5px; gap: 3px; }
-  .np-row { grid-template-columns: 30px 1fr; gap: 6px; }
-  .np-k { font-size: 7.5px; }
-  .np-v { font-size: 10px; }
+  .np-tagline { font-size: 10.5px; }
 
-  .nav-col { min-height: 274px; }
+  .nav-col { min-height: 220px; }
   .rhine-nav-item {
-    grid-template-columns: 30px 1fr 18px;
+    grid-template-columns: 28px 1fr 18px;
     gap: 10px;
-    padding: 13px 13px;
+    padding: 17px 10px;
   }
-  .rhine-nav-idx { font-size: 10px; padding-right: 9px; line-height: 24px; }
-  .rhine-nav-zh { font-size: 16px; }
-  .rhine-nav-en { font-size: 8.5px; letter-spacing: 0.14em; }
-  .rhine-nav-desc { font-size: 10.5px; }
+  .rhine-nav-idx { font-size: 10px; }
+  .rhine-nav-zh { font-size: 17px; }
+  .rhine-nav-en { font-size: 8.5px; letter-spacing: 0.16em; }
   .about-title { font-size: 16px; }
   .about-summary { font-size: 12px; line-height: 1.7; }
   .about-row { grid-template-columns: 38px 1fr; font-size: 11.5px; }

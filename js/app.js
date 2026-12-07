@@ -65,7 +65,6 @@
       $("#npBadge").textContent = cfg.profile.badge;
       $("#npName").textContent = cfg.profile.name;
       $("#npLine1").textContent = cfg.profile.line1;
-      $("#npLine2").textContent = cfg.profile.line2;
     }
     if (cfg.about) {
       $("#aboutTitle").textContent = cfg.about.title;
@@ -80,15 +79,11 @@
           const code = item.code || String(idx + 1).padStart(2, "0");
           const isInternal = item.action === "about";
           const arrow = isInternal ? "→" : "↗";
-          const descHtml = item.desc ? `<span class="rhine-nav-desc">${esc(item.desc)}</span>` : "";
           const inner = `
             <span class="rhine-nav-idx">${esc(code)}</span>
             <span class="rhine-nav-body">
-              <span class="rhine-nav-title-row">
-                <span class="rhine-nav-zh">${esc(item.label)}</span>
-                <span class="rhine-nav-en" data-en="${esc(item.en)}">${esc(item.en)}</span>
-              </span>
-              ${descHtml}
+              <span class="rhine-nav-zh">${esc(item.label)}</span>
+              <span class="rhine-nav-en" data-en="${esc(item.en)}">${esc(item.en)}</span>
             </span>
             <span class="rhine-nav-arrow" aria-hidden="true">${arrow}</span>
           `;
@@ -350,9 +345,6 @@
     timers.push(
       setTimeout(() => {
         scene.classList.add("is-active");
-        if (cfg && cfg.profile) {
-          decodeText($("#npLine2"), cfg.profile.line2, 560);
-        }
       }, 860)
     );
   }

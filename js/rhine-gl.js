@@ -95,8 +95,8 @@
     H = rotAxis(H, T, swing);
     vec3 Tt = cross(W, H);
 
-    // Solid ceramic architectural fin dimensions
-    vec3 finSize = vec3(0.022, 0.72 * (1.0 + pulse * 0.22), 0.17 * (1.0 + pulse * 0.55)) * grow;
+    // Solid ceramic architectural fin dimensions (silky packed porcelain band like BV1rr4y1b7sz)
+    vec3 finSize = vec3(0.031, 0.72 * (1.0 + pulse * 0.22), 0.175 * (1.0 + pulse * 0.55)) * grow;
     vec3 center = p + H * (pulse * 0.09 + (1.0 - settle) * 0.18);
 
     vec3 objPos = center + Tt * (aPos.x * finSize.x) + W * (aPos.y * finSize.y) + H * (aPos.z * finSize.z);
