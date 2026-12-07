@@ -97,15 +97,23 @@
     }
   }
 
-  /* Hover decode micro-motion + synchronized left-rail cursor */
+  /* ── 3. Initialize Native WebGL2 400-Fin 3D Rhine Sculpture ──────────── */
+  const sculpture =
+    typeof window.createRhineSculpture === "function"
+      ? window.createRhineSculpture($("#rhineGL"))
+      : null;
+
+  /* Hover decode + rail cursor + travelling wave pulse through 400 3D fins */
   const railCursor = $("#railCursor");
   const cursorStops = ["24%", "66%", "79%"];
+  const pulseOrigins = [0.22, 0.5, 0.78];
   document.querySelectorAll(".rhine-nav-item").forEach((item, idx) => {
     const enEl = item.querySelector(".rhine-nav-en");
     const orig = enEl ? enEl.getAttribute("data-en") || enEl.textContent : "";
     item.addEventListener("mouseenter", () => {
       if (enEl) decodeText(enEl, orig, 220);
       if (railCursor) railCursor.style.setProperty("--cursor-y", cursorStops[idx] || "24%");
+      if (sculpture) sculpture.triggerPulse(pulseOrigins[idx] || 0.25);
     });
   });
 
@@ -130,7 +138,7 @@
   updateClock();
   setInterval(updateClock, 1000);
 
-  /* ── 3. Adaptive System Light/Dark Mode + GPU Optical Wipe ───────────── */
+  /* ── 4. Adaptive System Light/Dark Mode + GPU Optical Wipe ───────────── */
   const mediaDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const themeModeTag = $("#themeModeTag");
   const themeToggle = $("#themeToggle");
@@ -154,9 +162,10 @@
       : pref;
   }
 
-  function commitThemeDom(pref) {
+  function commitThemeDom(pref, instantGL) {
     const effective = resolveEffectiveTheme(pref);
     document.documentElement.setAttribute("data-theme", effective);
+    if (sculpture) sculpture.setDark(effective === "dark", !!instantGL);
     if (themeToggle) {
       themeToggle.setAttribute("data-mode", pref);
       const titles = {
@@ -187,7 +196,7 @@
     const nextEffective = resolveEffectiveTheme(pref);
 
     if (!animate || prevEffective === nextEffective) {
-      commitThemeDom(pref);
+      commitThemeDom(pref, true);
       if (animate && themeModeTag) {
         decodeText(themeModeTag, pref === "auto" ? "AUTO" : nextEffective.toUpperCase(), 200);
       }
@@ -196,8 +205,11 @@
 
     if (typeof document.startViewTransition === "function") {
       isThemeSwitching = true;
+      if (sculpture) sculpture.setPaused(true);
       document.documentElement.classList.add("is-vt-switching");
-      const vt = document.startViewTransition(() => commitThemeDom(pref));
+      const vt = document.startViewTransition(() => {
+        commitThemeDom(pref, true);
+      });
       vt.ready
         .then(() => {
           fireScanSweep();
@@ -213,6 +225,7 @@
         .catch(() => {});
       vt.finished.finally(() => {
         isThemeSwitching = false;
+        if (sculpture) sculpture.setPaused(false);
         document.documentElement.classList.remove("is-vt-switching");
         if (themeModeTag) {
           decodeText(themeModeTag, pref === "auto" ? "AUTO" : nextEffective.toUpperCase(), 200);
@@ -220,7 +233,7 @@
       });
     } else {
       fireScanSweep();
-      commitThemeDom(pref);
+      commitThemeDom(pref, false);
       if (themeModeTag) {
         decodeText(themeModeTag, pref === "auto" ? "AUTO" : nextEffective.toUpperCase(), 200);
       }
@@ -253,11 +266,10 @@
 
   if (themeToggle) themeToggle.addEventListener("click", () => cycleTheme());
 
-  /* ── 4. BV1Qj411x745 AE/MG Kinetic Opening -> Rhine Stage Choreography ─ */
+  /* ── 5. Official Rhine Lab Access PV Opening -> 3D Fin Assembly ──────── */
   const scene = $("#scene");
   const boot = $("#bootCurtain");
-  const bootCaption = $("#bootCaption");
-  const bootIdCode = $("#bootIdCode");
+  const bootDecode = $("#bootDecode");
   let timers = [];
   let bootFinished = false;
 
@@ -271,8 +283,12 @@
     clearAllTimers();
     if (boot) {
       boot.classList.add("is-done");
-      boot.classList.remove("b-in", "b-out");
+      boot.classList.remove("b-act1", "b-act2");
     }
+
+    // Trigger live WebGL2 400-fin 3D infinity sculpture pen-stroke assembly!
+    document.body.classList.add("gl-on");
+    if (sculpture) sculpture.playAssemble();
 
     // Beat 4: X-cross lines swing & lock into vertical architectural rail
     timers.push(
@@ -280,18 +296,17 @@
         scene.classList.remove("is-unactive");
         scene.classList.add("is-preload");
         decodeText($("#signName"), cfg && cfg.rightSign ? cfg.rightSign.name : "RINTAIGYOKU", 480);
-      }, 180)
+      }, 220)
     );
 
-    // Beat 5: 3D tilted panel + vector blueprint + staggered inner reveals
+    // Beat 5: Frosted 3D Personnel Card unfolds over the live 3D sculpture
     timers.push(
       setTimeout(() => {
         scene.classList.add("is-active");
-        document.body.classList.add("blueprint-on");
         if (cfg && cfg.profile) {
           decodeText($("#npLine2"), cfg.profile.line2, 560);
         }
-      }, 780)
+      }, 860)
     );
   }
 
@@ -299,37 +314,37 @@
     clearAllTimers();
     bootFinished = false;
     $("#navCol").classList.remove("is-about");
-    document.body.classList.remove("blueprint-on");
+    document.body.classList.remove("gl-on");
+    if (sculpture) sculpture.resetAssemble();
 
     scene.classList.remove("is-preload", "is-active");
     scene.classList.add("is-unactive");
 
     if (boot) {
-      boot.classList.remove("is-done", "b-in", "b-out");
+      boot.classList.remove("is-done", "b-act1", "b-act2");
       void boot.offsetWidth;
     }
 
-    // Beat 1: 4 corner squares snap + ADMINISTRATOR / [IDENTIFIED] / WELCOME + SVG segmented frame draw
+    // Act 1: Rhine Lab (+ ∞ -) vector path draw + concentric reticle + decode
     timers.push(
       setTimeout(() => {
-        if (boot) boot.classList.add("b-in");
-        decodeText(bootIdCode, "T2D-01", 360);
-        decodeText(bootCaption, "ARKNIGHTS-T2D // PERSONAL INTERFACE VERIFIED", 640);
-      }, 60)
+        if (boot) boot.classList.add("b-act1");
+        decodeText(bootDecode, "SYNTHESIZE INFORMATION // ANALYSIS OS", 620);
+      }, 50)
     );
 
-    // Beat 2: Corner squares expand out & stage snaps through
+    // Act 2: Official "WELCOME TO [ ARKNIGHTS-T2D ] DATABASE" lockup
     timers.push(
       setTimeout(() => {
-        if (boot) boot.classList.add("b-out");
-      }, 1320)
+        if (boot) boot.classList.add("b-act2");
+      }, 960)
     );
 
-    // Beat 3: Reveal main Rhine Lab stage
+    // Act 3: Reveal main stage & assemble 400 WebGL2 3D ceramic fins
     timers.push(
       setTimeout(() => {
         enterMainStage();
-      }, 1680)
+      }, 1820)
     );
   }
 
@@ -351,7 +366,7 @@
   const replayBtn = $("#replayBtn");
   if (replayBtn) replayBtn.addEventListener("click", runChoreography);
 
-  /* ── 5. On-Demand Mouse Parallax 3D Tilt + Cached-Rect Specular Sheen ── */
+  /* ── 6. On-Demand Mouse Parallax (3D Panel + WebGL2 Camera) ──────────── */
   const stage3d = $("#stage3d");
   const panel3d = $("#panel3d");
   let targetY = -12;
@@ -403,6 +418,7 @@
       const ny = e.clientY / window.innerHeight - 0.5;
       targetY = (hoverPanel ? -5 : -12) + nx * 8;
       targetX = -ny * 4.5;
+      if (sculpture) sculpture.setParallax(nx * 2, ny * 2);
 
       if (!panelRect && panel3d) refreshPanelRect();
       if (panelRect && panelRect.width > 0) {
@@ -426,11 +442,12 @@
       hoverPanel = false;
       targetY = -12;
       targetX = 0;
+      if (sculpture) sculpture.setParallax(0, 0);
       scheduleTilt();
     });
   }
 
-  /* ── 6. Inline About Toggle & Keyboard Shortcuts ─────────────────────── */
+  /* ── 7. Inline About Toggle & Keyboard Shortcuts ─────────────────────── */
   const navCol = $("#navCol");
   const aboutTrigger = document.querySelector('[data-action="about"]');
   const aboutBack = $("#aboutBack");
