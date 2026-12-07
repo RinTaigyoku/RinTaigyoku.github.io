@@ -652,23 +652,92 @@ body.gl-on #rhineGL { opacity: 1; }
 }
 .scene.is-active .rail-cursor { opacity: 1; }
 
-/* Signature Rhine Lab Access PV 45° Architectural Callouts */
+/* Live 3D-Tracked Rhine Lab Access PV Callout Anchors (Diagonal Asymmetric) */
 .rl-callout {
   position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
   z-index: 22;
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
   pointer-events: none;
   opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.85s var(--ease-expo) 0.45s, transform 0.85s var(--ease-expo) 0.45s;
+  will-change: transform, opacity;
+  transition: opacity 0.6s ease 0.4s;
 }
-.scene.is-active .rl-callout { opacity: 0.92; transform: translateY(0); }
-.rl-co-top { left: 32.5%; top: 10.5%; }
-.rl-co-bot { left: 31%; bottom: 13.5%; align-items: flex-end; }
-.co-line { color: var(--ink); opacity: 0.72; flex-shrink: 0; }
-.co-body { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.scene.is-active .rl-callout { opacity: 0.94; }
+
+/* Live Radar-Lock Anchor Dot sitting directly on the 3D Möbius Surface */
+.co-dot {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  box-shadow: 0 0 8px var(--accent-bright);
+  transform: scale(0);
+  transition: transform 0.45s var(--ease-expo) 0.45s;
+}
+.scene.is-active .co-dot { transform: scale(1); }
+.co-dot i {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-bright);
+  opacity: 0;
+}
+.scene.is-active .co-dot i { animation: coRadar 2.8s cubic-bezier(0.16, 1, 0.3, 1) 0.7s infinite; }
+@keyframes coRadar {
+  0% { transform: scale(0.5); opacity: 0.85; }
+  70% { transform: scale(2.2); opacity: 0; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.co-svg {
+  position: absolute;
+  color: var(--ink);
+  opacity: 0.76;
+  overflow: visible;
+}
+.co-path {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  transition: stroke-dashoffset 0.72s var(--ease-expo) 0.56s;
+}
+.scene.is-active .co-path { stroke-dashoffset: 0; }
+
+.co-body {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.5s ease 0.78s, transform 0.65s var(--ease-expo) 0.78s;
+}
+.scene.is-active .co-body { opacity: 1; transform: translateX(0); }
+
+/* Top-Right Shooting Callout (Upper-Right Shoulder of 3D Möbius) */
+.rl-co-tr .co-svg { left: 0; bottom: 0; }
+.rl-co-tr .co-body {
+  left: 96px;
+  bottom: 54px;
+  align-items: flex-start;
+  transform: translateX(-10px);
+}
+
+/* Bottom-Left Shooting Callout (Lower-Left Flank of 3D Möbius) */
+.rl-co-bl .co-svg { right: 0; top: 0; }
+.rl-co-bl .co-body {
+  right: 58px;
+  top: 24px;
+  align-items: flex-end;
+  text-align: right;
+  transform: translateX(10px);
+}
+
 .co-tag {
   background: var(--ink);
   color: var(--ink-inverse);
@@ -679,7 +748,7 @@ body.gl-on #rhineGL { opacity: 1; }
   padding: 2px 6px;
 }
 .co-title {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
   letter-spacing: 0.08em;
   color: var(--ink);

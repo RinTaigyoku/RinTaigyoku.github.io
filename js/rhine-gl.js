@@ -420,6 +420,31 @@
     const camPosArr = new Float32Array(3);
     const lookTarget = [0.12, -0.02, 0];
     const upVec = [0, 1, 0];
+    const trackedAnchors = [];
+
+    function projectCurvePoint(t, out) {
+      const s = Math.sin(t), c = Math.cos(t);
+      const lx = 2.85 * c;
+      const ly = 2.85 * 0.92 * s * c;
+      const lz = 0.88 * s;
+      // Model transform (column-major)
+      const wx = modelMat[0] * lx + modelMat[4] * ly + modelMat[8] * lz + modelMat[12];
+      const wy = modelMat[1] * lx + modelMat[5] * ly + modelMat[9] * lz + modelMat[13];
+      const wz = modelMat[2] * lx + modelMat[6] * ly + modelMat[10] * lz + modelMat[14];
+      // View transform
+      const vx = viewMat[0] * wx + viewMat[4] * wy + viewMat[8] * wz + viewMat[12];
+      const vy = viewMat[1] * wx + viewMat[5] * wy + viewMat[9] * wz + viewMat[13];
+      const vz = viewMat[2] * wx + viewMat[6] * wy + viewMat[10] * wz + viewMat[14];
+      // Perspective projection
+      const cx = projMat[0] * vx + projMat[4] * vy + projMat[8] * vz + projMat[12];
+      const cy = projMat[1] * vx + projMat[5] * vy + projMat[9] * vz + projMat[13];
+      const cw = projMat[3] * vx + projMat[7] * vy + projMat[11] * vz + projMat[15];
+      if (Math.abs(cw) < 1e-5) return false;
+      out[0] = (cx / cw * 0.5 + 0.5) * width;
+      out[1] = (0.5 - cy / cw * 0.5) * height;
+      return true;
+    }
+    const tmpPt = new Float32Array(2);
 
     let time = 0;
     let flow = 0;
@@ -479,6 +504,16 @@
 
       gl.drawElementsInstanced(gl.TRIANGLES, 36, gl.UNSIGNED_SHORT, 0, FIN_COUNT);
       gl.bindVertexArray(null);
+
+      // Update live 3D-locked DOM callout anchors on desktop (zero GC)
+      if (trackedAnchors.length > 0 && width > 1040) {
+        for (let i = 0; i < trackedAnchors.length; i++) {
+          const item = trackedAnchors[i];
+          if (projectCurvePoint(item.t, tmpPt)) {
+            item.el.style.transform = `translate3d(${tmpPt[0].toFixed(1)}px, ${tmpPt[1].toFixed(1)}px, 0)`;
+          }
+        }
+      }
     }
 
     function frame(now) {
@@ -549,6 +584,10 @@
       triggerPulse(origin) {
         pulseTime = time;
         pulseOrigin = typeof origin === "number" ? origin : 0.25;
+      },
+      bindAnchor(el, curveAngleRad) {
+        if (!el) return;
+        trackedAnchors.push({ el, t: curveAngleRad });
       }
     };
   };

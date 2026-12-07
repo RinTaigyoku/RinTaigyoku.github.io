@@ -111,6 +111,12 @@
       ? window.createRhineSculpture($("#rhineGL"))
       : null;
 
+  if (sculpture) {
+    // Lock diagonal asymmetric callouts directly onto moving 3D Möbius curve coordinates
+    sculpture.bindAnchor($("#coTop"), 1.24 * Math.PI); // Upper crest shooting clear above right panel
+    sculpture.bindAnchor($("#coBot"), 0.84 * Math.PI); // Lower-left outer flank
+  }
+
   /* Hover decode + rail cursor + core-box telemetry sync + travelling wave pulse through 400 3D fins */
   const railCursor = $("#railCursor");
   const coreSubEl = $("#coreSub");
@@ -341,10 +347,12 @@
       }, 220)
     );
 
-    // Beat 5: Frosted 3D Personnel Card unfolds over the live 3D sculpture
+    // Beat 5: Frosted 3D Personnel Card unfolds + 3D-tracked callouts decode
     timers.push(
       setTimeout(() => {
         scene.classList.add("is-active");
+        decodeText($("#coTitle1"), "ARKNIGHTS-T2D", 520);
+        decodeText($("#coTitle2"), "GENERAL ACCESS", 560);
       }, 860)
     );
   }
