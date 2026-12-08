@@ -113,8 +113,8 @@
 
   if (sculpture) {
     // Lock diagonal asymmetric callouts directly onto moving 3D Möbius curve coordinates
-    sculpture.bindAnchor($("#coTop"), 1.24 * Math.PI); // Upper crest shooting clear above right panel
-    sculpture.bindAnchor($("#coBot"), 0.84 * Math.PI); // Lower-left outer flank
+    sculpture.bindAnchor($("#coTop"), 1.30 * Math.PI); // Upper-right descending span (clear above fins & right panel)
+    sculpture.bindAnchor($("#coBot"), 0.74 * Math.PI); // Lower-center belly (right of rail, left of panel on both 16:9 & 16:10)
   }
 
   /* Hover decode + rail cursor + core-box telemetry sync + travelling wave pulse through 400 3D fins */
@@ -413,15 +413,14 @@
   const replayBtn = $("#replayBtn");
   if (replayBtn) replayBtn.addEventListener("click", runChoreography);
 
-  /* ── 6. On-Demand Mouse Parallax (Desktop Fine-Pointer Only) ─────────── */
+  /* ── 6. On-Demand Crisp 2D Mouse Parallax (No 3D Text-Blurring Warp) ── */
   const hasFinePointer = !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
   const stage3d = $("#stage3d");
   const panel3d = $("#panel3d");
-  let targetY = -11;
   let targetX = 0;
-  let curY = -11;
+  let targetY = 0;
   let curX = 0;
-  let hoverPanel = false;
+  let curY = 0;
   let tiltRaf = 0;
   let panelRect = null;
   let pendingSheenX = null;
@@ -439,12 +438,13 @@
     tiltRaf = 0;
     if (isThemeSwitching || document.hidden) return;
 
-    curY += (targetY - curY) * 0.095;
-    curX += (targetX - curX) * 0.095;
+    curX += (targetX - curX) * 0.1;
+    curY += (targetY - curY) * 0.1;
 
     if (stage3d) {
-      stage3d.style.setProperty("--tilt-y", `${curY.toFixed(2)}deg`);
-      stage3d.style.setProperty("--tilt-x", `${curX.toFixed(2)}deg`);
+      // Integer-snapped 2D parallax keeps every glyph & 1px hairline razor-sharp
+      stage3d.style.setProperty("--shift-x", `${Math.round(curX)}px`);
+      stage3d.style.setProperty("--shift-y", `${Math.round(curY)}px`);
     }
     if (panel3d && pendingSheenX !== null) {
       panel3d.style.setProperty("--sheen-x", `${pendingSheenX.toFixed(1)}%`);
@@ -453,7 +453,7 @@
       pendingSheenY = null;
     }
 
-    if (Math.abs(targetY - curY) > 0.015 || Math.abs(targetX - curX) > 0.015) {
+    if (Math.abs(targetX - curX) > 0.08 || Math.abs(targetY - curY) > 0.08) {
       tiltRaf = requestAnimationFrame(tickTilt);
     }
   }
@@ -465,8 +465,8 @@
         if (window.innerWidth <= 1040 || !bootFinished) return;
         const nx = e.clientX / window.innerWidth - 0.5;
         const ny = e.clientY / window.innerHeight - 0.5;
-        targetY = (hoverPanel ? -5 : -11) + nx * 8;
-        targetX = -ny * 4.5;
+        targetX = -nx * 14;
+        targetY = -ny * 10;
         if (sculpture) sculpture.setParallax(nx * 2, ny * 2);
 
         if (!panelRect && panel3d) refreshPanelRect();
@@ -483,14 +483,11 @@
 
     if (stage3d) {
       stage3d.addEventListener("mouseenter", () => {
-        hoverPanel = true;
         refreshPanelRect();
-        scheduleTilt();
       });
       stage3d.addEventListener("mouseleave", () => {
-        hoverPanel = false;
-        targetY = -11;
         targetX = 0;
+        targetY = 0;
         if (sculpture) sculpture.setParallax(0, 0);
         scheduleTilt();
       });

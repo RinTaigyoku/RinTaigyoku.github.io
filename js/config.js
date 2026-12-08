@@ -18,7 +18,7 @@ window.SITE_CONFIG = {
   profile: {
     badge: "CREATOR",
     name: "RINTAIGYOKU",
-    avatarUrl: "https://avatars.githubusercontent.com/u/90033375?v=4",
+    avatarUrl: "https://avatars.githubusercontent.com/u/90033375?v=4&s=512",
     line1: "桜都科技 · 开发者 / 音乐人 / UP主",
     line2: "ARKNIGHTS-T2D · PERSONAL INDEX"
   },

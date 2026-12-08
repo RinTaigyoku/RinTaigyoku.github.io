@@ -381,8 +381,9 @@
     function resize() {
       width = Math.max(1, window.innerWidth);
       height = Math.max(1, window.innerHeight);
-      const maxDpr = width <= 768 ? 1.5 : 2;
-      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+      // Desktop: minimum 1.25x SSAA on 1080p (dpr=1) for crisp 400-fin edges without GPU bloat; cap at 2x
+      const rawDpr = window.devicePixelRatio || 1;
+      const dpr = width <= 768 ? Math.min(rawDpr, 1.5) : Math.min(Math.max(rawDpr, 1.25), 2);
       const pw = Math.floor(width * dpr);
       const ph = Math.floor(height * dpr);
       if (canvas.width !== pw || canvas.height !== ph) {
@@ -505,12 +506,12 @@
       gl.drawElementsInstanced(gl.TRIANGLES, 36, gl.UNSIGNED_SHORT, 0, FIN_COUNT);
       gl.bindVertexArray(null);
 
-      // Update live 3D-locked DOM callout anchors on desktop (zero GC)
+      // Update live 3D-locked DOM callout anchors on desktop (integer pixel snapped for sharp text)
       if (trackedAnchors.length > 0 && width > 1040) {
         for (let i = 0; i < trackedAnchors.length; i++) {
           const item = trackedAnchors[i];
           if (projectCurvePoint(item.t, tmpPt)) {
-            item.el.style.transform = `translate3d(${tmpPt[0].toFixed(1)}px, ${tmpPt[1].toFixed(1)}px, 0)`;
+            item.el.style.transform = `translate3d(${Math.round(tmpPt[0])}px, ${Math.round(tmpPt[1])}px, 0)`;
           }
         }
       }
