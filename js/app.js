@@ -118,36 +118,52 @@
   }
 
   /* Hover decode + rail cursor + core-box telemetry sync + travelling wave pulse through 400 3D fins */
+  const hasFinePointer = !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
   const railCursor = $("#railCursor");
   const coreSubEl = $("#coreSub");
   const coreBoxEl = $("#coreBox");
+  const navMenu = $("#navMenu");
   const defaultCoreSub = cfg && cfg.coreBox ? cfg.coreBox.sub : "SAKURA TECH-RAIN";
   const cursorStops = ["24%", "66%", "79%"];
   const pulseOrigins = [0.22, 0.5, 0.78];
   const coreSubLabels = ["01 // ABOUT DOSSIER", "02 // GITHUB PROFILE", "03 // XIANYU SHOP"];
+  let coreResetTimer = 0;
 
-  document.querySelectorAll(".rhine-nav-item").forEach((item, idx) => {
-    const enEl = item.querySelector(".rhine-nav-en");
-    const orig = enEl ? enEl.getAttribute("data-en") || enEl.textContent : "";
-    item.addEventListener("mouseenter", () => {
-      if (enEl) decodeText(enEl, orig, 220);
-      if (railCursor) railCursor.style.setProperty("--cursor-y", cursorStops[idx] || "24%");
-      if (coreSubEl) decodeText(coreSubEl, coreSubLabels[idx] || defaultCoreSub, 240);
-      if (sculpture) sculpture.triggerPulse(pulseOrigins[idx] || 0.25);
-    });
-  });
-
-  const navMenuEl = $("#navMenu");
-  if (navMenuEl && coreSubEl) {
-    navMenuEl.addEventListener("mouseleave", () => {
-      decodeText(coreSubEl, defaultCoreSub, 260);
-    });
+  function clearCoreResetTimer() {
+    if (coreResetTimer) {
+      clearTimeout(coreResetTimer);
+      coreResetTimer = 0;
+    }
   }
+
+  if (hasFinePointer) {
+    document.querySelectorAll(".rhine-nav-item").forEach((item, idx) => {
+      const enEl = item.querySelector(".rhine-nav-en");
+      const orig = enEl ? enEl.getAttribute("data-en") || enEl.textContent : "";
+      item.addEventListener("mouseenter", () => {
+        clearCoreResetTimer();
+        if (enEl) decodeText(enEl, orig, 220);
+        if (railCursor) railCursor.style.setProperty("--cursor-y", cursorStops[idx] || "24%");
+        if (coreSubEl) decodeText(coreSubEl, coreSubLabels[idx] || defaultCoreSub, 240);
+        if (sculpture) sculpture.triggerPulse(pulseOrigins[idx] || 0.25);
+      });
+    });
+
+    if (navMenu && coreSubEl) {
+      navMenu.addEventListener("mouseleave", () => {
+        clearCoreResetTimer();
+        decodeText(coreSubEl, defaultCoreSub, 260);
+      });
+    }
+  }
+
   if (coreBoxEl) {
     coreBoxEl.addEventListener("click", () => {
+      clearCoreResetTimer();
       if (sculpture) sculpture.triggerPulse(0.0);
       if (coreSubEl) decodeText(coreSubEl, "RESONANCE // PULSE", 260);
-      setTimeout(() => {
+      coreResetTimer = setTimeout(() => {
+        coreResetTimer = 0;
         if (coreSubEl) decodeText(coreSubEl, defaultCoreSub, 280);
       }, 900);
     });
@@ -322,6 +338,7 @@
   let bootFinished = false;
 
   function clearAllTimers() {
+    clearCoreResetTimer();
     timers.forEach((id) => clearTimeout(id));
     timers = [];
   }
@@ -414,13 +431,14 @@
   if (replayBtn) replayBtn.addEventListener("click", runChoreography);
 
   /* ── 6. On-Demand Crisp 2D Mouse Parallax (No 3D Text-Blurring Warp) ── */
-  const hasFinePointer = !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
   const stage3d = $("#stage3d");
   const panel3d = $("#panel3d");
   let targetX = 0;
   let targetY = 0;
   let curX = 0;
   let curY = 0;
+  let lastShiftX = NaN;
+  let lastShiftY = NaN;
   let tiltRaf = 0;
   let panelRect = null;
   let pendingSheenX = null;
@@ -442,9 +460,17 @@
     curY += (targetY - curY) * 0.1;
 
     if (stage3d) {
-      // Integer-snapped 2D parallax keeps every glyph & 1px hairline razor-sharp
-      stage3d.style.setProperty("--shift-x", `${Math.round(curX)}px`);
-      stage3d.style.setProperty("--shift-y", `${Math.round(curY)}px`);
+      // Integer-snapped 2D parallax; write DOM only when integer pixel changes
+      const sx = Math.round(curX);
+      const sy = Math.round(curY);
+      if (sx !== lastShiftX) {
+        lastShiftX = sx;
+        stage3d.style.setProperty("--shift-x", `${sx}px`);
+      }
+      if (sy !== lastShiftY) {
+        lastShiftY = sy;
+        stage3d.style.setProperty("--shift-y", `${sy}px`);
+      }
     }
     if (panel3d && pendingSheenX !== null) {
       panel3d.style.setProperty("--sheen-x", `${pendingSheenX.toFixed(1)}%`);
@@ -480,6 +506,12 @@
     );
 
     window.addEventListener("resize", () => { panelRect = null; }, { passive: true });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && tiltRaf) {
+        cancelAnimationFrame(tiltRaf);
+        tiltRaf = 0;
+      }
+    });
 
     if (stage3d) {
       stage3d.addEventListener("mouseenter", () => {
@@ -496,7 +528,6 @@
 
   /* ── 7. Inline About Toggle & Keyboard Shortcuts ─────────────────────── */
   const navCol = $("#navCol");
-  const navMenu = $("#navMenu");
   const aboutBack = $("#aboutBack");
 
   if (navMenu && navCol) {
@@ -525,8 +556,6 @@
       cycleTheme();
     } else if (e.key === "r" || e.key === "R") {
       runChoreography();
-    } else if (e.key === "Escape" && navCol) {
-      navCol.classList.remove("is-about");
     }
   });
 })();

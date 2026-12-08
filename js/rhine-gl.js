@@ -323,58 +323,76 @@
     });
     if (!gl) return null;
 
-    const vs = compileShader(gl, gl.VERTEX_SHADER, VS);
-    const fs = compileShader(gl, gl.FRAGMENT_SHADER, FS);
-    if (!vs || !fs) return null;
-
-    const prog = gl.createProgram();
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
-
     const box = buildUnitBox();
-    const vao = gl.createVertexArray();
-    gl.bindVertexArray(vao);
-
-    const posBuf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
-    gl.bufferData(gl.ARRAY_BUFFER, box.positions, gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
-
-    const nrmBuf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, nrmBuf);
-    gl.bufferData(gl.ARRAY_BUFFER, box.normals, gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(1);
-    gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
-
     const instIdx = new Float32Array(FIN_COUNT);
     for (let i = 0; i < FIN_COUNT; i++) instIdx[i] = i;
-    const idxAttrBuf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, idxAttrBuf);
-    gl.bufferData(gl.ARRAY_BUFFER, instIdx, gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(2);
-    gl.vertexAttribPointer(2, 1, gl.FLOAT, false, 0, 0);
-    gl.vertexAttribDivisor(2, 1);
 
-    const ebo = gl.createBuffer();
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ebo);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, box.indices, gl.STATIC_DRAW);
-    gl.bindVertexArray(null);
+    let prog = null;
+    let vao = null;
+    let uLoc = null;
 
-    const uLoc = {
-      proj: gl.getUniformLocation(prog, "uProj"),
-      view: gl.getUniformLocation(prog, "uView"),
-      model: gl.getUniformLocation(prog, "uModel"),
-      time: gl.getUniformLocation(prog, "uTime"),
-      flow: gl.getUniformLocation(prog, "uFlow"),
-      assemble: gl.getUniformLocation(prog, "uAssemble"),
-      dark: gl.getUniformLocation(prog, "uDark"),
-      camPos: gl.getUniformLocation(prog, "uCamPos"),
-      pulseTime: gl.getUniformLocation(prog, "uPulseTime"),
-      pulseOrigin: gl.getUniformLocation(prog, "uPulseOrigin")
-    };
+    function initGLResources() {
+      const vs = compileShader(gl, gl.VERTEX_SHADER, VS);
+      const fs = compileShader(gl, gl.FRAGMENT_SHADER, FS);
+      if (!vs || !fs) return false;
+
+      prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+
+      vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+
+      const posBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, box.positions, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+
+      const nrmBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, nrmBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, box.normals, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(1);
+      gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+
+      const idxAttrBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, idxAttrBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, instIdx, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(2);
+      gl.vertexAttribPointer(2, 1, gl.FLOAT, false, 0, 0);
+      gl.vertexAttribDivisor(2, 1);
+
+      const ebo = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ebo);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, box.indices, gl.STATIC_DRAW);
+      gl.bindVertexArray(null);
+
+      uLoc = {
+        proj: gl.getUniformLocation(prog, "uProj"),
+        view: gl.getUniformLocation(prog, "uView"),
+        model: gl.getUniformLocation(prog, "uModel"),
+        time: gl.getUniformLocation(prog, "uTime"),
+        flow: gl.getUniformLocation(prog, "uFlow"),
+        assemble: gl.getUniformLocation(prog, "uAssemble"),
+        dark: gl.getUniformLocation(prog, "uDark"),
+        camPos: gl.getUniformLocation(prog, "uCamPos"),
+        pulseTime: gl.getUniformLocation(prog, "uPulseTime"),
+        pulseOrigin: gl.getUniformLocation(prog, "uPulseOrigin")
+      };
+
+      // Static GL state configured once (instead of every frame)
+      gl.clearColor(0, 0, 0, 0);
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthFunc(gl.LESS);
+      gl.disable(gl.CULL_FACE);
+      return true;
+    }
+
+    if (!initGLResources()) return null;
 
     let width = 1, height = 1;
     let contextLost = false;
@@ -408,6 +426,7 @@
       }
     });
     canvas.addEventListener("webglcontextrestored", () => {
+      if (!initGLResources()) return;
       contextLost = false;
       resize();
       lastNow = performance.now();
@@ -462,12 +481,8 @@
     let rafId = 0;
 
     function drawScene() {
-      if (contextLost) return;
-      gl.clearColor(0, 0, 0, 0);
+      if (contextLost || !prog || !vao) return;
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.enable(gl.DEPTH_TEST);
-      gl.depthFunc(gl.LESS);
-      gl.disable(gl.CULL_FACE);
 
       const aspect = width / height;
       const isPortrait = aspect < 1.0;
@@ -506,12 +521,18 @@
       gl.drawElementsInstanced(gl.TRIANGLES, 36, gl.UNSIGNED_SHORT, 0, FIN_COUNT);
       gl.bindVertexArray(null);
 
-      // Update live 3D-locked DOM callout anchors on desktop (integer pixel snapped for sharp text)
+      // Update live 3D-locked DOM callout anchors only when integer pixels actually change
       if (trackedAnchors.length > 0 && width > 1040) {
         for (let i = 0; i < trackedAnchors.length; i++) {
           const item = trackedAnchors[i];
           if (projectCurvePoint(item.t, tmpPt)) {
-            item.el.style.transform = `translate3d(${Math.round(tmpPt[0])}px, ${Math.round(tmpPt[1])}px, 0)`;
+            const rxPx = Math.round(tmpPt[0]);
+            const ryPx = Math.round(tmpPt[1]);
+            if (rxPx !== item.lx || ryPx !== item.ly) {
+              item.lx = rxPx;
+              item.ly = ryPx;
+              item.el.style.transform = `translate3d(${rxPx}px, ${ryPx}px, 0)`;
+            }
           }
         }
       }
@@ -519,7 +540,7 @@
 
     function frame(now) {
       rafId = 0;
-      if (document.hidden) return;
+      if (document.hidden || contextLost) return;
       const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
       lastNow = now;
 
@@ -541,7 +562,10 @@
         pyCur += (pyTarget - pyCur) * k;
         darkCur += (darkTarget - darkCur) * (1 - Math.exp(-dt * 12));
 
-        drawScene();
+        // Skip GPU rendering while hidden behind boot curtain (assemble === 0) for locked 120fps opening
+        if (assemble > 0 || assembleStart >= 0) {
+          drawScene();
+        }
       }
 
       rafId = requestAnimationFrame(frame);
@@ -561,7 +585,7 @@
         darkTarget = isDark ? 1 : 0;
         if (instant) {
           darkCur = darkTarget;
-          drawScene();
+          if (assemble > 0 || assembleStart >= 0) drawScene();
         }
       },
       renderNow() {
@@ -588,7 +612,7 @@
       },
       bindAnchor(el, curveAngleRad) {
         if (!el) return;
-        trackedAnchors.push({ el, t: curveAngleRad });
+        trackedAnchors.push({ el, t: curveAngleRad, lx: NaN, ly: NaN });
       }
     };
   };
