@@ -34,7 +34,7 @@ window.SITE_CONFIG = {
   navItems: [
     { code: "01", label: "关于我", en: "ABOUT", desc: "个人简介与兴趣标签", action: "about" },
     { code: "02", label: "GitHub", en: "PROFILE", desc: "github.com/RinTaigyoku", url: "https://github.com/RinTaigyoku" },
-    { code: "03", label: "个人名片", en: "README", desc: "完整主页档案与动态", url: "https://github.com/RinTaigyoku/RinTaigyoku" }
+    { code: "03", label: "闲鱼店铺", en: "XIANYU SHOP", desc: "闲鱼个人店铺", url: "https://m.tb.cn/h.jtafuog?tk=mJUI6k3xNzD" }
   ],
   rightSign: {
     role: "SYNTHESIZE INFORMATION",

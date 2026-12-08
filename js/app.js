@@ -124,7 +124,7 @@
   const defaultCoreSub = cfg && cfg.coreBox ? cfg.coreBox.sub : "SAKURA TECH-RAIN";
   const cursorStops = ["24%", "66%", "79%"];
   const pulseOrigins = [0.22, 0.5, 0.78];
-  const coreSubLabels = ["01 // ABOUT DOSSIER", "02 // GITHUB PROFILE", "03 // README CARD"];
+  const coreSubLabels = ["01 // ABOUT DOSSIER", "02 // GITHUB PROFILE", "03 // XIANYU SHOP"];
 
   document.querySelectorAll(".rhine-nav-item").forEach((item, idx) => {
     const enEl = item.querySelector(".rhine-nav-en");
