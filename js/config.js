@@ -24,8 +24,9 @@ window.SITE_CONFIG = {
   },
   about: {
     title: "关于 RinTaigyoku",
-    summary: "你好，我是 RinTaigyoku（桜都科技）。平时喜欢折腾代码与前端、业余做点音乐和视频，也是明日方舟与 Arknights-T2D（T2D）的同好与维护者。",
+    summary: "RinTaigyoku（桜都科技），平时喜欢折腾代码与前端，业余做点音乐和视频，也是明日方舟与明日方舟T2D（Arknights-T2D / T2D）的同好和维护者。",
     items: [
+      { k: "ID", v: "林黛玉 · 命付于君 · 054z · 铃屋什造" },
       { k: "技术", v: "JavaScript · PHP · HTML · XML · JSON" },
       { k: "游戏", v: "明日方舟 · 彩虹六号 · 第五人格 · 王者荣耀" },
       { k: "兴趣", v: "二次元 · 音乐 · 游戏 · 资源收集" }

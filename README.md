@@ -1,6 +1,6 @@
 # Arknights-T2D
 
-RinTaigyoku（桜都科技）的个人主页，直接挂在GitHub Pages上。
+RinTaigyoku（桜都科技）的个人主页，直接挂在GitHub Pages上。常用名：林黛玉 / 命付于君 / 054z / 铃屋什造 / 明日方舟T2D。
 
 访问地址：https://rintaigyoku.github.io/
 
